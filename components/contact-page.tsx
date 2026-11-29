@@ -131,7 +131,7 @@ export default function ContactPage({businessEmail,businessPhone}:{businessEmail
  useEffect(()=>{siteEvent('view');},[]);
  const closeNav=()=>setMobileNavOpen(false);
  const ticker=['WHATSAPP','אנשים אמיתיים','בלי התחייבות','עיצוב שרואים לפני שמדפיסים','REAL PEOPLE. REAL HELP.'];
- return <main className="cp-page">
+ return <main id="main" className="cp-page">
   <a className="skip-link" href="#message">דילוג לטופס</a>
   <div className="topbar"><div className="topbar-message"><span>✳</span> מחיר ברור · אישור לפני הדפסה · משלוח עד הבית</div><div className="topbar-promo" id="launch-offer-slot" aria-live="polite"><span className="promo-fallback">מתחילים בלי חיוב · מאשרים לפני הדפסה</span></div></div>
   <header className="nav wrap"><Link href="/" className="logo" dir="ltr" aria-label="PARTYPRINT, לעמוד הבית">PARTY<span>PRINT</span><i>✳</i></Link><button type="button" className="mobile-nav-toggle" aria-label="פתיחת תפריט ניווט" aria-expanded={mobileNavOpen} aria-controls="site-navigation" onClick={()=>setMobileNavOpen(value=>!value)}>☰</button><nav id="site-navigation" className={mobileNavOpen?'is-open':''}><LanguageRow/><OccasionsMenu/><Link onClick={closeNav} href="/#packages">החבילות שלנו</Link><Link onClick={closeNav} href="/#how">איך זה עובד?</Link><BundleSaleLink/><Link onClick={closeNav} href="/blog">בלוג</Link><a onClick={closeNav} href="#talk" aria-current="page">דברו איתנו</a></nav><LanguageMenu/><Link className="small-cta" href="/#order">התחילו לעצב <ArrowUpLeft size={17}/></Link></header>
