@@ -4,7 +4,7 @@ export const CUSTOM_PRICES: Record<number, number> = {5:561.25,10:1122.50,15:168
 export const SINGLE_PACK_INDEX=5;
 export const SINGLE_SHIRT_PRICE=180;
 export const packs=[
-{name:'יומולדת משפחתי',tag:'SUPER FAMILY',n:4,price:449,desc:'הילד גיבור־על. כל המשפחה לצידו.',icon:'✳',cls:'orange',image:'/family-shared-v2.webp'},
+{name:'יום הולדת משפחתי',tag:'SUPER FAMILY',n:4,price:449,desc:'הילד גיבור־על. כל המשפחה לצידו.',icon:'✳',cls:'orange',image:'/family-shared-v2.webp'},
 {name:'הכלה והחברות',tag:'BRIDE SQUAD',n:6,price:673.50,desc:'שש חברות. עיר אחת. ערב שלכן.',icon:'♡',cls:'pink',image:'/bride-shared-v2.webp'},
 {name:'החתן והחבר׳ה',tag:'THE WOLF PACK',n:6,price:673.50,desc:'הקאסט שלכם. המסיבה שלכם.',icon:'✦',cls:'blue',image:'/groom-shared-v2.webp'},
 {name:'צוות עם אופי',tag:'TEAM SPIRIT',n:10,price:1122.50,desc:'מעצבים את האנשים שמאחורי הצוות.',icon:'↗',cls:'green',image:'/tech-team.webp'},
