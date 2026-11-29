@@ -36,7 +36,7 @@ jobs:
       - name: Every Hebrew sentence on a translated page has its translation
         run: node scripts/check-translations.mjs
       - name: Install isolated browser QA tooling
-        run: npm install --prefix /tmp/partyprint-browser --no-save --package-lock=false --ignore-scripts playwright@1.64.1
+        run: npm install --prefix /tmp/partyprint-browser --no-save --package-lock=false --ignore-scripts playwright@1.64.1 axe-core@4.10.2
       - run: /tmp/partyprint-browser/node_modules/.bin/playwright install --with-deps chromium
       - run: node scripts/check-search-build.mjs
         env:
@@ -44,7 +44,6 @@ jobs:
           PARTYPRINT_PLAYWRIGHT_ROOT: /tmp/partyprint-browser
       - name: Accessibility gate (axe-core, WCAG 2 A/AA) on the built site
         run: |
-          npm install --prefix /tmp/partyprint-browser --no-save --package-lock=false --ignore-scripts axe-core@4.10.2
           PARTYPRINT_PUBLIC_URL=http://127.0.0.1:3333 PARTYPRINT_DATA_DIR=/tmp/partyprint-a11y PORT=3333 node dist/standalone/server.js > /tmp/a11y-server.log 2>&1 &
           for i in $(seq 1 60); do curl -sf -o /dev/null http://127.0.0.1:3333/ && break; sleep 1; done
           node scripts/check-accessibility.mjs
