@@ -130,7 +130,7 @@ export default function ContactPage({businessEmail,businessPhone}:{businessEmail
  const [mobileNavOpen,setMobileNavOpen]=useState(false);
  useEffect(()=>{siteEvent('view');},[]);
  const closeNav=()=>setMobileNavOpen(false);
- const ticker=['WHATSAPP','אנשים אמיתיים','בלי בוט','בלי התחייבות','עיצוב שרואים לפני שמדפיסים','REAL PEOPLE. REAL HELP.'];
+ const ticker=['WHATSAPP','אנשים אמיתיים','בלי התחייבות','עיצוב שרואים לפני שמדפיסים','REAL PEOPLE. REAL HELP.'];
  return <main className="cp-page">
   <a className="skip-link" href="#message">דילוג לטופס</a>
   <div className="topbar"><div className="topbar-message"><span>✳</span> מחיר ברור · אישור לפני הדפסה · משלוח עד הבית</div><div className="topbar-promo" id="launch-offer-slot" aria-live="polite"><span className="promo-fallback">מתחילים בלי חיוב · מאשרים לפני הדפסה</span></div></div>

@@ -51,7 +51,7 @@ const M={
  inspoCaption:'התמונות בעמוד הן הדמיות AI להמחשת אפשרויות העיצוב.',
  examplesCaption:'הדמיות להשראה. העיצוב שלכם ייווצר במיוחד מהתמונות ומהבריף שלכם.',
  packIntro:['המחיר מוצג גם לפי חולצה.','כולל עיצוב אישי, הדפסה ומשלוח עד הבית.'],
- packFoot:'* המחיר מחושב לפי מדרגת הכמות וכולל עיצוב אישי משותף, הדפסה ומשלוח עד הבית. נשלח לכם מחיר סופי לאישור לפני התשלום. עיצובים נוספים יתומחרו בנפרד.',
+ packFoot:'* המחיר מחושב לפי מדרגת הכמות וכולל עיצוב ייחודי משותף, הדפסה ומשלוח עד הבית. נשלח לכם מחיר סופי לאישור לפני התשלום. עיצובים נוספים יתומחרו בנפרד.',
  colors:{title:'לבן, שחור או אפור',text:'בוחרים צבע ומידה לכל חולצה. אפשר לערבב, העיצוב נשאר אותו עיצוב.'},
  orderPoints:['עיצוב אישי עם AI ומגע אנושי','אתם רואים ומאשרים לפני הדפסה','הדפסה ומשלוח עד הבית כלולים במחיר'],
  contactChange:'שלחו לנו ב־WhatsApp את מספר הפנייה, המידות החדשות או התמונה המעודכנת. שינוי לאחר אישור ההדפסה כפוף לאפשרות הביצוע.',
@@ -96,7 +96,7 @@ export const LANDING_HOME_CONTENT:Record<LandingVariantKey,LandingHomeContent>={
    priceNote:'לחולצה, לחבורה של שש',
    facts:['כולל עיצוב אישי, הדפסה ומשלוח','מאשרות לפני שמדפיסים','אין חיוב בשליחת הטופס'],
    english:'CITY GIRLS.',
-   caption:'הדמיית AI • עיצוב אישי למסיבת הרווקות שלכן',
+   caption:'עיצוב אישי למסיבת הרווקות שלכן',
   },
   story:{
    asset:'/bride-shared-v2.webp',
@@ -161,7 +161,7 @@ export const LANDING_HOME_CONTENT:Record<LandingVariantKey,LandingHomeContent>={
    intro:['שלושה כיוונים לאותה חבורה.','העיצוב שלכן ייוולד מהתמונות','ומהבדיחות שלכן.'],
    cards:[
     {asset:'/bride-shared-v2.webp',alt:'שש חברות בחולצות עם הדפס SIX IN THE CITY',sticker:'SIX IN THE CITY',title:'כל החבורה באיור אחד',text:'שש חברות, שקיעה מעל העיר וכדור דיסקו. אותו הדפס על כולן, והכלה במרכז.'},
-    {asset:'/bride-city.webp',alt:'שש חברות על גג בעיר בחולצות עם פורטרטים נוצצים',sticker:'DISCO BRIDE',title:'פורטרט לכל אחת',text:'כל חברה מקבלת את הפנים שלה בסגנון פופ נוצץ. כולן באותו לוק, ואף אחת לא אותו דבר.'},
+    {asset:'/bride-city.webp',alt:'שש חברות על גג בעיר בחולצות עם פורטרטים נוצצים',sticker:'DISCO BRIDE',title:'פורטרט לכל אחת',text:'כל חברה מקבלת את הפנים שלה בסגנון פופ נוצץ. כולן באותו לוק, ואף אחת לא אותו דבר. עיצוב לכל אחת הוא תוספת של {designFee} ₪ לחולצה.'},
     {asset:'/review-shirts-v1.webp',alt:'חולצה לבנה עם איור של שש חברות, כדור דיסקו והכיתוב ONE LAST FLING',crop:{x:15.4,y:50,scale:2.05,bg:'#ff80c6'},sticker:'ONE LAST FLING',title:'הבדיחה שרק אתן מבינות',text:'השם של הקבוצה בוואטסאפ, המשפט מהטיול, הקוקטייל הקבוע. ספרו לנו, וזה נכנס להדפס.'},
    ],
    caption:'הדמיות להשראה. העיצוב שלכן ייווצר במיוחד מהתמונות ומהבריף שלכן.',
@@ -180,7 +180,7 @@ export const LANDING_HOME_CONTENT:Record<LandingVariantKey,LandingHomeContent>={
     {title:'הכלה במרכז',text:'העיצוב המשותף בנוי סביבה. רוצות גרסה נפרדת רק לה? כתבו ברעיון ונחזור עם הצעה.'},
     {title:'לבן, שחור או אפור',text:'בוחרות צבע ומידה לכל חולצה. אפשר לערבב, העיצוב נשאר אותו עיצוב.'},
    ],
-   foot:'* המחיר מחושב לפי מדרגת הכמות וכולל עיצוב אישי משותף, הדפסה ומשלוח עד הבית. נשלח לכן מחיר סופי לאישור לפני התשלום. עיצובים נוספים יתומחרו בנפרד.',
+   foot:'* המחיר מחושב לפי מדרגת הכמות וכולל עיצוב ייחודי משותף, הדפסה ומשלוח עד הבית. נשלח לכן מחיר סופי לאישור לפני התשלום. עיצובים נוספים יתומחרו בנפרד.',
   },
   confidence:{
    eyebrow:'הפתעה לכלה. בהירות בהזמנה.',
@@ -246,7 +246,7 @@ export const LANDING_HOME_CONTENT:Record<LandingVariantKey,LandingHomeContent>={
    priceNote:'לחולצה, למשפחה של ארבעה',
    facts:M.facts,
    english:'SUPER FAMILY.',
-   caption:'הדמיית AI • עיצוב אישי ליום ההולדת שלכם',
+   caption:'עיצוב אישי ליום ההולדת שלכם',
   },
   story:{
    asset:'/family-shared-v2.webp',
@@ -310,7 +310,7 @@ export const LANDING_HOME_CONTENT:Record<LandingVariantKey,LandingHomeContent>={
    title:['משפחה אחת. הדפס אחד.','אפס קלישאות.'],
    intro:['שלושה כיוונים למשפחה אחת.','העיצוב שלכם ייוולד מהתמונות','ומהבדיחות שלכם.'],
    cards:[
-    {asset:'/family-heroes.webp',alt:'הורים ושלושה ילדים, כל אחד בחולצה עם פורטרט שלו כגיבור־על',sticker:'SUPER HEROES',title:'גיבור לכל אחד',text:'כל אחד מקבל את הפנים שלו בגרסת גיבור־על. אותו סגנון על כולם, והחוגג עם הגלימה הכי גדולה.'},
+    {asset:'/family-heroes.webp',alt:'הורים ושלושה ילדים, כל אחד בחולצה עם פורטרט שלו כגיבור־על',sticker:'SUPER HEROES',title:'גיבור לכל אחד',text:'כל אחד מקבל את הפנים שלו בגרסת גיבור־על. אותו סגנון על כולם, והחוגג עם הגלימה הכי גדולה. עיצוב לכל אחד הוא תוספת של {designFee} ₪ לחולצה.'},
     {asset:'/family-shared-v2.webp',alt:'הורים ושלושה ילדים בחולצות עם הדפס SUPER FAMILY',sticker:'SUPER FAMILY',title:'כל המשפחה באיור אחד',text:'אבא, אמא ושלושת הילדים באותו הדפס, במידות ילדים ומבוגרים. גם סבא וסבתא יכולים להצטרף.'},
     {asset:'/statement-family-fixed.webp',alt:'הורים ושתי בנות בחולצות עם איור משפחתי והכיתוב GIRL GANG',sticker:'GIRL GANG',title:'הבדיחה של הבית',text:'״אבא אחד, שלוש בוסיות.״ המשפט שרץ אצלכם בבית הופך לכיתוב על החולצה.'},
    ],
@@ -375,7 +375,7 @@ export const LANDING_HOME_CONTENT:Record<LandingVariantKey,LandingHomeContent>={
    priceNote:'לחולצה, לחבורה של שישה',
    facts:M.facts,
    english:'THE MAIN CREW.',
-   caption:'הדמיית AI • עיצוב אישי למסיבת הרווקים שלכם',
+   caption:'עיצוב אישי למסיבת הרווקים שלכם',
   },
   story:{
    asset:'/groom-shared-v2.webp',
@@ -439,7 +439,7 @@ export const LANDING_HOME_CONTENT:Record<LandingVariantKey,LandingHomeContent>={
    title:['חבורה אחת. הדפס אחד.','אפס קלישאות.'],
    intro:['שלושה כיוונים לאותה חבורה.','העיצוב שלכם ייוולד מהתמונות','ומהבדיחות שלכם.'],
    cards:[
-    {asset:'/groom-crew.webp',alt:'ארבעה חברים על גג בלילה, כל אחד בחולצה שחורה עם פורטרט שלו בסגנון כרזת סרט',sticker:'THE MAIN CREW',title:'פורטרט לכל אחד',text:'כל אחד מקבל את הפנים שלו בסגנון כרזת סרט, עם העיר בלילה ברקע. על חולצה שחורה זה נראה כמו פוסטר.'},
+    {asset:'/groom-crew.webp',alt:'ארבעה חברים על גג בלילה, כל אחד בחולצה שחורה עם פורטרט שלו בסגנון כרזת סרט',sticker:'THE MAIN CREW',title:'פורטרט לכל אחד',text:'כל אחד מקבל את הפנים שלו בסגנון כרזת סרט, עם העיר בלילה ברקע. על חולצה שחורה זה נראה כמו פוסטר. עיצוב לכל אחד הוא תוספת של {designFee} ₪ לחולצה.'},
     {asset:'/groom-shared-v2.webp',alt:'ארבעה חברים בחולצות שחורות עם הדפס GAME OVER של כל החבורה',sticker:'GAME OVER',title:'כל החבר׳ה באיור אחד',text:'החתן והחבר׳ה באותו הדפס, עם כותרת משלכם. אותו עיצוב על כולם, והחתן במרכז.'},
     {asset:'/groom-shared-v2.webp',alt:'תקריב של חולצה שחורה עם איור של ארבעה חברים והכיתוב SQUAD STILL LOADING',crop:{x:50,y:76,scale:2.2},sticker:'SQUAD STILL LOADING',title:'הבדיחה שרק אתם מבינים',text:'השם של הקבוצה בוואטסאפ, המשפט מהטיול, הכינוי מהצבא. ספרו לנו, וזה נכנס להדפס.'},
    ],
@@ -504,7 +504,7 @@ export const LANDING_HOME_CONTENT:Record<LandingVariantKey,LandingHomeContent>={
    priceNote:'לחולצה, לצוות של עשרה',
    facts:['כולל עיצוב אחד לכל הצוות, הדפסה ומשלוח','עיצוב אישי לכל חולצה: {designFee} ₪ נוספים לחולצה','מאשרים לפני שמדפיסים','אין חיוב בשליחת הטופס'],
    english:'TEAM UNREAL.',
-   caption:'הדמיית AI • בתמונה: עיצוב אישי לכל חולצה, בתוספת {designFee} ₪ לחולצה',
+   caption:'בתמונה: עיצוב אישי לכל חולצה, בתוספת {designFee} ₪ לחולצה',
   },
   story:{
    asset:'/tech-team.webp',
@@ -643,7 +643,7 @@ export const LANDING_HOME_CONTENT:Record<LandingVariantKey,LandingHomeContent>={
    priceNote:'לחולצה, בהזמנה של ארבע חולצות',
    facts:M.facts,
    english:'YOUR OWN THING.',
-   caption:'הדמיית AI • עיצוב אישי לאירוע שלכם',
+   caption:'עיצוב אישי לאירוע שלכם',
   },
   story:{
    asset:'/party-crew.webp',
@@ -709,7 +709,7 @@ export const LANDING_HOME_CONTENT:Record<LandingVariantKey,LandingHomeContent>={
    title:['כל אירוע. כל רעיון.','אפס קלישאות.'],
    intro:['שלושה כיוונים מתוך אינסוף.','העיצוב שלכם ייוולד מהתמונות','ומהרעיון שלכם.'],
    cards:[
-    {asset:'/party-crew.webp',alt:'שלושה חברים חוגגים בחולצות עם פורטרטים שלהם כאסטרונאוטים',sticker:'ANY OCCASION',title:'פורטרט לכל אחד',text:'כל אחד מקבל את הפנים שלו באותו סגנון. מתאים למסיבת סיום, לטיול או למפגש של חברים ותיקים.'},
+    {asset:'/party-crew.webp',alt:'שלושה חברים חוגגים בחולצות עם פורטרטים שלהם כאסטרונאוטים',sticker:'ANY OCCASION',title:'פורטרט לכל אחד',text:'כל אחד מקבל את הפנים שלו באותו סגנון. מתאים למסיבת סיום, לטיול או למפגש של חברים ותיקים. עיצוב לכל אחד הוא תוספת של {designFee} ₪ לחולצה.'},
     {asset:'/review-shirts-v1.webp',alt:'חולצה לבנה עם איור של אישה בחליפת חלל והכיתוב LEVEL 40 UNLOCKED',crop:{x:50,y:50,scale:2.2},sticker:'LEVEL 40',title:'יום הולדת עגול',text:'המספר, התחביב והמשפט שמלווה את החוגגת. חולצה אחת למתנה, או לכל מי שבא לחגוג.'},
     {asset:'/review-shirts-v1.webp',alt:'חולצה שחורה עם איור של רובוט מחזיק כוס קפה והכיתוב HUMAN AFTER COFFEE',crop:{x:83.33,y:50,scale:2.2},sticker:'HUMAN AFTER COFFEE',title:'סתם רעיון טוב',text:'לא חייבים אירוע. בדיחה של החבורה או משפט שחוזר אצלכם מספיקים כדי להתחיל.'},
    ],
