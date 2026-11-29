@@ -13,16 +13,19 @@ export async function GET(request:Request){
   const status=u.searchParams.get('status')||'';
   const priority=u.searchParams.get('priority')||'';
   const assignee=u.searchParams.get('assignee')||'';
+  const kind=u.searchParams.get('kind')||'';
   if(q){const search='%'+q.replace(/[\\%_]/g,'\\$&')+'%';where.push("(title LIKE ? ESCAPE '\\' OR customer_name LIKE ? ESCAPE '\\' OR customer_email LIKE ? ESCAPE '\\' OR order_id LIKE ? ESCAPE '\\')");args.push(search,search,search,search)}
   if(['open','in_progress','waiting','done'].includes(status)){where.push('status=?');args.push(status)}
   if(['low','normal','high','urgent'].includes(priority)){where.push('priority=?');args.push(priority)}
+  if(['manual','contact'].includes(kind)){where.push('kind=?');args.push(kind)}
   if(assignee==='me'){where.push('assignee_email=?');args.push((await actor()).email)}else if(assignee){where.push('assignee_email=?');args.push(assignee.toLowerCase())}
   const db=bindings().DB,filter=where.join(' AND ');
   const rows=await db.prepare(`SELECT t.*,(SELECT body FROM ticket_messages m WHERE m.ticket_id=t.id ORDER BY m.created_at DESC LIMIT 1) AS last_message,${ORDER_STATE_SQL} FROM tickets t WHERE ${filter} ORDER BY CASE t.priority WHEN 'urgent' THEN 0 WHEN 'high' THEN 1 WHEN 'normal' THEN 2 ELSE 3 END,t.updated_at DESC LIMIT 200`).bind(...args).all<Record<string,unknown>>();
   const total=await db.prepare(`SELECT count(*) AS n FROM tickets WHERE ${filter}`).bind(...args).first<{n:number}>();
   const counts=await db.prepare('SELECT status,count(*) AS n FROM tickets GROUP BY status').all<{status:TicketStatus;n:number}>();
   const urgent=await db.prepare("SELECT count(*) AS n FROM tickets WHERE priority='urgent' AND status!='done'").first<{n:number}>();
-  return Response.json({tickets:rows.results.map(ticketFromRow),total:total?.n||0,counts:counts.results.map(item=>({status:item.status,n:Number(item.n)})),urgent:urgent?.n||0},{headers:PRIVATE_HEADERS});
+  const forms=await db.prepare("SELECT count(*) AS n FROM tickets WHERE kind='contact' AND status!='done'").first<{n:number}>();
+  return Response.json({tickets:rows.results.map(ticketFromRow),total:total?.n||0,counts:counts.results.map(item=>({status:item.status,n:Number(item.n)})),urgent:urgent?.n||0,forms:forms?.n||0},{headers:PRIVATE_HEADERS});
  }catch(error){return failure(error)}
 }
 

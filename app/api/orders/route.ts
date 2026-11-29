@@ -15,6 +15,7 @@ import {priceFor,couponDiscount,designFeeFor,revisionFeeFor} from '@/lib/pricing
 import {imageUploadError} from '@/lib/upload-limits';
 import {cleanSingleLine} from '@/lib/text';
 import {contactGrant,validContactKey} from '@/lib/contact-leads';
+import {completeContactTicket} from '@/lib/contact-tickets';
 import {parseAttribution} from '@/lib/attribution';
 import type {Order} from '@/lib/orders';
 import {languageOfRequest,localizedUrl} from '@/i18n/server';
@@ -59,6 +60,7 @@ export async function POST(request:Request){
  try{for(let i=0;i<payloads.length;i++){const f=payloads[i],key=`orders/${id}/reference-${uploadBatch}-${i}`;await bindings.BUCKET.put(key,f.bytes,{httpMetadata:{contentType:f.type}});saved.push(key);order.images.push({name:f.name,key,size:f.bytes.byteLength,role:"reference"})}}catch(e){await Promise.allSettled(saved.map(k=>bindings.BUCKET.delete(k)));throw e}
  const summary=orderSummary(order);
  let stored;try{stored=await insertOrder(order,coupon)}catch(e){await Promise.allSettled(saved.map(k=>bindings.BUCKET.delete(k)));if(contactId){const existing=await getOrder(contactId);if(existing?.contactCaptureId===contactId)return replayReceipt(existing);}throw e}
+ if(contactId){try{await completeContactTicket(contactId)}catch{console.error('Contact ticket could not be closed')}}
  try{await bindings.BUCKET.put(`orders/${id}/order.txt`,summary,{httpMetadata:{contentType:'text/plain; charset=utf-8'}});}catch{console.error('Order text snapshot unavailable; database record is saved');}
  let trackingUrl='';
  const [emailSent,customerEmailSent]=await Promise.all([

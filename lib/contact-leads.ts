@@ -7,6 +7,7 @@ import type {ShirtSelection,DesignMode} from './catalog';
 import {getCoupon,getPricing} from './studio-settings';
 import {couponDiscount,priceFor} from './pricing';
 import {sendContactMail} from './order-mail';
+import {openContactTicket,updateContactTicket} from './contact-tickets';
 import {parseAttribution} from './attribution';
 import type {Attribution} from './attribution';
 export type ContactDetails={name:string;phone:string;email:string;package:number;quantity:number;mode:string;eventDate:string;source:string;followUpAt?:string;followUpCount?:number;attribution?:Attribution;pricePreview:number;designMode?:DesignMode;shirtDetailsStatus:'pending'|'complete';shirts:ShirtSelection[]};
@@ -29,7 +30,10 @@ export async function contactDetails(value:Record<string,unknown>):Promise<Conta
  if(couponCode){const coupon=await getCoupon(couponCode);if(coupon){try{pricePreview=Math.round((subtotal-couponDiscount(coupon,subtotal,quantity,pack))*100)/100;}catch{}}}
  return {name,phone,email,package:pack,quantity,mode,eventDate,source,...(attribution?{attribution}:{}),pricePreview,...(designMode==='individual'?{designMode}:{}),shirtDetailsStatus:shirts.length?'complete':'pending',shirts:shirts as ShirtSelection[]};
 }
-async function deliver(row:ContactRow,attempt:string){const details=JSON.parse(row.data) as ContactDetails;const result=await sendContactMail(bindings(),{...contactView(row),packageName:packageLabel(details.package,details.designMode)},attempt);await bindings().DB.prepare('UPDATE contact_leads SET mail_status=? WHERE id=? AND version=?').bind(result.accepted?'accepted':result.code||'failed',row.id,row.version).run();return result;}
+async function deliver(row:ContactRow,attempt:string){const details=JSON.parse(row.data) as ContactDetails;const result=await sendContactMail(bindings(),{...contactView(row),packageName:packageLabel(details.package,details.designMode)},attempt);const mailStatus=result.accepted?'accepted':result.code||'failed';await bindings().DB.prepare('UPDATE contact_leads SET mail_status=? WHERE id=? AND version=?').bind(mailStatus,row.id,row.version).run();
+ // The task for the team: opened with the first save, refreshed on a revision. A failure never undoes the save.
+ try{if(attempt==='initial')await openContactTicket(row.id,details,mailStatus);else await updateContactTicket(row.id,details,mailStatus);}catch{console.error('Contact ticket unavailable');}
+ return result;}
 export async function saveContact(id:string,token:string,details:ContactDetails,version:number){
  const {DB}=bindings(),now=new Date().toISOString(),hash=await tokenHash(token),json=JSON.stringify(details);
  if(!await contactGrant(id,token)&&await getOrder(id))throw Error('not_found');
