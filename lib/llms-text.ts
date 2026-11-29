@@ -25,12 +25,12 @@ export function llmsText(pricing:Pricing):string{
  const f=priceFacts(pricing);
  return `# PARTYPRINT
 
-> PARTYPRINT is an Israeli studio for colorful personalized shirts and wearable gifts. Customers send an idea and reference images, receive an AI-assisted design with human direction, approve the design before printing, and receive the shirts by home delivery.
+> PARTYPRINT is an Israeli studio for colorful personalized shirts and wearable gifts. Customers send an idea and reference images, receive a design made by the studio, approve the design before printing, and receive the shirts by home delivery.
 
 ## Canonical sources
 
 - https://partyprint.co.il/ — Main ordering page. The request form starts without payment and supports up to 10 reference images.
-- https://partyprint.co.il/about — About PARTYPRINT, the studio process, human direction and AI-assisted design workflow.
+- https://partyprint.co.il/about — About PARTYPRINT, the studio process and design workflow.
 - https://partyprint.co.il/work — Curated studio examples and process breakdowns. Examples are clearly marked as design mockups, not customer orders.
 - https://partyprint.co.il/guides — topic guides covering personalized printing, birthdays, family events, bachelor and bachelorette parties, team evenings, businesses, events and employee gifts.
 - https://partyprint.co.il/blog — Educational articles and practical answers about personalized shirts.
@@ -50,7 +50,7 @@ The site is written in Hebrew. The ordering pages, policies, about, FAQ, guides 
 ## What PARTYPRINT offers
 
 - Personalized shirts for birthdays, family events, bachelor and bachelorette parties, team evenings, employee gifts, trips and other celebrations.
-- AI-assisted visual design guided by a human creative process and customer approval before printing.
+- Visual design made by the studio from the customer's photos and idea, with customer approval before printing.
 - One shared design direction per package, printing and home delivery as shown on the site. On the team package only, a separate design for every shirt (for example a portrait of each team member) can be chosen instead, for ${f.surcharge} more per shirt.
 - Quantity-based shirt pricing. The displayed price per shirt and package total update according to the quantity tier shown on the ordering page.
 - A single shirt costs ${f.single} including personal design, printing and home delivery. Each occasion starts at 4 shirts in the form, and the customer can change the quantity up to 100; the price follows the quantity tier shown there. Price per shirt by quantity (the price list in force; the live form is authoritative): ${f.ladder}.
@@ -112,7 +112,7 @@ export function llmsFullText(pricing:Pricing):string{
 
 ## Identity
 
-PARTYPRINT (https://partyprint.co.il/) is an Israeli Hebrew-first studio for personalized printed shirts and wearable gifts. The studio turns a photo, short brief, inside joke, logo or event idea into a colorful shirt design with AI-assisted exploration and human creative direction. The customer reviews and approves the design before printing. Orders are delivered to the customer’s home.
+PARTYPRINT (https://partyprint.co.il/) is an Israeli Hebrew-first studio for personalized printed shirts and wearable gifts. The studio turns a photo, short brief, inside joke, logo or event idea into a colorful shirt design by the studio's designers. The customer reviews and approves the design before printing. Orders are delivered to the customer’s home.
 
 ## Services and audiences
 
@@ -160,7 +160,7 @@ The common typo “חלוצות לאירועים” is an alias of the canonical
 
 1. The customer chooses a package and quantity and optionally supplies an event date.
 2. The customer supplies a name, phone and email, all three required. A short idea and up to 10 reference images are optional and come in the next step. Sizes and colors are optional: customers may explicitly confirm them inside the form before sending, or complete them on the confirmation page or WhatsApp. Saving a request never requires collecting every size first.
-3. PARTYPRINT develops a shared design direction using AI-assisted exploration and human direction.
+3. PARTYPRINT develops a shared design direction in the studio.
 4. The customer reviews the design, receives one included revision round, and approves it.
 5. PARTYPRINT prints the approved shirts and coordinates home delivery.
 
