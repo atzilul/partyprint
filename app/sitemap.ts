@@ -45,7 +45,7 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
   const date=validDate(editorialModifiedAt(post.slug,post.updatedAt||post.publishedAt||fallbackDate));
   return date>latest?date:latest;
  },contentUpdatedAt);
- const paths=['/guides','/about','/work','/faq','/policies/shipping','/policies/returns','/privacy-policy','/terms'];
+ const paths=['/guides','/about','/work','/faq','/policies/shipping','/policies/returns','/privacy-policy','/accessibility','/terms'];
  return withLanguages([
   {url:base,lastModified:editorialUpdatedAt},
   {url:base+'/blog',lastModified:blogUpdatedAt},

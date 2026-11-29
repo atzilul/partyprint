@@ -28,7 +28,7 @@ export default async function OrderingGuide(){
   {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'PARTYPRINT',item:'https://partyprint.co.il/'},{'@type':'ListItem',position:2,name:'מדריך הזמנה',item:canonical}]},
   {'@type':'FAQPage',mainEntity:sections.map(section=>({'@type':'Question',name:section.question,acceptedAnswer:{'@type':'Answer',text:section.answer}}))}
  ]};
- return <main className="seo-page" dir="rtl"><SeoNav/><article className="seo-article">
+ return <main id="main" className="seo-page" dir="rtl"><SeoNav/><article className="seo-article">
  <header className="seo-article-header"><span className="seo-kicker">PARTYPRINT / לפני שמזמינים</span><h1>איך מזמינים חולצות<br/>בעיצוב אישי לקבוצה?</h1><p>{description}</p><p className="seo-editorial-note">בעריכת צוות PARTYPRINT · עודכן ב־2 בנובמבר 2026. המחיר והזמינות הקובעים נבדקים בטופס ובתיאום עם הסטודיו.</p></header>
  <div className="seo-quick-answer"><div><strong>מה צריך להכין?</strong><p>מספר חולצות, שם, טלפון ומייל. רעיון, תמונות ותאריך אירוע עוזרים; מידות וצבעים אפשר לבחור בטופס או להשלים אחרי השליחה. ממלאים בקשה ללא חיוב, מתאמים פרטים ומאשרים עיצוב לפני שמדפיסים.</p></div><OrderFormLink className="seo-primary-cta" href="/#order">מתחילים בבקשה ←</OrderFormLink></div>
  <nav aria-label="תוכן המדריך"><ul>{sections.map(section=><li key={section.id}><a href={'#'+section.id}>{section.question}</a></li>)}</ul></nav>

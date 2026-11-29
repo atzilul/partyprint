@@ -36,7 +36,7 @@ export default function RootLayout({
   return (
     <html lang="he" dir="rtl">
       <head><link rel="preload" href={rubikHeroFont} as="font" type="font/woff2" crossOrigin="anonymous"/><link rel="preload" href={assistantTextFont} as="font" type="font/woff2" crossOrigin="anonymous"/></head>
-      <body className="antialiased"><LanguageSuggestion/>{children}<LaunchOffer/><AttributionCapture/><LanguageSwitch/><SiteSeoFooter details={BUSINESS_DETAILS}/><AnalyticsConsent/><script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(structuredData).replace(/</g, "\\u003c")}}/></body>
+      <body className="antialiased"><a className="skip-link" href="#main">דילוג לתוכן</a><LanguageSuggestion/>{children}<LaunchOffer/><AttributionCapture/><LanguageSwitch/><SiteSeoFooter details={BUSINESS_DETAILS}/><AnalyticsConsent/><script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(structuredData).replace(/</g, "\\u003c")}}/></body>
     </html>
   );
 }

@@ -8,7 +8,7 @@ export type PolicyFlowStep = {icon: LucideIcon; title: string; text: string};
 export type PolicyFaqItem = {question: string; answer: string};
 
 export function PolicyLayout({children}:{children:ReactNode}) {
-  return <main className="seo-page policy-page" dir="rtl"><SeoNav/>{children}<SeoFooter/></main>;
+  return <main id="main" className="seo-page policy-page" dir="rtl"><SeoNav/>{children}<SeoFooter/></main>;
 }
 
 export function PolicyHero({eyebrow,title,highlight,intro,icon:Icon}:{eyebrow:string;title:string;highlight:string;intro:string;icon:LucideIcon}) {
@@ -20,7 +20,7 @@ export function PolicyFlow({steps}:{steps:PolicyFlowStep[]}) {
 }
 
 export function PolicyRibbon({icon:Icon,title,text,tone='acid'}:{icon:LucideIcon;title:string;text:string;tone?:'acid'|'dark'|'orange'}) {
-  return <aside className={`policy-ribbon ${tone}`}><Icon size={28}/><div><strong>{title}</strong><p>{text}</p></div></aside>;
+  return <div className={`policy-ribbon ${tone}`}><Icon size={28}/><div><strong>{title}</strong><p>{text}</p></div></div>;
 }
 
 export function PolicySection({number,title,children}:{number:string;title:string;children:ReactNode}) {

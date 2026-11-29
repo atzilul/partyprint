@@ -61,6 +61,6 @@ export default function AnalyticsConsent() {
         <button type="button" className="consent-details-toggle" aria-expanded={detailsOpen} aria-controls={detailsId} onClick={() => setDetailsOpen(current => !current)}>{detailsOpen ? 'פחות פרטים' : 'פרטים'}</button>
       </div>
     </section>}
-    <div className="consent-settings"><a href={PRIVACY_POLICY_PATH}>מדיניות פרטיות</a><span aria-hidden="true">·</span><button type="button" onClick={reopen}>הגדרות פרטיות ועוגיות</button></div>
+    <section className="consent-settings" aria-label="הגדרות פרטיות ועוגיות"><a href={PRIVACY_POLICY_PATH}>מדיניות פרטיות</a><span aria-hidden="true">·</span><button type="button" onClick={reopen}>הגדרות פרטיות ועוגיות</button></section>
   </>;
 }

@@ -25,6 +25,7 @@ export const PAGE_MODULES:Record<string,()=>Promise<PageModule>>={
  '/policies/shipping':()=>load(import('@/app/policies/shipping/page')),
  '/policies/returns':()=>load(import('@/app/policies/returns/page')),
  '/privacy-policy':()=>load(import('@/app/privacy-policy/page')),
+ '/accessibility':()=>load(import('@/app/accessibility/page')),
  '/thanks':()=>load(import('@/app/thanks/page')),
  '/track/[id]':()=>load(import('@/app/track/[id]/page')),
  '/design/[id]':()=>load(import('@/app/design/[id]/page')),

@@ -59,7 +59,7 @@
 
 /* ---------- Bundles ---------- */
 .bs-bundles{background:#f5f4ef}
-.bs-bundles h2 span{color:var(--orange)}
+.bs-bundles h2 span{color:var(--orange-text)}
 .bs-bundles .eyebrow{color:#777}
 .bs-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:stretch}
 .bs-card{--tilt:0deg;position:relative;display:flex;flex-direction:column;gap:14px;padding:30px 28px 26px;background:#b8d8ff;color:var(--ink);border:1px solid var(--ink);box-shadow:7px 7px 0 var(--ink);transform:rotate(var(--tilt));transition:transform .3s,box-shadow .3s}
