@@ -25,7 +25,7 @@ export type LandingHomeContent={
  examples:{eyebrow:string;title:[string,string];intro:string[];cards:{asset:string;alt:string;crop?:Crop;sticker:string;title:string;text:string;badge?:{text:string;extra?:boolean}}[];caption:string};
  /** Only where a separate design for every shirt is offered (the team package): the choice and its wording. */
  design?:{title:string;intro:string;shared:{label:string;price:string;text:string};individual:{label:string;price:string;text:string};priceIncludes:{shared:string;individual:string};includes:string;ladderNote:string};
- packages:{eyebrow:string;title:[string,string];intro:string[];includes:string[];button:string;ladderTitle:string;ladderHere:string;sideTitle:string;side:{title:string;text:string}[];foot:string};
+ packages:{eyebrow:string;title:[string,string];intro:string[];includes:string[];fine?:string;button:string;ladderTitle:string;ladderHere:string;sideTitle:string;side:{title:string;text:string}[];foot:string};
  confidence:{eyebrow:string;title:[string,string];intro:string[];summaryTag:string;summaryTitle:string;summaryText:string;summaryBold:string;checks:string[];cards:{title:string;text:string}[];contactTitle:string;contactText:string};
  statement:{asset:string;alt:string;tag:string;lines:string[];accent:string;link:string};
  order:{title:[string,string];text:string;points:string[];help:string};
@@ -50,7 +50,8 @@ const M={
  terms:'* העיצוב כולל סבב תיקונים אחד. כל סבב תיקונים נוסף כרוך בתשלום נוסף של {revisionFee} ₪.',
  inspoCaption:'התמונות בעמוד הן הדמיות AI להמחשת אפשרויות העיצוב.',
  examplesCaption:'הדמיות להשראה. העיצוב שלכם ייווצר במיוחד מהתמונות ומהבריף שלכם.',
- packIntro:['המחיר מוצג גם לפי חולצה.','כולל עיצוב אישי, הדפסה ומשלוח עד הבית.'],
+ packIntro:['המחיר מוצג גם לפי חולצה.','כולל עיצוב בהתאמה אישית, הדפסה ומשלוח עד הבית.'],
+ packFine:'ניתן להזמין עיצובים שונים לכל חולצה בתוספת תשלום.',
  packFoot:'* המחיר מחושב לפי מדרגת הכמות וכולל עיצוב ייחודי משותף, הדפסה ומשלוח עד הבית. נשלח לכם מחיר סופי לאישור לפני התשלום. עיצובים נוספים יתומחרו בנפרד.',
  colors:{title:'לבן, שחור או אפור',text:'בוחרים צבע ומידה לכל חולצה. אפשר לערבב, העיצוב נשאר אותו עיצוב.'},
  orderPoints:['עיצוב אישי עם AI ומגע אנושי','אתם רואים ומאשרים לפני הדפסה','הדפסה ומשלוח עד הבית כלולים במחיר'],
@@ -169,8 +170,8 @@ export const LANDING_HOME_CONTENT:Record<LandingVariantKey,LandingHomeContent>={
   packages:{
    eyebrow:'BRIDE SQUAD',
    title:['החבילה לכלה ולחברות.','הוסיפו את כולן.'],
-   intro:['המחיר מוצג גם לפי חולצה.','כולל עיצוב אישי, הדפסה ומשלוח עד הבית.','ככל שמצטרפות עוד חברות, המחיר לחולצה יורד.'],
-   includes:['עיצוב משותף אישי לכל החבורה','הדפסה ומשלוח עד הדלת','אישור שלכן לפני הדפסה'],
+   intro:[...M.packIntro,'ככל שמצטרפות עוד חברות, המחיר לחולצה יורד.'],
+   includes:['עיצוב אחד בהתאמה אישית לכל ההזמנה','הדפסה ומשלוח עד הדלת','אישור העיצוב שלכן לפני ההדפסה'],fine:M.packFine,
    button:'זאת החבילה שלנו',
    ladderTitle:'עוד חברה מצטרפת? המחיר לחולצה יורד',
    ladderHere:'אתן כאן',
@@ -320,7 +321,7 @@ export const LANDING_HOME_CONTENT:Record<LandingVariantKey,LandingHomeContent>={
    eyebrow:'SUPER FAMILY',
    title:['החבילה המשפחתית.','הוסיפו את כולם.'],
    intro:[...M.packIntro,'ככל שמצטרפים סבים, דודים וחברים, המחיר לחולצה יורד.'],
-   includes:['עיצוב משותף אישי לכל המשפחה','מידות ילדים ומבוגרים באותה הזמנה','אישור שלכם לפני הדפסה'],
+   includes:['עיצוב אחד בהתאמה אישית לכל ההזמנה','מידות ילדים ומבוגרים באותה הזמנה','אישור העיצוב שלכם לפני ההדפסה'],fine:M.packFine,
    button:'זאת החבילה שלנו',
    ladderTitle:'סבא וסבתא מצטרפים? המחיר לחולצה יורד',
    ladderHere:'אתם כאן',
@@ -449,7 +450,7 @@ export const LANDING_HOME_CONTENT:Record<LandingVariantKey,LandingHomeContent>={
    eyebrow:'THE WOLF PACK',
    title:['החבילה לחתן ולחבר׳ה.','הוסיפו את כולם.'],
    intro:[...M.packIntro,'ככל שמצטרפים עוד חבר׳ה, המחיר לחולצה יורד.'],
-   includes:['עיצוב משותף אישי לכל החבורה','הדפסה ומשלוח עד הדלת','אישור שלכם לפני הדפסה'],
+   includes:['עיצוב אחד בהתאמה אישית לכל ההזמנה','הדפסה ומשלוח עד הדלת','אישור העיצוב שלכם לפני ההדפסה'],fine:M.packFine,
    button:'זאת החבילה שלנו',
    ladderTitle:'עוד חבר מצטרף? המחיר לחולצה יורד',
    ladderHere:'אתם כאן',
@@ -719,7 +720,7 @@ export const LANDING_HOME_CONTENT:Record<LandingVariantKey,LandingHomeContent>={
    eyebrow:'YOUR OWN THING',
    title:['הרעיון שלכם.','בכל כמות.'],
    intro:[...M.packIntro,'ככל שמזמינים יותר חולצות, המחיר לחולצה יורד.'],
-   includes:['עיצוב אישי מהרעיון ומהתמונות שלכם','הדפסה ומשלוח עד הדלת','אישור שלכם לפני הדפסה'],
+   includes:['עיצוב אחד בהתאמה אישית לכל ההזמנה','הדפסה ומשלוח עד הדלת','אישור העיצוב שלכם לפני ההדפסה'],fine:M.packFine,
    button:'זאת החבילה שלנו',
    ladderTitle:'מזמינים יותר? המחיר לחולצה יורד',
    ladderHere:'אתם כאן',

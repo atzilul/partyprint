@@ -3780,5 +3780,12 @@
  "PARTYPRINT מציעה עיצוב אישי על חולצות מהתמונות ומהרעיון שלכם, מחולצה אחת ועד {0} חולצות בהזמנה.": "PARTYPRINT offers personal designs on shirts from your photos and your idea, from one shirt up to {0} shirts per order.",
  "כמה חולצות אפשר להזמין": "How many shirts you can order",
  "מחולצה אחת ועד {0} חולצות בהזמנה; ליותר מזה מדברים איתנו. אם זו מתנה לתאריך מסוים, כתבו את התאריך בטופס: העיצוב הראשון מגיע תוך {1} ימי עסקים, והמשלוח עד {2} ימי עסקים אחרי האישור.": "From one shirt up to {0} shirts per order; for more than that, talk to us. If it is a gift for a specific date, put the date in the form: the first design arrives within {1} business days, and delivery within {2} business days after approval.",
- "אפשר לפתח איור או כיתוב שמתבססים על התחביב וההומור שלו ולהשתמש בהם כעיצוב על חולצה. מזמינים מחולצה אחת ועד {0}.": "You can develop an illustration or a caption based on his hobby and humour and use them as the design on a shirt. Orders start from one shirt, up to {0}."
+ "אפשר לפתח איור או כיתוב שמתבססים על התחביב וההומור שלו ולהשתמש בהם כעיצוב על חולצה. מזמינים מחולצה אחת ועד {0}.": "You can develop an illustration or a caption based on his hobby and humour and use them as the design on a shirt. Orders start from one shirt, up to {0}.",
+ "המחיר מוצג גם לפי חולצה.<0/>כולל עיצוב בהתאמה אישית, הדפסה ומשלוח עד הבית.<1/><2>ככל שמזמינים יותר, המחיר לחולצה יורד.</2>": "The price is also shown per shirt.<0/>Includes a custom design, printing and home delivery.<1/><2>The more you order, the lower the price per shirt.</2>",
+ "כולל עיצוב בהתאמה אישית, הדפסה ומשלוח עד הבית.": "Includes a custom design, printing and home delivery.",
+ "כולל עיצוב בהתאמה אישית, הדפסה ומשלוח עד הבית": "Includes a custom design, printing and home delivery",
+ "עיצוב אחד בהתאמה אישית לכל ההזמנה": "One custom design for the whole order",
+ "אישור העיצוב שלכם לפני ההדפסה": "Your approval of the design before printing",
+ "ניתן להזמין עיצובים שונים לכל חולצה בתוספת תשלום.": "Different designs for each shirt can be ordered at an extra charge.",
+ "אישור העיצוב שלכן לפני ההדפסה": "Your approval of the design before printing"
 }
