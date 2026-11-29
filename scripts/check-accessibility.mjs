@@ -1,7 +1,6 @@
 // Accessibility gate: axe-core (WCAG 2.0/2.1 A and AA rules) on the built site, the way a visitor
 // sees it, at desktop and phone width. Critical and serious findings fail the run; moderate ones
-// are listed. Colour contrast is reported separately and does not fail the run while the brand
-// orange headings are a declared limitation in /accessibility.
+// are listed, colour contrast included.
 import {createRequire} from 'node:module';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {readFileSync} from 'node:fs';
@@ -13,7 +12,7 @@ const pages=['/','/faq','/ordering-guide','/buyers-guide','/about','/contact','/
 const order={critical:0,serious:1,moderate:2,minor:3};
 const browser=await chromium.launch({headless:true});const findings={};
 for(const viewport of [{width:1280,height:900},{width:390,height:844}]){
- const page=await browser.newPage({viewport});
+ const page=await browser.newPage({viewport,reducedMotion:'reduce'});// entrance animations would otherwise be sampled mid-fade
  for(const path of pages){
   await page.goto(base+encodeURI(path),{waitUntil:'networkidle',timeout:60000});
   await page.addScriptTag({content:axeSource});
@@ -26,6 +25,6 @@ await browser.close();
 const rows=Object.entries(findings).map(([id,f])=>({id,impact:f.impact,help:f.help,nodes:f.nodes,pages:[...f.pages],samples:f.samples})).sort((a,b)=>order[a.impact]-order[b.impact]||b.nodes-a.nodes);
 await mkdir('artifacts',{recursive:true});await writeFile('artifacts/accessibility-report.json',JSON.stringify({base,at:new Date().toISOString(),pages,rows},null,1));
 for(const r of rows)console.log(`${r.impact.padEnd(8)} ${r.id.padEnd(30)} nodes=${String(r.nodes).padStart(3)} page-views=${r.pages.length}  ${r.help}`);
-const blocking=rows.filter(r=>['critical','serious'].includes(r.impact)&&r.id!=='color-contrast');
+const blocking=rows.filter(r=>['critical','serious'].includes(r.impact));
 if(blocking.length){console.error('Accessibility gate: '+blocking.map(r=>r.id).join(', ')+' must be fixed.');process.exit(1);}
-console.log('Accessibility gate passed: no critical or serious findings besides the declared colour-contrast limitation.');
+console.log('Accessibility gate passed: no critical or serious findings.');
