@@ -59,7 +59,7 @@ export async function attemptMetaEvent(request:Request,input:MetaEventRequest):P
   try{details=JSON.parse(row.data) as ContactDetails;}catch{return 'failed';}
   const pack=packs[details.package],type=packageType(details.package);
   if(!pack||!type)return 'failed';
-  lead={email:details.email,phone:details.phone,value:details.pricePreview,packageName:pack.name,eventType:type,quantity:details.quantity};
+  lead={email:details.email,phone:details.phone,name:details.name,value:details.pricePreview,packageName:pack.name,eventType:type,quantity:details.quantity};
  }
  const now=Date.now();
  const event=await buildMetaEvent({
@@ -84,4 +84,4 @@ export async function attemptMetaEvent(request:Request,input:MetaEventRequest):P
   testEventCode:clean(env.META_TEST_EVENT_CODE)||undefined,
  });
 }
-type MetaCapiEventInput={lead?:{email:string;phone:string;value:number;packageName:string;eventType:string;quantity:number}};
+type MetaCapiEventInput={lead?:{email:string;phone:string;name?:string;value:number;packageName:string;eventType:string;quantity:number}};

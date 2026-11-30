@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {buildMetaEvent,claimMetaEventId,META_GRAPH_API_VERSION,normalizeMetaClientData,
- normalizeMetaEmail,normalizeMetaPhone,postMetaEvent,validMetaEventId,fbcFromClickId} from '../lib/meta-capi-payload.ts';
+ normalizeMetaEmail,normalizeMetaName,normalizeMetaPhone,postMetaEvent,validMetaEventId,fbcFromClickId} from '../lib/meta-capi-payload.ts';
 import {savedLeadEventId} from '../lib/analytics.ts';
 
 const contactId='79b44e8f-64da-4c5b-92e1-3c59d6e197a8';
@@ -37,17 +37,21 @@ test('builds safe payloads for all server event names',async()=>{
  assert.deepEqual(normalizeMetaClientData('FormStep',{step_number:99,step_name:'bad',request_mode:'order',phone:'0501234567'}),{request_mode:'order'});
 });
 
-test('normalizes and hashes only email and Israeli phone for Lead',async()=>{
- const lead={email:'  Maya.Test@Example.com ',phone:'054-123-4567',value:418.5,packageName:'יומולדת משפחתי',eventType:'family_birthday',quantity:4};
+test('normalizes and hashes the email, the Israeli phone, the name and the country for Lead',async()=>{
+ const lead={email:'  Maya.Test@Example.com ',phone:'054-123-4567',name:' מיקה  בן-דוד כהן ',value:418.5,packageName:'יומולדת משפחתי',eventType:'family_birthday',quantity:4};
  const event=await buildMetaEvent({...common,eventName:'Lead',clientData:{content_name:'order',content_category:'family_birthday'},lead});
  assert.equal(normalizeMetaEmail(lead.email),'maya.test@example.com');
  assert.equal(normalizeMetaPhone(lead.phone),'972541234567');
  assert.equal(normalizeMetaPhone('+972 54-123-4567'),'972541234567');
  assert.deepEqual(event.user_data.em,[hash('maya.test@example.com')]);
  assert.deepEqual(event.user_data.ph,[hash('972541234567')]);
+ assert.deepEqual(normalizeMetaName(lead.name),{first:'מיקה',last:'כהן'});
+ assert.deepEqual(normalizeMetaName('Dana'),{first:'dana'});assert.deepEqual(normalizeMetaName(' 123 '),{});assert.deepEqual(normalizeMetaName("O'Neil Mc-Kay 2"),{first:'oneil',last:'mckay'});
+ assert.deepEqual(event.user_data.fn,[hash('מיקה')]);assert.deepEqual(event.user_data.ln,[hash('כהן')]);assert.deepEqual(event.user_data.country,[hash('il')]);
+ const abroad=await buildMetaEvent({...common,eventName:'Lead',lead:{...lead,phone:'+44 20 7946 0958',name:'Dana'}});assert.equal(abroad.user_data.country,undefined);assert.equal(abroad.user_data.ln,undefined);assert.deepEqual(abroad.user_data.fn,[hash('dana')]);
  assert.deepEqual(event.custom_data,{content_category:'family_birthday',content_name:'יומולדת משפחתי',value:418.5,currency:'ILS',num_items:4});
  const json=JSON.stringify(event);
- for(const raw of [lead.email.trim(),lead.phone])assert.equal(json.includes(raw),false);
+ for(const raw of [lead.email.trim(),lead.phone,'מיקה','כהן'])assert.equal(json.includes(raw),false);
  assert.equal(json.includes('click-id'),true);
  assert.equal(savedLeadEventId('generate_lead',contactId),contactId);
  assert.equal(savedLeadEventId('complete_order_request',contactId),null);
