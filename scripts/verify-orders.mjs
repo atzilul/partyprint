@@ -77,6 +77,8 @@ for(const name of Object.keys(ids)){
 const leadBody=JSON.parse(byEvent.get('Lead').call.options.body),leadEvent=byEvent.get('Lead').event;
 assert.equal(leadEvent.custom_data.value,450);assert.equal(leadEvent.custom_data.currency,'ILS');assert.equal(leadEvent.custom_data.content_name,'יום הולדת משפחתי');assert.equal(leadEvent.custom_data.content_category,'family_birthday');assert.equal(leadEvent.custom_data.num_items,4);assert.equal(leadBody.test_event_code,'TEST987');
 assert.equal(leadEvent.user_data.fbc,'fb.1.1791300000000.test-click');assert(!JSON.stringify(leadEvent).includes('054-123-4567'));assert(!JSON.stringify(leadEvent).includes('PARTY10'));
+// The name and the country travel hashed only, as extra match keys next to the email and the phone.
+assert.equal(leadEvent.user_data.fn.length,1);assert.equal(leadEvent.user_data.ln.length,1);assert.equal(leadEvent.user_data.country.length,1);assert(!JSON.stringify(leadEvent).includes('מיקה'));assert(!JSON.stringify(leadEvent).includes('כהן'));
 const duplicate=await eventRoute.POST(makeEvent('Lead',leadId,{content_category:'family_birthday',content_name:'order'}));assert.equal(duplicate.status,204);await pause();assert.equal(metaCalls.length,4);
 const denied=await eventRoute.POST(new Request(base+'/api/events',{method:'POST',headers:eventHeaders,body:JSON.stringify({event_name:'PageView',event_id:crypto.randomUUID(),event_source_url:'https://partyprint.co.il/',metaConsent:'denied'})}));assert.equal(denied.status,204);await pause();assert.equal(metaCalls.length,4);
 // The contacts API sends the Lead itself when the browser reports permission (a blocked pixel does not lose it);

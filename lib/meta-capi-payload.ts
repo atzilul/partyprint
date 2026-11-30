@@ -21,7 +21,7 @@ export type MetaCapiInput = {
  fbp?: string;
  fbc?: string;
  clientData?: Record<string,unknown>;
- lead?: {email:string;phone:string;value:number;packageName:string;eventType:string;quantity:number};
+ lead?: {email:string;phone:string;name?:string;value:number;packageName:string;eventType:string;quantity:number};
 };
 
 const EVENT_UUID=/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
@@ -37,6 +37,16 @@ export function normalizeMetaPhone(value:string){
  if(digits.startsWith('00'))digits=digits.slice(2);
  if(digits.startsWith('0'))digits='972'+digits.slice(1);
  return digits;
+}
+/**
+ * First and last name the way Meta matches them: lowercase, without digits or punctuation,
+ * letters of any script kept. The first word is the first name; the last word is the family
+ * name when there are two words or more. A single word gives a first name only.
+ */
+export function normalizeMetaName(value:string|undefined):{first?:string;last?:string}{
+ const words=String(value||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{M}\s]/gu,'').split(/\s+/).filter(Boolean);
+ if(!words.length)return {};
+ return words.length>1?{first:words[0],last:words[words.length-1]}:{first:words[0]};
 }
 export async function sha256Hex(value:string){
  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));
@@ -91,6 +101,12 @@ export async function buildMetaEvent(input:MetaCapiInput):Promise<MetaCapiEvent>
   if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!/^\d{7,15}$/.test(phone))throw new Error('invalid_match_data');
   userData.em=[await sha256Hex(email)];
   userData.ph=[await sha256Hex(phone)];
+  // More match keys for the same person, hashed like the email: the name as typed in the form,
+  // and Israel when the phone is an Israeli number.
+  const name=normalizeMetaName(input.lead.name);
+  if(name.first)userData.fn=[await sha256Hex(name.first)];
+  if(name.last)userData.ln=[await sha256Hex(name.last)];
+  if(phone.startsWith('972'))userData.country=[await sha256Hex('il')];
   if(!Number.isFinite(input.lead.value)||input.lead.value<0||!Number.isInteger(input.lead.quantity)||input.lead.quantity<1)throw new Error('invalid_lead_value');
   Object.assign(customData,{
    value:Math.round(input.lead.value*100)/100,
