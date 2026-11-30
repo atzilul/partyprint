@@ -8,6 +8,10 @@ on:
         description: 'Commit the live site must report before the test runs (7+ characters, optional)'
         required: false
         default: ''
+      probe:
+        description: 'Set to 1 to only list the pixel requests of the first form step; no contact is saved'
+        required: false
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -27,6 +31,7 @@ jobs:
         env:
           PARTYPRINT_PLAYWRIGHT_ROOT: /tmp/partyprint-browser
           EXPECTED_COMMIT: ${{ inputs.expected_commit }}
+          PROBE: ${{ inputs.probe }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
