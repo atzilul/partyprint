@@ -10,7 +10,7 @@ import type {Pricing} from '@/lib/pricing';
 import {validPhone,validCalendarDate} from '@/lib/contact-validation';
 import {eventPlanning} from '@/lib/event-planning';
 import {paidCampaignOffer} from '@/lib/campaign-offer';
-import {track,siteEvent,packageType,quantityBand,requestMode,submitErrorType,trackSavedLead,CONSENT_EVENT} from '@/lib/analytics';
+import {track,siteEvent,packageType,quantityBand,requestMode,submitErrorType,trackSavedLead,CONSENT_EVENT,metaLeadContext} from '@/lib/analytics';
 import {saveReceipt,safeTrackingUrl} from '@/lib/request-receipt';
 import './order-flow.css';
 import OrderSizePicker from './order-size-picker';
@@ -73,7 +73,7 @@ export default function OrderRequestForm({pack,quantities,pricing,mode,openSigna
  async function captureContact(formElement:HTMLFormElement){
   begin();if(showContactErrors(contactErrors()))return;submitting.current=true;setBusy(true);onBusy(true);setError('');track('contact_save_attempt',{request_mode:requestMode(mode),package_type:packageType(pack)});
   const key=contactKey.current||createContactKey();contactKey.current=key;
-  try{const v=await contactRequest(key,'save',{name,phone,email:email.trim(),package:pack,quantity,mode,eventDate,source:source.current,attribution:readAttribution(),shirts:validateShirts(confirmedShirts,quantity)?confirmedShirts:[],couponCode:applied?.code||'',designMode:design},String(new FormData(formElement).get('website')||''));const next={...key,version:v.version};contactKey.current=next;storeContactKey(next);setContactSaved(true);void trackSavedLead(key.id,{request_mode:requestMode(mode),package_type:packageType(pack),quantity_band:quantityBand(quantity),coupon_status:applied?'accepted':'none',value:total,currency:'ILS',num_items:quantity},key.token);setStep(2);report(2);focusTitle();}
+  try{const v=await contactRequest(key,'save',{name,phone,email:email.trim(),package:pack,quantity,mode,eventDate,source:source.current,attribution:readAttribution(),shirts:validateShirts(confirmedShirts,quantity)?confirmedShirts:[],couponCode:applied?.code||'',designMode:design},String(new FormData(formElement).get('website')||''),metaLeadContext());const next={...key,version:v.version};contactKey.current=next;storeContactKey(next);setContactSaved(true);void trackSavedLead(key.id,{request_mode:requestMode(mode),package_type:packageType(pack),quantity_band:quantityBand(quantity),coupon_status:applied?'accepted':'none',value:total,currency:'ILS',num_items:quantity},key.token);setStep(2);report(2);focusTitle();}
   catch(e){if(e instanceof CaptureError&&e.status===404){contactKey.current=null;clearContactKey();setContactSaved(false);}if(e instanceof CaptureError&&e.status===409){try{const v=await contactRequest(key,'read');contactKey.current={...key,version:v.version};storeContactKey(contactKey.current);}catch{}}track('contact_save_error',{error_type:submitErrorType(e instanceof CaptureError?(e.status===0?'no_confirmation':e.status):'network')});setError(e instanceof Error?e.message:'לא הצלחנו לשמור. נסו שוב.');}
   finally{submitting.current=false;setBusy(false);onBusy(false);}
  }
