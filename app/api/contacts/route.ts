@@ -4,6 +4,7 @@ import {bindings} from '@/lib/order-store';
 import {readLimitedJson} from '@/lib/order-security';
 import {contactDetails,contactGrant,contactView,saveContact,validContactKey} from '@/lib/contact-leads';
 import {getOrder} from '@/lib/order-store';
+import {attemptMetaEvent} from '@/lib/meta-capi';
 const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow'};
 const fail=(error:string,status=400)=>Response.json({error},{status,headers});
 export async function POST(request:Request){
@@ -19,6 +20,10 @@ export async function POST(request:Request){
  if(!count)return fail('נשלחו יותר מדי בקשות. נסו שוב מאוחר יותר או פנו ב־WhatsApp.',429);
  await DB.prepare('DELETE FROM form_rate_limits WHERE expires_at < ?').bind(now).run();
  const details={...await contactDetails(v),...(languageOfRequest(request)!=='he'?{language:languageOfRequest(request) as string}:{})},result=await saveContact(id,token,details,Number(v.version)||0);
+ // The Lead for Meta goes from here too, so a blocked pixel does not lose it. The browser sends the
+ // same event id (the contact id); attemptMetaEvent claims it once, and Meta dedups the pixel copy.
+ const meta=v.meta&&typeof v.meta==='object'&&!Array.isArray(v.meta)?v.meta as Record<string,unknown>:null;
+ if(!('completed' in result&&result.completed)&&meta?.metaConsent==='granted'&&typeof meta.event_source_url==='string')void attemptMetaEvent(request,{event_name:'Lead',event_id:id,event_source_url:meta.event_source_url,metaConsent:'granted',contact:{id,token}}).catch(()=>{});
  return Response.json({saved:true,...result},{status:result.created?201:200,headers});
  }catch(e){const message=e instanceof Error?e.message:'';return fail(message==='invalid_contact'?'מלאו שם, טלפון ומייל תקינים.':message==='not_found'?'השמירה אינה זמינה בכרטיסייה הזו.':message==='conflict'?'הפרטים השתנו בכרטיסייה אחרת. רעננו ונסו שוב.':message==='too_large'?'הבקשה גדולה מדי.':'לא הצלחנו לשמור את הפרטים. הם נשארו בטופס, נסו שוב.',message==='invalid_contact'?400:message==='not_found'?404:message==='conflict'?409:message==='too_large'?413:503);}
 }

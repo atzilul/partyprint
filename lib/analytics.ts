@@ -323,6 +323,17 @@ function metaReady() {
 const CAMPAIGN_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'utm_source_platform', 'utm_creative_format', 'utm_marketing_tactic', 'gclid', 'gbraid', 'wbraid', 'dclid', 'fbclid'];
 
 /** Page URL without hash or query, keeping only campaign attribution parameters. */
+/**
+ * What the contacts API needs to send the Lead to Meta itself when the details are saved:
+ * the same permission the pixel uses, and the page without personal parameters. The server
+ * call reaches Meta even when a blocker stops the pixel; the shared event id (the contact
+ * id) keeps it one Lead. Null when Meta is not allowed or the pixel id is not known yet.
+ */
+export function metaLeadContext(): {metaConsent: 'granted'; event_source_url: string} | null {
+  if (typeof window === 'undefined' || !metaAllowed()) return null;
+  return {metaConsent: 'granted', event_source_url: safeLocation()};
+}
+
 function safeLocation() {
   const url = new URL(location.href), out = new URL(url.origin + url.pathname);
   for (const key of CAMPAIGN_KEYS) {
