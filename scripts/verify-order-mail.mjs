@@ -68,3 +68,20 @@ assert.ok(mailTest.html.includes('בדיקה קטנה. חיבור גדול ✳')
 assert.ok(mailTest.html.includes('href="https://partyprint.co.il/admin"'));
 
 console.log('Order mail: recipient, RTL, escaping, privacy, amount, lead and link checks passed.');
+
+// Company-events page request (/events) for the managers.
+{
+ const {renderEventsLead}=await import('../lib/order-mail-template.mjs');
+ const lead={id:'0f1e2d3c-4b5a-4968-8776-655443322110',createdAt:'2026-12-01T08:00:00.000Z',name:'<b>דנה</b>',company:'חברה & בע"מ',phone:'050-1234567',lines:['שם: <b>דנה</b>','חברה: חברה & בע"מ','טלפון: 050-1234567','כמה חולצות: 30']};
+ const opts={origin:'https://partyprint.co.il',adminUrl:'https://partyprint.co.il/admin?ticket=0f1e2d3c-4b5a-4968-8776-655443322110',whatsappUrl:'https://wa.me/972501234567?text=x'};
+ const {html,text}=renderEventsLead(lead,opts);
+ assert.ok(html.includes('lang="he" dir="rtl"'));
+ assert.ok(html.includes('פנייה חדשה מחברה'));
+ assert.ok(html.includes('&lt;b&gt;דנה&lt;/b&gt;'));
+ assert.ok(!html.includes('<b>דנה</b>'));
+ assert.ok(html.includes('חברה &amp; בע&quot;מ'));
+ assert.ok(html.includes('admin?ticket=0f1e2d3c-4b5a-4968-8776-655443322110'));
+ assert.ok(text.includes('0F1E2D3C')&&text.includes('כמה חולצות: 30'));
+ assert.ok(renderEventsLead({...lead,updated:true},opts).html.includes('פרטים עודכנו'));
+ console.log('Events page request email: escaped, right-to-left and linked to its ticket.');
+}

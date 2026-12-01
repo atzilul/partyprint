@@ -5,8 +5,9 @@ import {orderSummary} from './order-summary';
 import {bundleLinkDays,customerLinkDays} from './security';
 import {safeMailSubject} from './text';
 import {getTeam,getOwnerEmail} from './team';
-import {renderOrderMail,renderCustomerConfirmation,renderContactNotice,renderContactMessage,renderManagerMailTest,renderApprovalResponse,managerMailRecipients} from './order-mail-template.mjs';
+import {renderOrderMail,renderCustomerConfirmation,renderContactNotice,renderContactMessage,renderEventsLead,renderManagerMailTest,renderApprovalResponse,managerMailRecipients} from './order-mail-template.mjs';
 import {topicLabel} from './contact-messages';
+import {eventsLeadLines,type EventsLead} from './events-leads';
 import type {ContactMessage} from './contact-messages';
 
 import {bindings} from './order-store';
@@ -94,6 +95,20 @@ export async function sendContactMessageMail(env:MailEnv,message:ContactMessage&
   result=await sendResendMail(env,{to,reply_to:message.email,subject:safeMailSubject('PARTYPRINT · הודעה מהאתר מ'+message.name+' · '+reference),text:text as string,html:html as string},'partyprint/message/'+message.id,5000);
  }catch{result=mailFailure('preparation_failed')}
  return recordAttempt(result,'contact',message.id);
+}
+
+/** Tells the managers about a request from the company-events page (/events), with a ready WhatsApp reply. */
+export async function sendEventsLeadMail(env:MailEnv,lead:EventsLead&{id:string;createdAt:string;updated:boolean}):Promise<MailResult>{
+ let result:MailResult;
+ try{
+  const to=await recipients(),origin=publicOrigin(),reference=lead.id.slice(0,8).toUpperCase();
+  const config=mailConfiguration(env);
+  if(config.issue)return recordAttempt({...config.issue,recipients:to},'contact',lead.id);
+  const whatsappUrl=whatsappLink(lead.phone,'היי '+lead.name+', כאן PARTYPRINT. קיבלנו את הפנייה שלך ('+reference+') לחולצות ל'+lead.company+' ואנחנו כבר על זה.');
+  const {html,text}=renderEventsLead({id:lead.id,createdAt:lead.createdAt,updated:lead.updated,name:lead.name,company:lead.company,phone:lead.phone,lines:eventsLeadLines(lead)},{origin,adminUrl:origin+'/admin?ticket='+encodeURIComponent(lead.id),whatsappUrl});
+  result=await sendResendMail(env,{to,subject:safeMailSubject('PARTYPRINT · '+(lead.updated?'עדכון פנייה':'פנייה חדשה')+' מדף החברות · '+lead.company+' · '+reference),text,html},'partyprint/events/'+lead.id+'/'+lead.createdAt,5000);
+ }catch{result=mailFailure('preparation_failed')}
+ return recordAttempt(result,'contact',lead.id);
 }
 
 /** Tells the managers that a customer answered on the design approval page. A failure never undoes the answer. */

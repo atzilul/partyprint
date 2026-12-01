@@ -1,6 +1,7 @@
 'use client';
 import {useEffect} from 'react';
-import {track} from '@/lib/analytics';
+import {quantityBand,track,trackSavedLead} from '@/lib/analytics';
+import {validPhone} from '@/lib/contact-validation';
 
 type Tier=[number,number];
 type Slot={src:string;small:string;alt:string;tag:string};
@@ -11,8 +12,10 @@ export type EventsBehaviorConfig={tiers:Tier[];add:number;ref:number;min:number;
  * form that hands its details to WhatsApp, the mobile sticky bar and the rotating hero
  * photos. Ported from the owner's design draft; runs once on the server-rendered markup and
  * cleans up after itself when the visitor leaves the page.
+ * The request form saves the request on the server (app/api/events-lead: an open ticket in the
+ * admin panel and an email to the managers) and opens WhatsApp with the same details.
  * Measurement: WhatsApp and email links are counted by the site's link listener
- * (lib/analytics.ts); the form's own hand-off to WhatsApp is sent here as contact_whatsapp.
+ * (lib/analytics.ts); a saved request is a generate_lead, an unsaved one a contact_whatsapp.
  */
 export default function EventsBehavior({config}:{config:EventsBehaviorConfig}){
  useEffect(()=>{
@@ -91,16 +94,46 @@ export default function EventsBehavior({config}:{config:EventsBehaviorConfig}){
     lines.push('','(נשלח מהדף לחברות)');
     return lines.join('\n');
    };
+   // One id per request: sending again after "לתקן פרטים" updates the same ticket instead of opening another.
+   const leadId=typeof crypto!=='undefined'&&'randomUUID' in crypto?crypto.randomUUID():'';
+   let attempt=0;
+   const sentState=(state:'pending'|'saved'|'failed')=>{
+    const saved=state==='saved';
+    text('sentTag',saved?'יש!':'כמעט שם!');
+    text('sentTitle',saved?'קיבלנו את הפרטים.':'ההודעה מחכה לכם בוואטסאפ.');
+    text('sentText',saved?'נחזור אליכם בהקדם. ההודעה מחכה לכם גם בוואטסאפ, אם תרצו להמשיך משם.':'לוחצים "שלח" - ואנחנו כבר על זה.');
+    text('sentSaved',state==='failed'?'לא הצלחנו לשמור את הפרטים באתר. שלחו את ההודעה בוואטסאפ כדי שנקבל אותה.':'');
+   };
+   // Measurement: a request the server confirmed is a lead (generate_lead, deduplicated per request);
+   // one it could not save still went to WhatsApp, so it counts as a WhatsApp contact.
+   const leadParams=()=>{
+    const n=parseInt(field('qty').replace(/\D/g,''),10),q=Number.isFinite(n)&&n>=1?Math.min(n,100):0;
+    const per=q?tierFor(q)+(mode==='personal'?ADD:0):0;
+    return {request_mode:'lead',package_type:'team',...(q?{quantity_band:quantityBand(q),value:Math.min(per*q,100000),currency:'ILS',num_items:q}:{})};
+   };
+   const save=(current:number)=>{
+    if(!leadId){sentState('failed');track('contact_whatsapp',{cta_location:'order_form'});return;}
+    const ev=form.querySelector<HTMLInputElement>('input[name=event]:checked');
+    fetch('/api/events-lead',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({
+     id:leadId,name:field('name'),company:field('company'),phone:field('phone'),quantity:field('qty'),style:mode,
+     occasion:ev?.value||'',other:field('other'),eventDate:field('date'),website:field('website'),
+    })}).then(async response=>{
+     const body=await response.json().catch(()=>null) as {saved?:boolean}|null;
+     if(current!==attempt)return;
+     if(response.ok&&body?.saved){sentState('saved');void trackSavedLead(leadId,leadParams());}
+     else{sentState('failed');track('contact_whatsapp',{cta_location:'order_form'});}
+    }).catch(()=>{if(current===attempt){sentState('failed');track('contact_whatsapp',{cta_location:'order_form'});}});
+   };
    on(form,'submit',e=>{
     e.preventDefault();
-    const phone=field('phone').replace(/[^\d]/g,'');
-    const b1=bad('f-name',!field('name')),b2=bad('f-company',!field('company')),b3=bad('f-phone',phone.length<9||phone.length>12);
+    const b1=bad('f-name',!field('name')),b2=bad('f-company',!field('company')),b3=bad('f-phone',!validPhone(field('phone')));
     if(b1||b2||b3){form.querySelector<HTMLInputElement>('.ev-bad input')?.focus();return;}
     const msg=message(),wa='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
     const sentWa=$<HTMLAnchorElement>('sentWa'),sentMail=$<HTMLAnchorElement>('sentMail');
     if(sentWa)sentWa.href=wa;
     if(sentMail)sentMail.href='mailto:'+MAIL+'?subject='+encodeURIComponent('הצעה לחולצות לצוות - '+field('company'))+'&body='+encodeURIComponent(msg);
-    track('contact_whatsapp',{cta_location:'order_form'});
+    attempt++;sentState('pending');save(attempt);
+    // WhatsApp opens inside the click itself, so the browser does not block it; the save runs alongside.
     try{window.open(wa,'_blank','noopener');}catch{}
     form.hidden=true;const sent=$('sent');if(sent){sent.hidden=false;sent.scrollIntoView({behavior:'smooth',block:'center'});}
    });

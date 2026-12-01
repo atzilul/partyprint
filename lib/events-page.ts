@@ -244,7 +244,7 @@ ${stairs}
 <div style="margin-top: 38px"><a class="ev-wa" href="${wa}" target="_blank" rel="noopener" data-cta-location="contact"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#fff"></circle><path d="M9 12a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-5 4v-4a3 3 0 0 1-3-3z" fill="#1DA851"></path><circle cx="14" cy="16" r="1.7" fill="#fff"></circle><circle cx="18" cy="16" r="1.7" fill="#fff"></circle><circle cx="22" cy="16" r="1.7" fill="#fff"></circle></svg><span>דברו איתנו ב-<span dir="ltr">WhatsApp</span></span></a></div>
 </div>
 <div style="flex: 1 1 540px; min-width: 0">
-<form id="leadForm" class="ev-panel" novalidate data-cta-location="order_form">
+<form id="leadForm" class="ev-panel" novalidate data-cta-location="order_form" style="position: relative">
 <div class="ev-frow">
 <label class="ev-fld" id="f-name"><span>איך קוראים לך?</span><input name="name" autocomplete="name" required><em class="ev-err">רגע, חסר שם</em></label>
 <label class="ev-fld" id="f-company"><span>באיזו חברה?</span><input name="company" autocomplete="organization" required><em class="ev-err">לאיזו חברה ההצעה?</em></label>
@@ -269,13 +269,15 @@ ${stairs}
 <label class="ev-fld"><span>מתי האירוע? <small>לא חובה</small></span><input name="date" type="date"></label>
 </div>
 <p id="dateNote" class="ev-note" style="margin-top: 14px" aria-live="polite"></p>
+<label aria-hidden="true" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap">אתר<input name="website" tabindex="-1" autocomplete="off"></label>
 <button type="submit" class="ev-cta ev-submit">יאללה, תפתיעו אותנו${ARROW}</button>
-<p class="ev-micro">הפרטים נשלחים אלינו בוואטסאפ, בלחיצה אחת · בלי התחייבות</p>
+<p class="ev-micro">הפרטים מגיעים אלינו מיד, ונפתחים לכם גם בוואטסאפ · בלי התחייבות · <a href="/privacy-policy" style="text-decoration: underline; text-underline-offset: 3px">מדיניות הפרטיות</a></p>
 </form>
 <div id="sent" class="ev-panel" hidden style="text-align: center">
-<span class="ev-tag" style="font-size: 22px; transform: rotate(-3deg)">כמעט שם!</span>
-<h3 style="margin: 26px 0 0; font-weight: 900; font-size: 40px; line-height: 1.1">ההודעה מחכה לכם בוואטסאפ.</h3>
-<p style="margin: 14px 0 0; font-weight: 700; font-size: 20px; line-height: 1.5">לוחצים "שלח" - ואנחנו כבר על זה.</p>
+<span id="sentTag" class="ev-tag" style="font-size: 22px; transform: rotate(-3deg)">כמעט שם!</span>
+<h3 id="sentTitle" style="margin: 26px 0 0; font-weight: 900; font-size: 40px; line-height: 1.1">ההודעה מחכה לכם בוואטסאפ.</h3>
+<p id="sentText" style="margin: 14px 0 0; font-weight: 700; font-size: 20px; line-height: 1.5">לוחצים "שלח" - ואנחנו כבר על זה.</p>
+<p id="sentSaved" role="status" style="margin: 14px auto 0; max-width: 460px; font-weight: 700; font-size: 16px; line-height: 1.5"></p>
 <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 28px">
 <a id="sentWa" class="ev-cta" href="${wa}" target="_blank" rel="noopener" data-cta-location="confirmation">פתיחת וואטסאפ${ARROW}</a>
 <a id="sentMail" class="ev-mail" href="mailto:${contact.email}" data-cta-location="confirmation" style="font-weight: 700; font-size: 17px">מעדיפים מייל? שולחים את אותם פרטים מכאן</a>
