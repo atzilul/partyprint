@@ -77,11 +77,8 @@ export function eventsMarkup(p:EventsPricing,contact:{whatsapp:string;email:stri
 <section id="hero" style="position: relative; background: #CEF341; padding: 28px 24px 120px">
 <div class="ev-dots" aria-hidden="true" style="position: absolute; inset: 0"></div>
 <div style="position: relative; max-width: 1240px; margin: 0 auto">
-<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="/" aria-label="PARTY PRINT, לדף הבית">${image('logo-light-600','PARTY PRINT','','height: 60px; width: auto; display: block','fetchpriority="high"')}</a>
-<nav aria-label="ניווט בדף" style="display: flex; align-items: center; gap: 22px"><a href="#prices" style="font-weight: 900; font-size: 19px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 3px">כמה זה עולה?</a><a href="${wa}" target="_blank" rel="noopener" data-cta-location="header" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 4px solid #121212; border-radius: 999px; background: #fff; box-shadow: 4px 4px 0 #121212; font-weight: 900; font-size: 18px; text-decoration: none">וואטסאפ<span class="ev-pnum">&nbsp;<span dir="ltr">${phoneLtr}</span></span></a></nav>
-</header>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px; margin-top: 56px">
+<div style="display: flex; justify-content: flex-end"><a href="${wa}" target="_blank" rel="noopener" data-cta-location="header" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 4px solid #121212; border-radius: 999px; background: #fff; box-shadow: 4px 4px 0 #121212; font-weight: 900; font-size: 18px; text-decoration: none">וואטסאפ<span class="ev-pnum">&nbsp;<span dir="ltr">${phoneLtr}</span></span></a></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px; margin-top: 36px">
 <div style="flex: 1 1 540px; min-width: 0">
 <span class="ev-tag" style="font-size: 28px; transform: rotate(-3deg)">לצוותים שיודעים לחגוג</span>
 <h1 class="ev-hh" aria-label="האירוע הבא של החברה? כולם ידברו על החולצות!" style="margin: 36px 0 0; font-weight: 900; font-size: clamp(46px, 6.6vw, 100px); line-height: 1.04"><span class="ev-ln" aria-hidden="true"><span class="ev-w" style="--d: 0">האירוע</span> <span class="ev-w" style="--d: 1">הבא</span></span><br><span class="ev-ln" aria-hidden="true"><span class="ev-w" style="--d: 2">של</span> <span class="ev-w" style="--d: 3">החברה?</span></span><br><span class="ev-hl ev-hlA" aria-hidden="true" style="background: #FF6A0D; margin-top: 10px">כולם ידברו</span><br><span class="ev-hl ev-hlB" aria-hidden="true" style="background: #fff; border: 5px solid #121212; margin-top: 14px">על החולצות<span class="ev-bang">!</span></span></h1>
@@ -158,7 +155,7 @@ ${grid([
 </section>
 
 <!-- WHY -->
-<section style="background: #FEEB25; padding: 110px 24px">
+<section id="why" style="background: #FEEB25; padding: 110px 24px">
 <div style="max-width: 1240px; margin: 0 auto">
 <h2 style="margin: 0; font-weight: 900; font-size: clamp(42px, 5.4vw, 80px); line-height: 1.04; text-align: center">אתם מארגנים.<br><span class="ev-hl" style="background: #FF6A0D; transform: rotate(-2deg)">אנחנו דואגים</span><br>לכל השאר.</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 36px; margin-top: 64px">
@@ -171,7 +168,7 @@ ${grid([
 </section>
 
 <!-- HOW -->
-<section style="background: #D2B3FC; padding: 110px 24px">
+<section id="how" style="background: #D2B3FC; padding: 110px 24px">
 <div style="max-width: 1240px; margin: 0 auto; text-align: center">
 <h2 style="margin: 0; font-weight: 900; font-size: clamp(42px, 5.4vw, 80px); line-height: 1.04">ככה זה עובד.<br><span class="ev-hl" style="background: #FF6A0D; transform: rotate(-2deg)">בלי באגים.</span></h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px; margin-top: 64px; text-align: right">
@@ -231,6 +228,7 @@ ${stairs}
 
 <!-- OFFER -->
 <section id="offer" style="position: relative; background: #FF6A0D; padding: 120px 24px">
+<span id="order" aria-hidden="true"></span>
 <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
 <div style="flex: 1 1 440px; min-width: 0">
 <span class="ev-tag" style="font-size: 26px; transform: rotate(-3deg)">יאללה, מתחילים</span>
