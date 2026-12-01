@@ -31,7 +31,8 @@ async function html(path){
   const meta=[...r.body.matchAll(/<meta\b[^>]*>/gi)].map(m=>attributes(m[0]));
   check(path+' description',meta.some(a=>a.name==='description'&&a.content?.trim()));
   check(path+' title',/<title\b[^>]*>\s*[^<]+<\/title>/i.test(r.body));
-  check(path+' H1',(r.body.match(/<h1(?:\s|>)/gi)||[]).length===1);
+  // Counted in the rendered page only: a page's data script can carry a copy of its markup as text, which is not a heading.
+  check(path+' H1',(r.body.replace(/<script\b[\s\S]*?<\/script>/gi,'').match(/<h1(?:\s|>)/gi)||[]).length===1);
   check(path+' indexable',!meta.some(a=>a.name?.toLowerCase()==='robots'&&/\bnoindex\b/i.test(a.content||''))&&!/\bnoindex\b/i.test(r.headers.get('x-robots-tag')||''));
   let valid=true;
   for(const match of r.body.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
