@@ -51,6 +51,7 @@ export default async function sitemap():Promise<MetadataRoute.Sitemap>{
   {url:base+'/blog',lastModified:blogUpdatedAt},
   {url:base+'/ordering-guide',lastModified:new Date('2026-11-01T00:00:00.000Z')},
   {url:base+'/bundle-sale',lastModified:occasionsUpdatedAt,images:imageList('/og-team.jpg')},
+  {url:base+'/events',lastModified:new Date('2026-12-01T00:00:00.000Z'),images:imageList('/og-events.jpg')},
   ...[...BUNDLE_ANSWERS,...PRICE_ANSWERS].map(item=>({url:base+answerUrl(item),lastModified:new Date(item.updatedAt),images:imageList(item.heroImage?.src)})),
   {url:base+'/buyers-guide',lastModified:occasionsUpdatedAt},
   {url:base+'/contact',lastModified:occasionsUpdatedAt},

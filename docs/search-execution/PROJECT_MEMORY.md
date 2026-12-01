@@ -326,3 +326,15 @@ Graph רצות fire-and-forget עם timeout של 3 שניות; הודעות שג
 check-translations 0 בעיות. הרשומה: [business-facts-content-2026-11-25.md](business-facts-content-2026-11-25.md).
 טבלאות מידות (ברירת מחדל בקוד למבוגרים וילדים) וסכמת מוצר מורחבת מתוכננות בשינויים הבאים.
 
+### /events — דף נחיתה לאירועי חברה (2026-12-01)
+
+לבקשת הבעלים עלה הדף ״PARTY PRINT לחברות״ (טיוטה 2.1) בכתובת `/events`: ימי גיבוש, השקות,
+האקתונים וחגים במשרד. הקוד: `app/events/page.tsx`, הסימון `lib/events-page.ts`, ההתנהגות
+`components/events-behavior.tsx`, הסגנון `app/events/events.css` (כל המחלקות `ev-`, תחת `.ev`).
+המחירים במחשבון ובמדרגות נקראים ממחירון האדמין (`currentPricing`), כמו בשאר הדפים; התוספת
+לפורטרט אישי היא `individualDesignPrice`. הטופס שולח את הפרטים לוואטסאפ ואינו שומר פנייה בשרת,
+לכן הוא נמדד כ-`contact_whatsapp` (`cta_location: order_form`) ולא כ-`generate_lead`; קישורי
+הוואטסאפ והמייל נמדדים במאזין הקיים. הדף בעברית בלבד (לא ב-`PATTERNS`), נוסף ל-sitemap עם
+canonical משלו ותמונת שיתוף `/og-events.jpg`. התמונות הומרו ל-WebP (640/1080) והגופנים Rubik 500/700/900
+ו-Fredoka 700 מוגשים מהאתר (`app/assets/static/events-*`). נבדק מקומית: build, tsc, בדיקות ה-CI,
+check-translations (0 בעיות), audit החיפוש (0 שגיאות) ודפדפן בדסקטופ ובמובייל.
