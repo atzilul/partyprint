@@ -121,7 +121,7 @@ export default function OrderRequestForm({pack,quantities,pricing,mode,openSigna
  <OrderSizePicker quantity={quantity} value={confirmedShirts} draft={shirtDraft} onDraft={setShirtDraft} onConfirm={choices=>{setConfirmedShirts(choices);if(choices)fieldDone('shirts',true);}} disabled={busy} onOpenChange={setSizingOpen}/>
  {step===0&&priceSummary}
  {error&&<div id="request-save-error" className="pp-error error" role="alert" tabIndex={-1}><b>לא התקבל אישור שליחה</b><p>{error}</p></div>}
- {step===1&&<p className="pp-contact-notice">בלחיצה על המשך, השם, הטלפון, המייל ופרטי החולצות יישמרו ב־PARTYPRINT גם אם לא תשלימו את הרעיון. נחזור אליכם ידנית לצורך הטיפול בבקשה בלבד. אין חובה חוקית למסור פרטים; בלי פרטים תקינים לא ניתן לשמור בקשה בטופס. אפשר לפנות אלינו ב־WhatsApp. <a href="/privacy-policy">מדיניות פרטיות</a></p>}
+ {step===1&&<p className="pp-contact-notice">הפרטים נשמרים גם אם לא תשלימו את הרעיון, ונחזור אליכם רק בעניין הבקשה. <a href="/privacy-policy">מדיניות פרטיות</a></p>}
  <div className="pp-actions wizard-actions"><button type="submit" className="pp-primary form-submit" disabled={busy||(step===2&&couponBusy)}>{busy?<><LoaderCircle size={19} className="pp-spinner"/>{step===1?'שומרים את פרטי הקשר…':'הרעיון שלכם בדרך לסטודיו…'}</>:step===0?<>מגניב, ממשיכים לפרטים!<ArrowUpLeft size={19}/></>:step===1?<>שומרים פרטים וממשיכים לרעיון<ArrowUpLeft size={19}/></>:<>יאללה, הופכים את הרעיון לחולצה!<Sparkles size={19}/></>}</button></div>
  {pack===INDIVIDUAL_DESIGN_PACK&&<a className="pp-whatsapp-help" href={TEAM_QUESTIONS_URL} target="_blank" rel="noopener noreferrer" data-cta-location="order_form"><WhatsAppLogo size={21}/>שאלות? דברו איתנו</a>}
  {step>0&&<ResponsePromise/>}
