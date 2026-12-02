@@ -33,14 +33,19 @@ export function offerPolicies(){
  };
 }
 
-/** Facts every Product carries, from the owner's questionnaire (Nov 2026). */
+/**
+ * Facts every Product carries, from the owner's questionnaire (Nov 2026).
+ * The three shirt colours are listed under additionalProperty, not as Product
+ * `color`: Google reads `color` as the colour of one item and reports a list
+ * there as a duplicate field in merchant listings (Search Console, Dec 2026).
+ */
 export function productFacts(){
  return {
   material:'100% כותנה',
-  color:['לבן','שחור','אפור'],
   size:['S','M','L','XL','ילדים לפי גיל 2 עד 18'],
   audience:{'@type':'PeopleAudience',suggestedMinAge:2},
   additionalProperty:[
+   {'@type':'PropertyValue',name:'צבע',value:['לבן','שחור','אפור']},
    {'@type':'PropertyValue',name:'שיטת הדפסה',value:'DTF'},
    {'@type':'PropertyValue',name:'אזור הדפסה',value:'מלפנים בלבד, עד A3 למבוגרים ובדרך כלל A4 לילדים'},
    {'@type':'PropertyValue',name:'הוראות כביסה',value:'כביסה עד 40 מעלות, בלי מייבש'},
