@@ -371,7 +371,7 @@ console.log('PASS: all occasions start at four and support reduction to one with
   let optionalMail;globalThis.fetch=async(_url,options)=>{optionalMail=JSON.parse(options.body);return Response.json({id:'optional-email-test'});};
   assert(await mail.notifyOrder({...globalThis.testEnv,RESEND_API_KEY:'re_test_optional',MAIL_FROM:'test@example.com'},{...pending,email:''},link));assert.equal(Object.hasOwn(optionalMail,'reply_to'),false);assert(optionalMail.html.includes('לא נמסר'));
  }finally{globalThis.fetch=beforeFetch;globalThis.testEnv.RESEND_API_KEY=priorKey;globalThis.testEnv.MAIL_FROM=priorFrom;}
- console.log('PASS: quote saved with required email and explicit pending sizes; private capability-only, same-origin, bounded size PATCH with version/field/production locks; single shirt 180; reduction from four down to one is supported without a separate visible product; zero external requests.');
+ console.log('PASS: quote saved with explicit pending sizes; private capability-only, same-origin, bounded size PATCH with version/field/production locks; single shirt 180; reduction from four down to one is supported without a separate visible product; zero external requests.');
 }
 
 // Optional sizing can now be explicitly confirmed before saving any request
@@ -405,7 +405,7 @@ console.log('PASS: all occasions start at four and support reduction to one with
   globalThis.testUser=null;assert.equal((await contactAdmin.GET(get('/api/admin/contacts'))).status,403);assert.equal((await contactAdmin.POST(new Request(base+'/api/admin/contacts',{method:'POST',headers:{origin:base,'Content-Type':'application/json'},body:'{}'}))).status,403);
   const credentials=key(),input={action:'save',...credentials,version:0,...info};
   const orderCount=sql.prepare('SELECT count(*) AS n FROM orders').get().n;
-  reset();assert.equal((await send({...input,email:''})).status,400);assert.equal((await send(input,'https://attacker.test')).status,403);assert.equal((await send({...input,website:'bot'})).status,400);assert.equal(messages.length,0);
+  reset();assert.equal((await send({...input,email:'missing.at.sign'})).status,400);assert.equal((await send(input,'https://attacker.test')).status,403);assert.equal((await send({...input,website:'bot'})).status,400);assert.equal(messages.length,0);
   reset();const response=await send(input);assert.equal(response.status,201);const saved=await response.json();assert.equal(saved.saved,true);assert.equal(saved.id,credentials.id);assert.equal(saved.version,1);assert.equal(saved.details.email,info.email);assert.equal(saved.mailStatus,'accepted');assert.equal(sql.prepare('SELECT count(*) AS n FROM orders').get().n,orderCount);
   assert.equal(messages.length,1);assertBrandedContactEmail(messages[0]);assert.equal(messages[0].body.reply_to,info.email);assert.deepEqual(messages[0].body.to,[team.getOwnerEmail()]);assert(messages[0].body.text.includes(info.phone));assert(messages[0].body.text.includes(info.email));assert(messages[0].body.text.includes('/admin?contact='+credentials.id));assert(!messages[0].body.to.includes(info.email));
   assert.equal((await send(input)).status,200);assert.equal(messages.length,1,'Idempotent save does not resend');
@@ -429,11 +429,14 @@ console.log('PASS: all occasions start at four and support reduction to one with
   const existingLegacy=key();existingLegacy.id=id;reset();assert.equal((await send({action:'save',...existingLegacy,...info})).status,404);assert.equal(sql.prepare('SELECT count(*) AS n FROM contact_leads WHERE id=?').get(id).n,0);
   const expiring=key();reset();assert.equal((await send({action:'save',...expiring,...info})).status,201);sql.prepare('UPDATE contact_leads SET token_expires_at=? WHERE id=?').run(Date.now()-1,expiring.id);assert.equal((await send({action:'read',...expiring})).status,404);
   const concurrent=key();reset();const prior=messages.length;const pair=await Promise.all([send({action:'save',...concurrent,...info}),send({action:'save',...concurrent,...info})]);assert.deepEqual(pair.map(r=>r.status).sort(),[200,201]);assert.equal(messages.length,prior+1);assert.equal(sql.prepare('SELECT count(*) AS n FROM contact_leads WHERE id=?').get(concurrent.id).n,1);
-  reset();const invalidOrder=form('');assert.equal((await publicRoute.POST(post('/api/orders',invalidOrder))).status,400);
+  reset();const invalidOrder=form('missing.at.sign');assert.equal((await publicRoute.POST(post('/api/orders',invalidOrder))).status,400);
+  // The email is optional in the form: a contact and a request are saved with a phone alone, and the studio's notice says so.
+  const phoneOnly=key();reset();const beforePhoneOnly=messages.length;const phoneOnlySave=await send({action:'save',...phoneOnly,...info,email:''});assert.equal(phoneOnlySave.status,201);assert.equal((await phoneOnlySave.json()).details.email,'');assert.equal(messages.length,beforePhoneOnly+1);assert.equal(Object.hasOwn(messages.at(-1).body,'reply_to'),false);assert(messages.at(-1).body.text.includes('מייל: לא נמסר'));
+  reset();const phoneOnlyOrder=await publicRoute.POST(post('/api/orders',form('')));assert.equal(phoneOnlyOrder.status,201);assert.equal((await store.getOrder((await phoneOnlyOrder.json()).id)).email,'');
   const retryEndpoint=new Request(base+'/api/admin/contacts',{method:'POST',headers:{origin:base,'Content-Type':'application/json'},body:JSON.stringify({action:'resend',id:concurrent.id})});assert.equal((await contactAdmin.POST(retryEndpoint)).status,200);
   assertBrandedContactEmail(messages.at(-1));assert.deepEqual(messages.at(-1).body.to,[team.getOwnerEmail()]);
   const failure=key();globalThis.fetch=async()=>Response.json({name:'validation_error',message:'sender domain is not verified'},{status:403});reset();const failedMail=await send({action:'save',...failure,...info});assert.equal(failedMail.status,201);assert.equal((await failedMail.json()).mailStatus,'domain_not_verified');assert(await contactStore.contactGrant(failure.id,failure.token));
-  console.log('PASS: required-email contact capture persists separately before ideas; owner-only plain email, no customer reminder; private resume, CSRF/body/capability/version/expiry/rate protections; deduped completion/coupon; no real external requests.');
+  console.log('PASS: contact capture (email optional) persists separately before ideas; owner-only plain email, no customer reminder; private resume, CSRF/body/capability/version/expiry/rate protections; deduped completion/coupon; no real external requests.');
  }finally{globalThis.fetch=oldFetch;globalThis.testEnv.RESEND_API_KEY=oldKey;globalThis.testEnv.MAIL_FROM=oldFrom;db.batch=oldBatch;}
 }
 // A customer on a translated page gets the confirmation email in their language; the branded-template check must not block it.

@@ -11,7 +11,7 @@ const AUTHOR={email:'site@partyprint.co.il',name:'האתר (אוטומטי)'};
 const mailLine=(status:string)=>status==='accepted'?'המייל למנהלים נשלח.':status==='pending'?'המייל למנהלים בדרך.':'המייל למנהלים נכשל ('+status+'); הפרטים נמצאים כאן ובמסך פרטי הקשר.';
 function describe(id:string,d:ContactDetails,mailStatus:string){
  return ['הלקוח/ה מילא/ה פרטי קשר ולא שלח/ה את הטופס. כדאי לחזור אליו/ה.','',
-  'טלפון: '+d.phone,'מייל: '+d.email,'אירוע: '+packageLabel(d.package,d.designMode),'כמות חולצות: '+d.quantity,'תאריך האירוע: '+(d.eventDate||'לא נמסר'),'מחיר בסיס לפני מבצע: '+d.pricePreview+' ₪','מקור: '+(d.source||'direct'),'',
+  'טלפון: '+d.phone,'מייל: '+(d.email||'לא נמסר'),'אירוע: '+packageLabel(d.package,d.designMode),'כמות חולצות: '+d.quantity,'תאריך האירוע: '+(d.eventDate||'לא נמסר'),'מחיר בסיס לפני מבצע: '+d.pricePreview+' ₪','מקור: '+(d.source||'direct'),'',
   mailLine(mailStatus),'פרטי הקשר במערכת: '+publicOrigin()+'/admin?contact='+encodeURIComponent(id)].join('\n');
 }
 export async function openContactTicket(id:string,d:ContactDetails,mailStatus:string){

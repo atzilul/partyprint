@@ -108,3 +108,14 @@ main:has(.pp-request:focus-within)>.mobile-sticky,body:has(.pp-size-dialog[open]
 .pp-order-flow .pp-whatsapp-help:hover{background:#1fc45c}
 .pp-order-flow .pp-whatsapp-help:active{transform:translateY(1px)}
 .pp-order-flow .pp-whatsapp-help svg{flex-shrink:0}
+
+/* What the visitor is promised, above everything else in the form: nothing is paid now, and the three things that happen. */
+.pp-nopay{margin:0 0 var(--space-pp-lg);padding:var(--space-pp-md) var(--space-pp-lg) var(--space-pp-lg);border:2px solid var(--color-pp-ink);border-radius:var(--radius-pp-input);background:var(--color-pp-success-soft);color:var(--color-pp-ink)}
+.pp-nopay-title{display:flex;align-items:center;gap:var(--space-pp-sm);margin:0!important;font-family:var(--font-pp-display);font-size:22px;font-weight:700;line-height:1.3;color:var(--color-pp-success)}.pp-nopay-title svg{flex-shrink:0}
+.pp-nopay-steps{display:flex;align-items:stretch;gap:var(--space-pp-xs);margin:var(--space-pp-md) 0;padding:0;list-style:none}
+.pp-nopay-steps li{display:flex;align-items:center;gap:var(--space-pp-xs);flex:1 1 0;min-width:0}.pp-nopay-steps li>svg{flex-shrink:0;color:var(--color-pp-success)}
+.pp-nopay-steps li>span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-pp-xs);flex:1;min-width:0;height:100%;padding:var(--space-pp-sm) var(--space-pp-xs);border:1px solid var(--color-pp-ink);border-radius:var(--radius-pp-input);background:var(--color-pp-paper);text-align:center;font-size:var(--text-pp-sm);font-weight:700;line-height:1.3;text-wrap:balance}
+.pp-nopay-note{margin:0!important;font-size:var(--text-pp-base);font-weight:600;line-height:1.5}.pp-nopay-note>*{display:inline-block}.pp-nopay[data-compact=true]{padding-bottom:var(--space-pp-md)}.pp-nopay[data-compact=true] .pp-nopay-title{font-size:var(--text-pp-lg);margin-bottom:var(--space-pp-xs)!important}.pp-nopay[data-compact=true] .pp-nopay-note{font-size:var(--text-pp-sm)}
+.pp-size-dialog-note{margin:var(--space-pp-lg) 0 0}
+.pp-size-dialog>footer .pp-size-later{width:100%;min-height:48px}
+.pp-request .pp-size-entry[data-state=later]{background:var(--color-pp-soft)}

@@ -98,8 +98,9 @@ export async function buildMetaEvent(input:MetaCapiInput):Promise<MetaCapiEvent>
  if(input.eventName==='Lead'){
   if(!input.lead)throw new Error('missing_lead_data');
   const email=normalizeMetaEmail(input.lead.email),phone=normalizeMetaPhone(input.lead.phone);
-  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!/^\d{7,15}$/.test(phone))throw new Error('invalid_match_data');
-  userData.em=[await sha256Hex(email)];
+  // The form asks for a phone and leaves the email optional: a lead without an email is matched by phone.
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!/^\d{7,15}$/.test(phone))throw new Error('invalid_match_data');
+  if(email)userData.em=[await sha256Hex(email)];
   userData.ph=[await sha256Hex(phone)];
   // More match keys for the same person, hashed like the email: the name as typed in the form,
   // and Israel when the phone is an Israeli number.

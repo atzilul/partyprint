@@ -46,7 +46,7 @@ export async function POST(request:Request){
  const code=String(data.get('coupon')||'').trim().toUpperCase();let coupon=null,discount=0;if(code){coupon=await getCoupon(code);if(!coupon)return fail('קוד המבצע לא נמצא.');try{discount=couponDiscount(coupon,subtotal,quantity,pack)}catch{return fail('קוד המבצע אינו פעיל או לא מתאים להזמנה.')}}const total=Math.round((subtotal-discount)*100)/100;
  if(data.has('expectedPrice')&&Number(data.get('expectedPrice'))!==total)return fail('המחיר עודכן. בדקו את הסכום החדש ולחצו שוב על שליחה.',409);
  if(!name||name.length>100||!validPhone(phone)||brief.length>3000||email.length>150||!['lead','order','custom'].includes(mode))return fail('בדקו שהשם והטלפון מלאים ותקינים.');
- if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return fail('כתובת המייל אינה תקינה.');
+ if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return fail('כתובת המייל אינה תקינה.');
  let shirts:unknown;try{shirts=JSON.parse(String(data.get('shirts')||'[]'))}catch{return fail('בחרו מידות וצבעים תקינים.')}
  const details=String(data.get('shirtDetailsStatus')||'');if(details&&!['pending','complete'].includes(details))return fail('מצב המידות אינו תקין.');
  const shirtDetailsStatus: 'pending'|'complete'=details==='pending'||mode==='lead'&&details!=='complete'?'pending':'complete';

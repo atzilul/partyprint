@@ -128,7 +128,8 @@ try{
      check('Approval does not duplicate GA or Meta PageView',eventCount(s,'page_view')===1&&metaEvents(s).filter(x=>x[1]==='PageView').length===1);
     }
     const form=page.locator('#order-form');await form.scrollIntoViewIfNeeded();
-    await form.getByRole('button',{name:'מגניב, ממשיכים לפרטים!',exact:true}).click();
+    // Sizes are asked for before the contact step; this flow answers that they are not known yet.
+    await form.getByRole('button',{name:'בוחרים מידות וצבעים',exact:true}).click();await page.locator('#order-size-dialog').getByRole('button',{name:'עוד לא יודעים את כל המידות',exact:true}).click();
     await form.locator('input[name="name"]').fill('בדיקת פרטיות סינתטית');
     await form.locator('input[name="phone"]').fill('0500000000');
     await form.locator('input[name="email"]').fill('qa-measurement@example.invalid');
@@ -148,7 +149,7 @@ try{
      check('Server Lead shares browser eventID',leadServer.length===1&&leadPixel.length===1&&leadServer[0]?.event_id===leadPixel[0]?.[3]?.eventID);
      check('Server Lead payload excludes raw contact details',leadServer.length===1&&!JSON.stringify(leadServer[0]).includes('qa-measurement@example.invalid')&&!JSON.stringify(leadServer[0]).includes('0500000000'));
     for(let attempt=1;attempt<=3;attempt++){
-     await form.getByRole('button',{name:'יאללה, הופכים את הרעיון לחולצה!',exact:true}).click();
+     await form.getByRole('button',{name:'שולחים את הבקשה',exact:true}).click();
      await page.waitForFunction(n=>window.dataLayer?.filter(x=>Array.from(x)[0]==='event'&&Array.from(x)[1]===(n<3?'form_submit_error':'complete_order_request')).length>=(n<3?n:1),attempt);
      s=await snapshot();
      check(attempt===1?'Final server error keeps the saved lead without completion':attempt===2?'Missing final confirmation is not completion':'Final confirmation emits one completion',eventCount(s,'generate_lead')===1&&eventCount(s,'complete_order_request')===(attempt===3?1:0));
