@@ -93,3 +93,32 @@ allows five messages an hour per visitor. The navigation's "דברו איתנו"
 audience pages and the bundle sale leads here. WhatsApp, phone and email clicks are measured
 by the existing `contact_*` events with `cta_location` `hero` or `contact`; the form adds no
 new event.
+
+## Plain wording, sizes before contacts, optional email (December 2026)
+
+The owner was told the form is too complicated and asked for wording a child would follow.
+
+- **Promise strip.** Above the progress box the form opens with "לא משלמים עכשיו", three
+  cards ("שולחים בקשה", "מקבלים עיצוב", "מאשרים ומזמינים") and "משלמים רק אחרי שאישרתם את
+  העיצוב. בלי התחייבות." On the contact and idea steps the cards are hidden and the title and
+  sentence stay.
+- **Sizes and colours come before the contact step.** Continuing from the first step without
+  an answer opens the size dialog instead of the contact step; so does the "פרטי קשר" step
+  button. The dialog has two answers: "אישור המידות לבקשה", or "עוד לא יודעים את כל המידות",
+  which lets the visitor continue with `shirtDetailsStatus` `pending`, as before. An answer
+  given from the first button continues to the contact step; an answer given from the
+  "מידות וצבעים" entry keeps the visitor where they were. The first button names what comes
+  next ("בוחרים מידות וצבעים", then "ממשיכים לפרטי קשר"). A changed quantity asks again,
+  because the saved choice no longer covers every shirt. The server is unchanged: it still
+  accepts a request with pending sizes, so every "sizes can be completed later" statement on
+  the site stays true.
+- **2XL.** `SIZES` in `lib/catalog.ts` is S, M, L, XL, 2XL, and every size control follows it
+  (the form, the confirmation page, the admin order editor). The size chart has no 2XL row
+  until the owner enters its width and length in the admin panel (which now takes five
+  rows); until then the guide says so and points to WhatsApp.
+- **Email is optional.** The form validates an email only when one is typed, and
+  `/api/contacts` and `/api/orders` accept an empty one. Without an email there is no
+  customer confirmation mail (`customerEmailStatus` `not_requested`); the studio's notices
+  print "לא נמסר" and carry no reply-to. The Meta Lead from the server is matched by phone
+  and name when there is no email (`lib/meta-capi-payload.ts`); a mistyped email is still
+  refused.

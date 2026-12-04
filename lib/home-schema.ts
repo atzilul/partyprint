@@ -42,7 +42,7 @@ export function offerPolicies(){
 export function productFacts(){
  return {
   material:'100% כותנה',
-  size:['S','M','L','XL','ילדים לפי גיל 2 עד 18'],
+  size:['S','M','L','XL','2XL','ילדים לפי גיל 2 עד 18'],
   audience:{'@type':'PeopleAudience',suggestedMinAge:2},
   additionalProperty:[
    {'@type':'PropertyValue',name:'צבע',value:['לבן','שחור','אפור']},

@@ -78,7 +78,7 @@ export async function sendContactMail(env:MailEnv,contact:{id:string;version:num
   const d=contact.details,reference=contact.id.slice(0,8).toUpperCase();
   const whatsappUrl=whatsappLink(d.phone,'היי '+d.name+', כאן PARTYPRINT. קיבלנו את הפנייה '+reference+' ל־'+d.quantity+' חולצות ('+contact.packageName+') וחוזרים אליך עם כיוון ראשון בהקדם. בינתיים, יש תמונה שאתם הכי אוהבים?');
   const {html,text}=renderContactNotice(contact,{origin,adminUrl:url,attempt,sourceLine:d.attribution?describeAttribution(d.attribution):(d.source||'direct'),whatsappUrl,promise:RESPONSE_PROMISE_STATIC});
-  result=await sendResendMail(env,{to,reply_to:contact.details.email,subject:safeMailSubject('PARTYPRINT · פרטי קשר '+(attempt==='initial'?'חדשים':'עודכנו')+' מ'+contact.details.name+' · '+contact.id.slice(0,8).toUpperCase()),text,html},'partyprint/contact/'+contact.id+'/'+attempt,3000);
+  result=await sendResendMail(env,{to,...(contact.details.email?{reply_to:contact.details.email}:{}),subject:safeMailSubject('PARTYPRINT · פרטי קשר '+(attempt==='initial'?'חדשים':'עודכנו')+' מ'+contact.details.name+' · '+contact.id.slice(0,8).toUpperCase()),text,html},'partyprint/contact/'+contact.id+'/'+attempt,3000);
  }catch{result=mailFailure('preparation_failed')}
  return recordAttempt(result,'contact',contact.id);
 }

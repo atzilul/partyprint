@@ -20,7 +20,8 @@ if(expected&&publicCommit!==expected){console.error('Live site is at '+publicCom
 const runId=new Date().toISOString().replace(/[-:T]/g,'').slice(0,12);
 const scenarios=[
  {key:'pixel',block:false,name:'בדיקת מערכת E2E פיקסל',phone:'0500000101',email:'qa-e2e-pixel-'+runId+'@partyprint.co.il'},
- {key:'blocked',block:true,name:'בדיקת מערכת E2E חסום',phone:'0500000102',email:'qa-e2e-blocked-'+runId+'@partyprint.co.il'},
+ // The blocked-pixel visitor also leaves the email empty, as the form allows: the server Lead must still go out, matched by phone.
+ {key:'blocked',block:true,name:'בדיקת מערכת E2E חסום',phone:'0500000102',email:''},
 ];
 const report={base,publicCommit,at:new Date().toISOString(),runId,scenarios:[]};
 // PROBE=1: load the page and take the first form step only (no contact is saved), and list every
@@ -54,10 +55,12 @@ for(const s of scenarios){
  const form=page.locator('#order form').first();
  await form.scrollIntoViewIfNeeded();
  await form.locator('button[type=submit]').click();
+ // The form asks for sizes and colours before the contact step; the check answers that they are not known yet.
+ const later=page.locator('#order-size-dialog .pp-size-later');try{await later.waitFor({timeout:5000});await later.click();}catch{}
  await form.locator('input[name=name]').waitFor({timeout:15000});
  await form.locator('input[name=name]').fill(s.name);
  await form.locator('input[name=phone]').fill(s.phone);
- await form.locator('input[name=email]').fill(s.email);
+ if(s.email)await form.locator('input[name=email]').fill(s.email);
  await form.locator('button[type=submit]').click();
  for(let i=0;i<40&&(!seen.contactStatus||(!s.block&&!seen.pixelLead));i++)await page.waitForTimeout(500);
  await page.waitForTimeout(3000);

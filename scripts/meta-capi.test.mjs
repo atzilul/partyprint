@@ -50,6 +50,9 @@ test('normalizes and hashes the email, the Israeli phone, the name and the count
  assert.deepEqual(event.user_data.fn,[hash('מיקה')]);assert.deepEqual(event.user_data.ln,[hash('כהן')]);assert.deepEqual(event.user_data.country,[hash('il')]);
  const abroad=await buildMetaEvent({...common,eventName:'Lead',lead:{...lead,phone:'+44 20 7946 0958',name:'Dana'}});assert.equal(abroad.user_data.country,undefined);assert.equal(abroad.user_data.ln,undefined);assert.deepEqual(abroad.user_data.fn,[hash('dana')]);
  assert.deepEqual(event.custom_data,{content_category:'family_birthday',content_name:'יומולדת משפחתי',value:418.5,currency:'ILS',num_items:4});
+ // The form leaves the email optional: such a lead is matched by phone and name, and a mistyped email is still refused.
+ const phoneOnly=await buildMetaEvent({...common,eventName:'Lead',lead:{...lead,email:''}});assert.equal(phoneOnly.user_data.em,undefined);assert.deepEqual(phoneOnly.user_data.ph,[hash('972541234567')]);assert.deepEqual(phoneOnly.user_data.fn,[hash('מיקה')]);
+ await assert.rejects(buildMetaEvent({...common,eventName:'Lead',lead:{...lead,email:'not-an-email'}}),/invalid_match_data/);
  const json=JSON.stringify(event);
  for(const raw of [lead.email.trim(),lead.phone,'מיקה','כהן'])assert.equal(json.includes(raw),false);
  assert.equal(json.includes('click-id'),true);

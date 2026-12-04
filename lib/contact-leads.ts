@@ -19,7 +19,7 @@ export async function contactGrant(id:string,token:string){if(!validContactKey(i
 export function contactView(row:ContactRow){return {id:row.id,version:row.version,createdAt:row.created_at,updatedAt:row.updated_at,mailStatus:row.mail_status,details:JSON.parse(row.data) as ContactDetails};}
 export async function contactDetails(value:Record<string,unknown>):Promise<ContactDetails>{
  const name=typeof value.name==='string'?cleanSingleLine(value.name,100):'',phone=typeof value.phone==='string'?value.phone.trim():'',email=typeof value.email==='string'?value.email.trim():'',pack=Number(value.package),quantity=Number(value.quantity),mode=String(value.mode||''),eventDate=String(value.eventDate||'');
- if(!name||String(value.name).length>100||!validPhone(phone)||email.length>150||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!isPackageQuantity(pack,quantity)||!['lead','order','custom'].includes(mode))throw Error('invalid_contact');
+ if(!name||String(value.name).length>100||!validPhone(phone)||email.length>150||email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!isPackageQuantity(pack,quantity)||!['lead','order','custom'].includes(mode))throw Error('invalid_contact');
  if(eventDate&&(!validCalendarDate(eventDate)||eventDate<new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Jerusalem'})))throw Error('invalid_contact');
  const shirts=value.shirts===undefined?[]:value.shirts;if(!Array.isArray(shirts)||shirts.length&&!validateShirts(shirts,quantity))throw Error('invalid_contact');
  const source=String(value.source||'direct').replace(/[^a-zA-Z0-9_ .-]/g,'').slice(0,100)||'direct';
