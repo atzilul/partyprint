@@ -34,7 +34,7 @@ if(process.env.PROBE==='1'){
  page.on('requestfailed',request=>{if(/facebook\.(com|net)/.test(request.url()))calls.push({failed:request.failure()?.errorText,url:request.url().slice(0,120)});});
  await page.goto(base+'/lp/family?utm_source=e2e&utm_campaign=pixel-probe',{waitUntil:'networkidle',timeout:60000});
  const state=await page.evaluate(()=>({fbq:typeof window.fbq,loaded:!!window.fbq?.loaded,version:window.fbq?.version||'',queue:window.fbq?.queue?.length??null,ua:navigator.userAgent,webdriver:navigator.webdriver}));
- const form=page.locator('#order form').first();await form.scrollIntoViewIfNeeded();await form.locator('button[type=submit]').click();await page.waitForTimeout(6000);
+ const form=page.locator('#order form').first();await form.scrollIntoViewIfNeeded();await form.locator('.pp-intro-start').click();await form.locator('button[type=submit]').click();await page.waitForTimeout(6000);
  console.log(JSON.stringify({probe:true,publicCommit,state,calls},null,1));
  await browser.close();process.exit(0);
 }
@@ -54,6 +54,8 @@ for(const s of scenarios){
  await page.goto(base+'/lp/family?utm_source=e2e&utm_campaign=lead-check',{waitUntil:'networkidle',timeout:60000});
  const form=page.locator('#order form').first();
  await form.scrollIntoViewIfNeeded();
+ // The form opens on a short explanation with one button; the shirts step follows it.
+ await form.locator('.pp-intro-start').click();
  await form.locator('button[type=submit]').click();
  // The form asks for sizes and colours before the contact step; the check answers that they are not known yet.
  const later=page.locator('#order-size-dialog .pp-size-later');try{await later.waitFor({timeout:5000});await later.click();}catch{}
