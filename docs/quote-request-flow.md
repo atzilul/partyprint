@@ -122,3 +122,34 @@ The owner was told the form is too complicated and asked for wording a child wou
   print "לא נמסר" and carry no reply-to. The Meta Lead from the server is matched by phone
   and name when there is no email (`lib/meta-capi-payload.ts`); a mistyped email is still
   refused.
+
+## An opening screen, one place for sizes, progress first (December 2026)
+
+The owner reported that visitors still got tangled: the first screen explained the process
+and asked for the shirts at the same time, the sizes were offered on more than one step, and
+the first button named the step the visitor was already on. This replaces the matching parts
+of the section above.
+
+- **Opening screen.** The form opens on the explanation alone: "לא משלמים עכשיו", the three
+  cards, "משלמים רק אחרי שאישרתם את העיצוב. בלי התחייבות." and one button, "מתחילים לעצב".
+  The wrapper carries `data-step="0"`; the shirts step is still `1`. The fields are in the
+  page from the start (hidden), so the server-rendered form is unchanged. A visitor who
+  started in this tab (`sessionStorage` `partyprint-form-started`) or whose contact is
+  already saved goes straight to the steps. `form_start` / `begin_order_request` fire on
+  "מתחילים לעצב" or on the first interaction, not when a page button scrolls to the form.
+- **Progress first.** The progress box is the first thing in the form on every screen. On
+  the opening screen it shows the three steps as still ahead (`aria-valuenow` `0`, no step
+  current, step labels not clickable). The explanation is not repeated on the steps; the
+  line under the button ("לא משלמים עכשיו · לא צריך כרטיס אשראי · בלי התחייבות") stays on
+  all of them.
+- **Sizes in one place.** The "מידות וצבעים" entry sits in the shirts step, right after the
+  quantity, and is not shown on the contact or idea steps. Its dialog exists only while the
+  shirts step is shown; the confirmation page still lets a visitor add or change sizes.
+- **The first button names the next step.** It always reads "ממשיכים לפרטי קשר". While the
+  sizes are open, "עוד לא בחרתם מידות וצבעים." is written above it, and pressing the button
+  opens the size dialog as before (confirm or "עוד לא יודעים את כל המידות", then on to the
+  contact step).
+- **One price summary.** The summary box follows the fields on every step, in its compact
+  form. The "יותר חולצות, פחות לכל אחת" sticker is gone from it: the heading of the price
+  ladder above says the same. On the contact and idea steps it keeps to the quantity, the
+  total and what is included.

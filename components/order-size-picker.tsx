@@ -17,7 +17,9 @@ export default function OrderSizePicker({quantity,value,draft,onDraft,onConfirm,
  const active=Array.from({length:quantity},(_,i)=>draft[i]??defaultShirts(1)[0]);
  const change:Dispatch<SetStateAction<ShirtSelection[]>>=update=>{onDraft(previous=>{const visible=Array.from({length:quantity},(_,i)=>previous[i]??defaultShirts(1)[0]);const next=typeof update==='function'?update(visible):update;return [...next,...previous.slice(quantity)];});setError('');};
  function show(){if(disabled)return;setAttempt(0);setError('');if(complete)onDraft(previous=>[...value.map(v=>({...v})),...previous.slice(quantity)]);setOpen(true);}
- useEffect(()=>{if(openRequest)show();},[openRequest]);
+ // The picker is mounted only on the shirts step: coming back to that step must not replay an old request.
+ const seenRequest=useRef(openRequest);
+ useEffect(()=>{if(openRequest===seenRequest.current)return;seenRequest.current=openRequest;show();},[openRequest]);
  function confirm(){if(!validateShirts(active,quantity)){setError('בחרו גיל לכל חולצת ילד לפני אישור המידות.');setAttempt(v=>v+1);return;}onConfirm(active.map(v=>({...v})));setOpen(false);}
  return <div className="pp-size-choice" data-complete={complete}>
  <button type="button" className="pp-size-entry" data-state={disabled?'loading':complete?'success':later?'later':'default'} aria-busy={disabled} aria-haspopup="dialog" aria-controls="order-size-dialog" disabled={disabled} onClick={show}><span className="pp-size-entry-icon" aria-hidden="true">{disabled?<LoaderCircle className="pp-spinner" size={24}/>:complete?<Check size={24}/>:<Shirt size={24}/>}<span className="pp-size-entry-swatches"><i/><i/><i/></span></span><span><b>מידות וצבעים</b><small>{complete?(quantity===1?'המידה והצבע נבחרו':'נבחרו מידות ל־'+quantity+' חולצות'):later?'נשלים אחר כך. לחצו כדי לבחור עכשיו':'בוחרים מידה וצבע לכל חולצה'}</small></span><ChevronLeft size={18}/></button>

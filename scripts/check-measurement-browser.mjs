@@ -128,8 +128,8 @@ try{
      check('Approval does not duplicate GA or Meta PageView',eventCount(s,'page_view')===1&&metaEvents(s).filter(x=>x[1]==='PageView').length===1);
     }
     const form=page.locator('#order-form');await form.scrollIntoViewIfNeeded();
-    // Sizes are asked for before the contact step; this flow answers that they are not known yet.
-    await form.getByRole('button',{name:'בוחרים מידות וצבעים',exact:true}).click();await page.locator('#order-size-dialog').getByRole('button',{name:'עוד לא יודעים את כל המידות',exact:true}).click();
+    // The form opens on a short explanation. Sizes are asked for before the contact step; this flow answers that they are not known yet.
+    await form.getByRole('button',{name:'מתחילים לעצב',exact:true}).click();await form.getByRole('button',{name:'ממשיכים לפרטי קשר',exact:true}).click();await page.locator('#order-size-dialog').getByRole('button',{name:'עוד לא יודעים את כל המידות',exact:true}).click();
     await form.locator('input[name="name"]').fill('בדיקת פרטיות סינתטית');
     await form.locator('input[name="phone"]').fill('0500000000');
     await form.locator('input[name="email"]').fill('qa-measurement@example.invalid');
