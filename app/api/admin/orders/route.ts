@@ -3,12 +3,13 @@ import {mailConfiguration} from '@/lib/mail-delivery';
 import {bindings} from '@/lib/order-store';
 import {normalizeOrder,Order} from '@/lib/orders';
 import {orderQuery,israelDay} from '@/lib/admin-query';
+import {ownAssigneeFilter} from '@/lib/order-assign';
 export async function GET(request:Request){
  const denied=await guard();if(denied)return denied;
  try{
   const {DB,RESEND_API_KEY,MAIL_FROM}=bindings(),u=new URL(request.url);
   const page=Math.max(0,Math.min(10000,Math.floor(Number(u.searchParams.get('page'))||0)));
-  const {where,args,sort}=orderQuery(u.searchParams);
+  const {where,args,sort}=orderQuery(await ownAssigneeFilter(u.searchParams));
   const rows=await DB.prepare(`SELECT data,version FROM orders WHERE ${where} ORDER BY ${sort} LIMIT 40 OFFSET ?`).bind(...args,page*40).all<{data:string;version:number}>();
   const count=await DB.prepare(`SELECT count(*) AS n FROM orders WHERE ${where}`).bind(...args).first<{n:number}>();
   const counts=await DB.prepare("SELECT status,count(*) AS n FROM orders WHERE json_extract(data,'$.archivedAt') IS NULL AND json_extract(data,'$.cancelledAt') IS NULL GROUP BY status").all();

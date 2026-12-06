@@ -59,3 +59,21 @@
 .ticket-kind-tag{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;font-size:10px;font-weight:800;letter-spacing:.02em;border-radius:8px;padding:2px 6px;background:#ffe3c9;color:#8a4a0e;border:1px solid #f6c89c}.ticket-kind-tag-large{font-size:12px;padding:4px 9px;margin:6px 0 2px;max-width:100%;white-space:normal}.ticket-quick-filters .quick-forms{border-color:#f6c89c;color:#8a4a0e}.ticket-quick-filters .quick-forms.is-active{background:#ffe3c9}
 .board-toggle .board-toggle-archive{display:inline-flex;align-items:center;gap:6px;margin-inline-start:auto;background:#faf8fd;color:#6f6678;border-style:dashed}.board-toggle .board-toggle-archive b{font-size:12px;padding:1px 7px;border-radius:9px;background:#eeeaf4;color:#5c5370}.board-toggle .board-toggle-archive[aria-pressed=true]{background:#4d4660;border-color:#4d4660;color:#fff}.board-toggle .board-toggle-archive[aria-pressed=true] b{background:#fff3;color:#fff}
 .size-chart-admin{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:10px 0 14px;align-items:start}.size-chart-admin table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e3dced;border-radius:10px;overflow:hidden;font-variant-numeric:tabular-nums}.size-chart-admin caption{caption-side:top;text-align:right;font-weight:800;font-size:13px;padding:0 2px 6px;color:#5c5370}.size-chart-admin th,.size-chart-admin td{padding:6px 10px;text-align:right;border-bottom:1px solid #eeeaf3;font-size:13px}.size-chart-admin thead th{font-size:11px;color:#8a8295}.size-chart-admin tbody th{font-weight:800}.studio-error button,.studio-note button{margin-inline-start:8px;border:1px solid currentColor;background:transparent;color:inherit;border-radius:8px;padding:4px 10px;font-weight:700;font-size:13px}
+/* Who handles the order, and orders typed in by a manager (phone or WhatsApp). */
+.studio-new-order{display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:11px 18px;background:#6745a8;color:#fff;border:0;border-radius:11px;font-weight:700;white-space:nowrap;flex-shrink:0}
+.studio-new-order:hover{background:#573894}
+.card-assignee{display:flex;align-items:center;gap:6px;margin:8px 0 0;font-size:14px;font-weight:700;color:#4a3a66}
+.card-assignee.is-open{font-weight:400;color:#8a7f96}
+.status-badge.stage-manual{background:#e6f1ff;color:#1d4f8f}
+.editor-assignee{background:#faf8ff;padding:12px 28px 14px;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;align-items:end;border-bottom:1px solid #eae5f4}
+.editor-assignee label{display:block;font-size:13px;font-weight:700;color:#6a587e}
+.editor-assignee select{display:block;width:100%;min-height:42px;padding:8px 10px;background:#fff;border:1px solid #dbd1ef;border-radius:9px;color:#36264c;margin-top:5px;font-size:15px}
+.editor-assignee p{margin:0;font-size:13px;line-height:1.5;color:#6a587e}
+.editor-assignee p.is-failed{color:#ae304b;font-weight:700}
+.new-order-channel{border:0;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.new-order-channel legend{padding:0;margin-bottom:8px;font-size:15px;font-weight:800;color:#36264c}
+.new-order-channel label{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 16px;background:#fff;border:1px solid #dbd1ef;border-radius:11px;font-weight:700;cursor:pointer}
+.new-order-channel label:has(input:checked){background:#eee7ff;border-color:#6950d8}
+.new-order-channel input{width:18px;height:18px;margin:0;accent-color:#6950d8}
+.new-order-price b{font-size:17px;color:#36264c}
+@media(max-width:760px){.editor-assignee{grid-template-columns:1fr;padding:10px 16px 12px}.studio-new-order{width:100%;justify-content:center}}

@@ -112,10 +112,11 @@ The owner was told the form is too complicated and asked for wording a child wou
   because the saved choice no longer covers every shirt. The server is unchanged: it still
   accepts a request with pending sizes, so every "sizes can be completed later" statement on
   the site stays true.
-- **2XL.** `SIZES` in `lib/catalog.ts` is S, M, L, XL, 2XL, and every size control follows it
-  (the form, the confirmation page, the admin order editor). The size chart has no 2XL row
-  until the owner enters its width and length in the admin panel (which now takes five
-  rows); until then the guide says so and points to WhatsApp.
+- **2XL and 3XL.** `SIZES` in `lib/catalog.ts` is S, M, L, XL, 2XL, 3XL (3XL added in
+  December 2026), and every size control follows it (the form, the confirmation page, the
+  admin order editor). The size chart has no 2XL or 3XL row until the owner enters the width
+  and length in the admin panel (which takes six rows); until then the guide says which
+  sizes are not in the table and points to WhatsApp.
 - **Email is optional.** The form validates an email only when one is typed, and
   `/api/contacts` and `/api/orders` accept an empty one. Without an email there is no
   customer confirmation mail (`customerEmailStatus` `not_requested`); the studio's notices
