@@ -5,7 +5,7 @@ import {orderSummary} from './order-summary';
 import {bundleLinkDays,customerLinkDays} from './security';
 import {safeMailSubject} from './text';
 import {getTeam,getOwnerEmail} from './team';
-import {renderOrderMail,renderCustomerConfirmation,renderContactNotice,renderContactMessage,renderEventsLead,renderManagerMailTest,renderApprovalResponse,managerMailRecipients} from './order-mail-template.mjs';
+import {renderOrderMail,renderCustomerConfirmation,renderContactNotice,renderContactMessage,renderEventsLead,renderManagerMailTest,renderApprovalResponse,renderAssignment,managerMailRecipients} from './order-mail-template.mjs';
 import {topicLabel} from './contact-messages';
 import {eventsLeadLines,type EventsLead} from './events-leads';
 import type {ContactMessage} from './contact-messages';
@@ -17,6 +17,7 @@ import {describeAttribution} from './attribution';
 import type {Attribution} from './attribution';
 import {RESPONSE_PROMISE_STATIC} from './response-promise';
 import {translateMail} from '@/i18n/mail';
+import {sourceLabel} from './order-handling';
 type MailAttempt=MailResult & {at:string;kind:'order'|'test'|'contact'|'approval';orderId?:string};
 async function recipients(){return managerMailRecipients(getOwnerEmail(),(await getTeam()).members)}
 async function recordAttempt(result:MailResult,kind:MailAttempt['kind'],orderId?:string){
@@ -40,7 +41,7 @@ export async function sendOrderMail(env:MailEnv,order:Order,bundleUrl:string,att
   if(config.issue)return recordAttempt({...config.issue,recipients:to},'order',order.id);
   const origin=publicOrigin();
   const wa=whatsappLink(order.phone,'היי '+order.name+', כאן PARTYPRINT. אנחנו מטפלים בהזמנה '+order.id.slice(0,8).toUpperCase()+' ונשמח להמשיך איתך כאן.');
-  const {html,text}=renderOrderMail(order,{origin,adminUrl:origin+'/admin?order='+encodeURIComponent(order.id),whatsappUrl:wa,bundleUrl,bundleDays:bundleLinkDays(),summary:orderSummary(order),statusLabel:stageLabel(order.status),sourceLine:order.attribution?describeAttribution(order.attribution):(order.source||'direct')});
+  const {html,text}=renderOrderMail(order,{origin,adminUrl:origin+'/admin?order='+encodeURIComponent(order.id),whatsappUrl:wa,bundleUrl,bundleDays:bundleLinkDays(),summary:orderSummary(order),statusLabel:stageLabel(order.status),sourceLine:order.attribution?describeAttribution(order.attribution):sourceLabel(order.source,'direct')});
   result=await sendResendMail(env,{to,...(order.email?{reply_to:order.email}:{}),subject:safeMailSubject('PARTYPRINT · '+(order.mode==='lead'?'רעיון חדש':'הזמנה חדשה')+' מ'+order.name+' · '+order.id.slice(0,8).toUpperCase()),text,html},'partyprint/'+order.id+'/'+attempt);
  }catch{result=mailFailure('preparation_failed')}
  return recordAttempt(result,'order',order.id);
@@ -124,4 +125,20 @@ export async function notifyApprovalResponse(env:MailEnv,order:Order):Promise<Ma
   result=await sendResendMail(env,{to,...(order.email?{reply_to:order.email}:{}),subject:safeMailSubject('PARTYPRINT · '+(a.state==='approved'?'העיצוב אושר':'בקשת תיקון בעיצוב')+' · '+order.name+' · '+reference),text,html},'partyprint/approval/'+order.id+'/'+a.id);
  }catch{result=mailFailure('preparation_failed')}
  return recordAttempt(result,'approval',order.id);
+}
+
+/**
+ * Tells the person an order was assigned to. One mail per assignment: the order version is part of
+ * the idempotency key. A failure never undoes the assignment; the caller shows the reason.
+ */
+export async function sendAssignmentMail(env:MailEnv,order:Order,assignee:{email:string;name:string;role:string},byName:string):Promise<MailResult>{
+ try{
+  const config=mailConfiguration(env);
+  if(config.issue)return {...config.issue,recipients:[assignee.email]};
+  const origin=publicOrigin(),full=assignee.role==='owner'||assignee.role==='manager',reference=order.id.slice(0,8).toUpperCase();
+  const {html,text}=renderAssignment(order,{assigneeName:assignee.name,byName,statusLabel:stageLabel(order.status),full},{origin,adminUrl:full?origin+'/admin?order='+encodeURIComponent(order.id):origin+'/admin'});
+  const result=await sendResendMail(env,{to:[assignee.email],subject:safeMailSubject('PARTYPRINT · הזמנה שויכה אליך · '+(full?order.name+' · ':'')+reference),text,html},'partyprint/assign/'+order.id+'/'+(order.version||1));
+  if(!result.accepted)console.error('Assignment notification failed',result.code,result.httpStatus||'');
+  return result;
+ }catch{return mailFailure('preparation_failed',[assignee.email])}
 }

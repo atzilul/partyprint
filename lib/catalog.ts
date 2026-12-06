@@ -41,7 +41,7 @@ export function calculatePrice(pack:number,quantity:number){
  if(pack===4)return Math.round(DEFAULT_SHIRT_PRICE*quantity*100)/100;
  return packs[pack].price+(quantity-packs[pack].n)*EXTRA_SHIRT_PRICE;
 }
-export const SIZES=['S','M','L','XL','2XL'] as const;
+export const SIZES=['S','M','L','XL','2XL','3XL'] as const;
 export const CHILD_SIZES=['2','4','6','8','10','12','14','16','18'] as const;
 export const COLORS=['white','black','gray'] as const;
 export const COLOR_LABELS={white:'לבן',black:'שחור',gray:'אפור'};

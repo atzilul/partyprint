@@ -85,3 +85,28 @@ console.log('Order mail: recipient, RTL, escaping, privacy, amount, lead and lin
  assert.ok(renderEventsLead({...lead,updated:true},opts).html.includes('פרטים עודכנו'));
  console.log('Events page request email: escaped, right-to-left and linked to its ticket.');
 }
+
+{
+ // The notice to the person an order was assigned to. A designer or a printer gets no customer details.
+ const {renderAssignment}=await import('../lib/order-mail-template.mjs');
+ const assigned={id:'0f1e2d3c-4b5a-4968-8776-655443322110',name:'<b>דנה</b> לוי',packageName:'הכלה & החברות',quantity:6,eventDate:'2027-01-15',dueDate:'2027-01-10',task:'להכין גרסה <ראשונה>'};
+ const base={assigneeName:'נועה',byName:'<i>רון</i>',statusLabel:'הזמנה התקבלה'};
+ const opts={origin:'https://partyprint.co.il',adminUrl:'https://partyprint.co.il/admin?order='+assigned.id};
+ const full=renderAssignment(assigned,{...base,full:true},opts);
+ assert.ok(full.html.includes('<html lang="he" dir="rtl" data-partyprint-email="v1">'));
+ assert.ok(full.html.includes('הזמנה שויכה אליך'));
+ assert.ok(full.html.includes('0F1E2D3C'));
+ assert.ok(full.html.includes('&lt;b&gt;דנה&lt;/b&gt; לוי')&&!full.html.includes('<b>דנה</b>'));
+ assert.ok(full.html.includes('הכלה &amp; החברות'));
+ assert.ok(full.html.includes('&lt;i&gt;רון&lt;/i&gt;')&&!full.html.includes('<i>רון</i>'));
+ assert.ok(full.html.includes('להכין גרסה &lt;ראשונה&gt;'));
+ assert.ok(full.html.includes('2027-01-15')&&full.html.includes('2027-01-10'));
+ assert.ok(full.html.includes('href="https://partyprint.co.il/admin?order='+assigned.id+'"'));
+ assert.ok(full.text.includes('להזמנה במערכת: '+opts.adminUrl)&&full.text.includes('שויך על ידי: <i>רון</i>'));
+ const limited=renderAssignment(assigned,{...base,full:false},{origin:opts.origin,adminUrl:opts.origin+'/admin'});
+ assert.ok(limited.html.includes('0F1E2D3C')&&limited.html.includes('למשימות שלי'));
+ for(const hidden of ['דנה','הכלה','2027-01-15'])assert.ok(!limited.html.includes(hidden)&&!limited.text.includes(hidden),'limited assignment mail leaked '+hidden);
+ assert.ok(limited.html.includes('href="https://partyprint.co.il/admin"'));
+ assert.ok(!renderAssignment(assigned,{...base,full:true},{origin:opts.origin,adminUrl:'javascript:alert(1)'}).html.includes('href="javascript:'));
+ console.log('Assignment email: branded, escaped, linked to the order, and without customer details for designers and printers.');
+}

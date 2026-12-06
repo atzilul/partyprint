@@ -16,6 +16,9 @@ export function orderQuery(params:URLSearchParams, today=israelDay()) {
  if(focus==='reviews')clauses.push("status='shipped' AND updated_at<=strftime('%Y-%m-%dT%H:%M:%fZ','now','-3 days') AND json_extract(data,'$.reviewAskedAt') IS NULL");
  if(focus==='open')clauses.push("status!='shipped'");
  if(focus==='lead')clauses.push("json_extract(data,'$.mode')='lead'");
+ // Who handles the order: one address, or 'none' for orders nobody was assigned to.
+ const assignee=(params.get('assignee')||'').trim().toLowerCase().slice(0,160);
+ if(assignee==='none')clauses.push("coalesce(json_extract(data,'$.assignee'),'')=''");else if(assignee){clauses.push("json_extract(data,'$.assignee')=?");args.push(assignee)}
  // Calendar filters refer to the agreed target date, not the request creation date.
  for(const [key,op] of [['from','>='],['to','<=']]){const day=params.get(key)||'';if(/^\d{4}-\d{2}-\d{2}$/.test(day)){clauses.push(`${due}!='' AND ${due}${op}?`);args.push(day)}}
  const sorts:Record<string,string>={newest:'created_at DESC,id DESC',oldest:'created_at ASC,id ASC',updated:'updated_at DESC,id DESC',due:`CASE WHEN ${due}='' THEN 1 ELSE 0 END,${due} ASC,created_at DESC`,value:"CAST(json_extract(data,'$.price') AS REAL) DESC,created_at DESC"};

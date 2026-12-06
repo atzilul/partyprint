@@ -189,7 +189,7 @@ https://partyprint.co.il/bundle-sale is the page for bulk orders of printed shir
 
 - Bundles: 25, 50 and 100 shirts. The price applies from that quantity up, so 30 shirts are priced as the 25 bundle.
 - Prices in force: ${f.bundleTotals}. The same prices apply to any order of that quantity anywhere on the site. Use the page for the prices in force.
-- Child sizes (ages 2 to 18) and adult sizes (S to 2XL) can be mixed in one order; shirt colours are white, black or grey.
+- Child sizes (ages 2 to 18) and adult sizes (S to 3XL) can be mixed in one order; shirt colours are white, black or grey.
 - A logo can be uploaded with the photos and the idea. The customer sees and approves the design before printing; one revision round is included.
 - The form accepts up to 100 shirts. Larger orders are quoted by WhatsApp at +972 55 289 6236.
 - A separate design for every shirt is offered on the team package only, for ${f.surcharge} more per shirt.

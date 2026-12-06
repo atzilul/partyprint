@@ -65,3 +65,36 @@ TypeScript and the production build were checked. Browser checks used the intern
 - Page navigation, refresh, sign-out and leaving the site warn when drafts exist. Pending saves disable navigation and other edit forms. Drafts are in memory only, not persisted in browser storage.
 - Staff can add files in batches, inspect names and sizes, remove individual pending files, and see per-order validation and success feedback. Uploads are checked before submission and again on the server.
 - Regression coverage verifies fresh versions, redacted save responses and rejection of stale repeat submissions without adding images.
+
+## Orders typed in by a manager, and who handles an order (December 2026)
+
+- **A manual order.** "הזמנה חדשה" above the order list opens a short form for an order that came
+  in by phone or on WhatsApp: channel, customer, package, quantity, event date, what was agreed,
+  internal notes and, optionally, who handles it. `POST /api/admin/orders/manual` (owner and
+  managers only) saves it like an order from the site: the price list in force, stage
+  "הזמנה התקבלה", sizes still open (`shirtDetailsStatus` `pending`) and the channel as the
+  source (`manual-phone`, `manual-whatsapp`, `manual-other`; `sourceLabel` in
+  `lib/order-handling.ts` prints it as "הוזנה ידנית · טלפון"). The order then opens in the
+  editor, where sizes, images and an agreed price are set. The managers get the usual
+  new-order notice; the customer gets no automatic mail (`customerEmailStatus`
+  `not_requested`), because the manager is already talking to them.
+- **Who handles an order.** Every order has a "מי מטפל בהזמנה?" menu at the top of the editor,
+  on every tab and at every stage. A choice is saved at once by
+  `POST /api/admin/orders/[id]/assign`, is written to the order history and does not discard
+  unsaved edits in the editor. The list is the owner and the managers first, then designers and
+  printers, because their workspace shows exactly the orders assigned to them
+  (`lib/order-assignees.ts`; only address, name and role leave the server).
+- **The mail.** The person an order is handed to gets one mail per assignment
+  (`renderAssignment`, idempotency key `partyprint/assign/<order>/<version>`), with a link to
+  the order. A designer or a printer gets the reference, quantity, stage and task only, no
+  customer details, like their workspace. Taking an order yourself sends no mail; removing the
+  assignee sends none. A mail the provider refuses does not undo the assignment: the editor
+  says that the mail was not sent and why.
+- **In the list.** Each card and board card names who handles the order or says "ללא שיוך"; a
+  typed-in order carries a "הוזנה ידנית" tag. The filter panel has "מי מטפל": everyone, mine
+  (`assignee=me`, resolved on the server), unassigned, or one person; the CSV export follows it.
+- The assignee is no longer part of the task form ("צוות והיסטוריה"); the task form keeps the
+  next action, its due time and the done flag. `POST …/workflow` still accepts an `assignee`
+  for older callers and keeps the current one when none is sent.
+- Checked by `scripts/verify-order-assign.mjs` (real routes and migrations, stubbed mail
+  provider) and `scripts/verify-order-mail.mjs`.

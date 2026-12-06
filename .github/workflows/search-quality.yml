@@ -29,6 +29,8 @@ jobs:
         run: node scripts/verify-order-mail.mjs
       - name: Resend payload and delivery failure contract; fetch mocked, no real emails
         run: node scripts/verify-mail-delivery.mjs
+      - name: Verify manual orders and order assignment
+        run: node scripts/verify-order-assign.mjs
       - name: Isolated order API regression; synthetic storage and no external mail
         run: node scripts/verify-orders.mjs
       - run: node scripts/verify-immutable-media.mjs
