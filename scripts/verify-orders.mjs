@@ -489,7 +489,7 @@ console.log('PASS: all occasions start at four and support reduction to one with
   assert.equal(sent.length,1);assert.deepEqual(sent[0].to,['buyer@example.com']);
   assert.equal(sent[0].subject,'PARTYPRINT · Your shirts are on their way');
   assert.match(sent[0].html,/<html lang="en" dir="ltr" data-partyprint-email="v1">/);
-  assert(sent[0].html.includes('https://g.page/r/partyprint/review'));assert(sent[0].html.includes('Write a Google review'));assert(sent[0].html.includes('wa.me/972552896236'));
+  assert(sent[0].html.includes('https://g.page/r/partyprint/review'));assert(sent[0].html.includes('Write a Google review'));assert(sent[0].html.includes('wa.me/972552636124'));
   assert(!/[֐-׿]/.test(sent[0].html.replace(/<[^>]+>/g,'').replace(shippedBase.name,'')),'English review email holds Hebrew');
   assert(JSON.parse(sql.prepare('SELECT data FROM orders WHERE id=?').get(id).data).reviewRequestedAt);
   // Asked once only.

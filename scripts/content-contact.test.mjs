@@ -7,7 +7,7 @@ const advertised=[{quantity:4,price:110},{quantity:6,price:105},{quantity:8,pric
 
 test('content pages link to WhatsApp with a message that names the page',()=>{
  const url=new URL(contentWhatsappUrl('  חולצות   למסיבת רווקות  '));
- assert.equal(url.origin+url.pathname,'https://wa.me/972552896236');
+ assert.equal(url.origin+url.pathname,'https://wa.me/972552636124');
  assert.equal(url.searchParams.get('text'),'היי PARTYPRINT, הגעתי מהעמוד "חולצות למסיבת רווקות" ואשמח להצעה לחולצות בעיצוב אישי.');
  assert.ok(decodeURIComponent(contentWhatsappUrl('x'.repeat(500))).length<260);
 });

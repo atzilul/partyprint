@@ -32,7 +32,7 @@ export function answerMetadata(item:BundleAnswer,pricing:Pricing):Metadata{
 
 export default function AnswerPage({item,pricing,related,relatedTitle}:{item:BundleAnswer;pricing:Pricing;related:BundleAnswer[];relatedTitle:string}){
  const home=answerHome(item),url=origin+answerUrl(item),answer=item.answer(pricing),sections=item.sections(pricing),faqs=item.faqs(pricing),rows=answerRows(pricing,item.quantities);
- const topic=item.kicker.split(' ·')[0],whatsapp='https://wa.me/972552896236?text='+encodeURIComponent('היי, יש לי שאלה על '+topic);
+ const topic=item.kicker.split(' ·')[0],whatsapp='https://wa.me/972552636124?text='+encodeURIComponent('היי, יש לי שאלה על '+topic);
  const crumbs=[{'@type':'ListItem',position:1,name:'PARTYPRINT',item:origin+'/'},{'@type':'ListItem',position:2,name:home.label,item:origin+home.path},{'@type':'ListItem',position:3,name:item.title,item:url}];
  const schema={'@context':'https://schema.org','@graph':[
   {'@type':'BreadcrumbList',itemListElement:crumbs},

@@ -20,7 +20,7 @@ import LanguageMenu,{LanguageRow} from '@/components/language-menu';
  * where the studio answers fastest; a short form follows for people who prefer to write.
  * The page speaks the home page's language: same header, hero, type and motion.
  */
-const WHATSAPP='https://wa.me/972552896236';
+const WHATSAPP='https://wa.me/972552636124';
 const chat=(text:string)=>WHATSAPP+'?text='+encodeURIComponent(text);
 
 /** What people usually write about. Each card opens WhatsApp with the first line already written. */

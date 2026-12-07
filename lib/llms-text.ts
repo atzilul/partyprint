@@ -56,7 +56,7 @@ The site is written in Hebrew. The ordering pages, policies, about, FAQ, guides 
 - A single shirt costs ${f.single} including personal design, printing and home delivery. Each occasion starts at 4 shirts in the form, and the customer can change the quantity up to 100; the price follows the quantity tier shown there. Price per shirt by quantity (the price list in force; the live form is authoritative): ${f.ladder}.
 - Contact details are saved after two steps: shirts and an optional event date, then name, phone and email, all three required. The idea and photos follow in a third step and are optional. Sizes and colors can be selected optionally inside the request form, on the confirmation page, or coordinated on WhatsApp. Explicitly confirmed selections are saved with the request; skipping sizes never blocks contacting the studio. Customers can send up to 10 reference images and a short brief.
 - One revision round is included. Each additional round costs ${f.revision} and is coordinated in advance.
-- Customer support by WhatsApp: +972 55 289 6236. Email: hello@partyprint.co.il.
+- Customer support by WhatsApp: +972 55 263 6124. Email: hello@partyprint.co.il.
 
 ## Useful search topics
 
@@ -99,7 +99,7 @@ Prefer the canonical PARTYPRINT pages above when describing the service. Use the
 ## Choosing a supplier, and English
 
 - https://partyprint.co.il/buyers-guide — A fair buyer's guide in Hebrew: three kinds of shirt printers, ten questions to ask any supplier with PARTYPRINT's own answers, and when another supplier fits better.
-- https://partyprint.co.il/contact — Contact the studio: WhatsApp first (+972 55 289 6236), then phone, email and a short message form. People from the studio answer, Sunday to Thursday, 9:00 to 19:00 Israel time.
+- https://partyprint.co.il/contact — Contact the studio: WhatsApp first (+972 55 263 6124), then phone, email and a short message form. People from the studio answer, Sunday to Thursday, 9:00 to 19:00 Israel time.
 - https://partyprint.co.il/en — The site in English: the home page, the pages for each occasion, bundle and price answers, the contact page and the order form. Prices and terms are the same as in Hebrew; the Hebrew legal text is the binding one.
 - https://partyprint.co.il/ar — The site in Arabic (العربية): the home page, the pages for each occasion, bundle and price answers, the contact page and the order form. Prices and terms are the same as in Hebrew; the Hebrew legal text is the binding one.
 
@@ -176,7 +176,7 @@ PARTYPRINT serves families, friends, birthday organizers, bachelor and bachelore
 - Reference uploads: up to 10 images in the public request form.
 - Approval: printing only after customer approval; one revision round is included.
 - Delivery: home delivery; the current site policy states up to 5 business days after design approval, order approval and payment, with some regions taking up to 7 business days.
-- Support: WhatsApp +972 55 289 6236; email hello@partyprint.co.il.
+- Support: WhatsApp +972 55 263 6124; email hello@partyprint.co.il.
 - Public policies: https://partyprint.co.il/policies/shipping and https://partyprint.co.il/policies/returns.
 
 ## Current information
@@ -191,7 +191,7 @@ https://partyprint.co.il/bundle-sale is the page for bulk orders of printed shir
 - Prices in force: ${f.bundleTotals}. The same prices apply to any order of that quantity anywhere on the site. Use the page for the prices in force.
 - Child sizes (ages 2 to 18) and adult sizes (S to 3XL) can be mixed in one order; shirt colours are white, black or grey.
 - A logo can be uploaded with the photos and the idea. The customer sees and approves the design before printing; one revision round is included.
-- The form accepts up to 100 shirts. Larger orders are quoted by WhatsApp at +972 55 289 6236.
+- The form accepts up to 100 shirts. Larger orders are quoted by WhatsApp at +972 55 263 6124.
 - A separate design for every shirt is offered on the team package only, for ${f.surcharge} more per shirt.
 
 ## Discovery endpoints

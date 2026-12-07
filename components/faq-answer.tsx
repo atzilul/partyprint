@@ -3,7 +3,7 @@
  * data, so the text stays one sentence for the translation gate; an answer that
  * mentions WhatsApp gets a link line after it that opens the studio chat.
  */
-const STUDIO='https://wa.me/972552896236?text=';
+const STUDIO='https://wa.me/972552636124?text=';
 const URGENT=STUDIO+encodeURIComponent('היי, יש לי אירוע בתאריך קרוב, אפשר לבדוק?');
 const GENERAL=STUDIO+encodeURIComponent('היי, יש לי שאלה לפני הזמנה');
 

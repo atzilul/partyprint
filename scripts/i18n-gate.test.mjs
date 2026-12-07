@@ -128,9 +128,9 @@ test('a sentence around a value the site cannot know keeps the value and transla
 
 test('a WhatsApp link sends a message the reader can read',()=>{
  const {jsx}=gateFor({'היי, יש לי שאלה על חולצות לצוות':'مرحبًا، لديّ سؤال عن تيشيرتات للفريق'});
- const href=jsx('a',{href:'https://wa.me/972552896236?text='+encodeURIComponent('היי, יש לי שאלה על חולצות לצוות'),children:'x'}).props.href;
+ const href=jsx('a',{href:'https://wa.me/972552636124?text='+encodeURIComponent('היי, יש לי שאלה על חולצות לצוות'),children:'x'}).props.href;
  assert.equal(decodeURIComponent(href.split('text=')[1]),'مرحبًا، لديّ سؤال عن تيشيرتات للفريق');
- assert.equal(jsx('a',{href:'https://wa.me/972552896236',children:'x'}).props.href,'https://wa.me/972552896236');
+ assert.equal(jsx('a',{href:'https://wa.me/972552636124',children:'x'}).props.href,'https://wa.me/972552636124');
 });
 
 test('addresses: the pages of the purchase path exist in Arabic, with their own slugs',()=>{
@@ -287,7 +287,7 @@ test('the English dictionary keeps the markup of every Hebrew sentence and holds
 
 test('a WhatsApp message is translated line by line, so a request number on its own line stays out of the sentence',()=>{
  const {jsx}=gateFor({'היי, יש לי שאלה. מספר הפנייה:':'Hi, I have a question. Request number:'},'en');
- const href='https://wa.me/972552896236?text='+encodeURIComponent('היי, יש לי שאלה. מספר הפנייה:\nedb4c381-c39d-4546');
+ const href='https://wa.me/972552636124?text='+encodeURIComponent('היי, יש לי שאלה. מספר הפנייה:\nedb4c381-c39d-4546');
  assert.equal(decodeURIComponent(jsx('a',{href,children:'x'}).props.href.split('text=')[1]),'Hi, I have a question. Request number:\nedb4c381-c39d-4546');
 });
 
