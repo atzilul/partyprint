@@ -36,7 +36,7 @@ export default function AccessibilityPage(){const {shield}=policyIcons;return <P
      <p>אנחנו ממשיכים לבדוק ולתקן. אם נתקלתם במכשול שלא מופיע כאן, נשמח לדעת.</p>
     </PolicySection>
     <PolicySection number="03" title="פנייה בנושא נגישות">
-     <p>צוות PARTYPRINT מטפל בפניות נגישות. אפשר לכתוב ב־WhatsApp למספר <a href="https://wa.me/972552896236" target="_blank" rel="noopener noreferrer"><span dir="ltr" className="ltr-phone">055 289 6236</span></a> או במייל שמופיע בתחתית כל עמוד. כתבו באיזה עמוד הייתם, מה ניסיתם לעשות ומה לא עבד, ונחזור אליכם עם פתרון או עם דרך חלופית לקבל את השירות.</p>
+     <p>צוות PARTYPRINT מטפל בפניות נגישות. אפשר לכתוב ב־WhatsApp למספר <a href="https://wa.me/972552636124" target="_blank" rel="noopener noreferrer"><span dir="ltr" className="ltr-phone">055 263 6124</span></a> או במייל שמופיע בתחתית כל עמוד. כתבו באיזה עמוד הייתם, מה ניסיתם לעשות ומה לא עבד, ונחזור אליכם עם פתרון או עם דרך חלופית לקבל את השירות.</p>
      <p className="policy-small-note">הצהרה זו עודכנה לאחרונה בתאריך {STATEMENT_DATE.split('-').reverse().join('.')}. היא מתעדכנת אחרי כל שינוי מהותי באתר ולפחות אחת לשנה.</p>
     </PolicySection>
    </div>

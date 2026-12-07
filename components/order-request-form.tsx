@@ -29,7 +29,7 @@ type Props={pack:number;quantities:number[];pricing:Pricing;mode:string;openSign
  designMode?:DesignMode;onDesignMode?:(m:DesignMode)=>void};
 const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Jerusalem'});
 const displayDate=(v:string)=>new Date(v+'T12:00:00Z').toLocaleDateString('he-IL');
-const TEAM_QUESTIONS_URL='https://wa.me/972552896236?text='+encodeURIComponent('היי, יש לי שאלה על חולצות לצוות');
+const TEAM_QUESTIONS_URL='https://wa.me/972552636124?text='+encodeURIComponent('היי, יש לי שאלה על חולצות לצוות');
 export default function OrderRequestForm({pack,quantities,pricing,mode,openSignal,onPack,onQuantity,onPricing,onBusy,designMode,onDesignMode}:Props){
  const router=useRouter();const [step,setStep]=useState(0),[name,setName]=useState(''),[phone,setPhone]=useState(''),[email,setEmail]=useState(''),[brief,setBrief]=useState(''),[eventDate,setEventDate]=useState(''),[files,setFiles]=useState<File[]>([]),[busy,setBusy]=useState(false),[error,setError]=useState(''),[errors,setErrors]=useState<Record<string,string>>({}),[draftNotice,setDraftNotice]=useState(''),[ready,setReady]=useState(false),[quantityDraft,setQuantityDraft]=useState<string|null>(null);
  const [confirmedShirts,setConfirmedShirts]=useState<ShirtSelection[]|null>(null),[shirtDraft,setShirtDraft]=useState<ShirtSelection[]>([]),[sizingOpen,setSizingOpen]=useState(false);

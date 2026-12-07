@@ -1,7 +1,7 @@
 import type {Pricing} from './pricing';
 
 /** Studio WhatsApp number, as used across the site. */
-export const WHATSAPP_NUMBER='972552896236';
+export const WHATSAPP_NUMBER='972552636124';
 
 /**
  * WhatsApp link with a ready message that names the page the visitor came from,

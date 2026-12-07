@@ -32,7 +32,7 @@ export function PolicyFAQ({items}:{items:PolicyFaqItem[]}) {
 }
 
 export function PolicyCTA({title,text}:{title:string;text:string}) {
-  return <section className="policy-cta"><div><span className="seo-kicker">READY WHEN YOU ARE</span><h2>{title}</h2><p>{text}</p></div><div className="policy-cta-actions"><OrderFormLink className="seo-primary-cta" href="/#order">מתחילים בלי חיוב <span aria-hidden="true">←</span></OrderFormLink><a className="policy-whatsapp" href="https://wa.me/972552896236" target="_blank" rel="noopener noreferrer"><MessageCircle size={18}/> שאלה? דברו איתנו</a></div></section>;
+  return <section className="policy-cta"><div><span className="seo-kicker">READY WHEN YOU ARE</span><h2>{title}</h2><p>{text}</p></div><div className="policy-cta-actions"><OrderFormLink className="seo-primary-cta" href="/#order">מתחילים בלי חיוב <span aria-hidden="true">←</span></OrderFormLink><a className="policy-whatsapp" href="https://wa.me/972552636124" target="_blank" rel="noopener noreferrer"><MessageCircle size={18}/> שאלה? דברו איתנו</a></div></section>;
 }
 
 export const policyIcons = {check:Check,clock:Clock3,heart:HeartHandshake,map:MapPin,message:MessageCircle,package:PackageCheck,palette:Palette,refresh:RefreshCw,shield:ShieldCheck,truck:Truck,alert:AlertCircle};

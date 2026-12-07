@@ -77,7 +77,7 @@ export default async function TermsPage(){
     </PolicySection>
     <PolicySection number="10" title="דין ופניות">
      <p>על ההתקשרות יחולו דיני מדינת ישראל. סמכות השיפוט תהיה בהתאם לדין החל.</p>
-     <p>לשאלות או לבקשות ניתן לפנות בדוא״ל <a href={'mailto:'+BUSINESS_DETAILS.email}>{BUSINESS_DETAILS.email}</a> או בטלפון <a href="https://wa.me/972552896236" target="_blank" rel="noopener noreferrer" dir="ltr">{BUSINESS_DETAILS.phone}</a>.</p>
+     <p>לשאלות או לבקשות ניתן לפנות בדוא״ל <a href={'mailto:'+BUSINESS_DETAILS.email}>{BUSINESS_DETAILS.email}</a> או בטלפון <a href="https://wa.me/972552636124" target="_blank" rel="noopener noreferrer" dir="ltr">{BUSINESS_DETAILS.phone}</a>.</p>
      <p className="policy-small-note">התקנון מסביר את תהליך השירות. בכל מקרה תחולנה הוראות הדין והצעת המחיר שאושרה להזמנה הספציפית.</p>
     </PolicySection>
    </div>

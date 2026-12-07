@@ -11,7 +11,7 @@ export const BUSINESS_DETAILS:BusinessDetailsData={
  legalName:setting('PARTYPRINT_LEGAL_NAME','פארטי פרינט'),
  businessId:setting('PARTYPRINT_BUSINESS_ID','TODO_BUSINESS_ID'),
  address:setting('PARTYPRINT_BUSINESS_ADDRESS','TODO_ADDRESS'),
- phone:setting('PARTYPRINT_PUBLIC_PHONE','055 289 6236'),
+ phone:setting('PARTYPRINT_PUBLIC_PHONE','055 263 6124'),
  email:'hello@partyprint.co.il'
 };
 export const TERMS_REVIEW={
