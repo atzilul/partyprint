@@ -2,7 +2,6 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<base href="/eventplanners/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>PARTYPRINT למפיקי אירועים - מחיר מפיקים, הרווח שלכם</title>
@@ -219,7 +218,7 @@ html{scroll-behavior:smooth}
 .mg-zone{flex:1;display:flex;align-items:center;justify-content:center;padding:18px 12px;text-align:center;color:#121212;font-weight:900;font-size:clamp(20px,2.4vw,30px);background:repeating-linear-gradient(-45deg,#CEF341 0 22px,#B8DE2C 22px 44px);background-size:200% 100%;animation:slide 6s linear infinite}
 .mg-zone span{background:#fff;border:4px solid #121212;border-radius:14px;padding:4px 14px;box-shadow:4px 4px 0 #121212}
 @keyframes slide{to{background-position:-124px 0}}
-.wabig{min-height:70px;font-size:24px;padding:10px 32px 10px 14px;gap:14px;box-shadow:0 7px 0 #6F8A0C,0 20px 46px -12px rgba(206,243,65,.55)}
+.wabig{min-height:70px;font-size:24px;padding:10px 32px 10px 14px}
 .waysnote{margin:50px auto 0;max-width:640px;text-align:center;font-weight:700;font-size:18px;line-height:1.5}
 .ftitle{margin:0 0 22px;font-weight:900;font-size:22px}
 .min10{align-self:center;margin-top:6px;background:#121212;color:#fff;font-weight:700;font-size:16px;padding:5px 14px;border-radius:999px}
@@ -548,7 +547,7 @@ body{background:var(--ink)}
 <span class="confetti" aria-hidden="true" style="top: 12%; right: 44%; width: 30px; height: 12px; border-radius: 6px; background: #CEF341; transform: rotate(-30deg)"></span>
 <div class="in">
 <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<img src="img/logo_dark.png" alt="PARTYPRINT" style="height: 60px; width: auto; display: block">
+<img src="/eventplanners/img/logo_dark.png" alt="PARTYPRINT" style="height: 60px; width: auto; display: block">
 <nav class="hnav" style="display: flex; align-items: center; gap: 22px">
 <a class="navlink" href="#how" style="font-weight: 900; font-size: 19px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 3px">איך זה עובד</a>
 <a class="navlink" href="#model" style="font-weight: 900; font-size: 19px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 3px">מחיר מפיקים</a>
@@ -573,14 +572,14 @@ body{background:var(--ink)}
 <div class="burst" aria-hidden="true" style="position: absolute; inset: -14%"></div>
 <div class="sticker" style="top: 1%; left: 3%"><span style="font-size: 17px">הנחת כמות</span><span style="font-size: 30px">למפיקים</span><span class="smin">מ-10 חולצות</span></div>
 <div class="slotwrap" style="position: absolute; top: 0; right: 0; width: 64%; transform: rotate(-2.5deg)"><div id="slotA" class="slot">
-<img class="photo" src="img/p_bride_studio.jpg" alt="החברות של הכלה, כולן בחולצת BRIDE SQUAD עם האיור שלה">
+<img class="photo" src="/eventplanners/img/p_bride_studio.jpg" alt="החברות של הכלה, כולן בחולצת BRIDE SQUAD עם האיור שלה">
 <span class="tag" style="position: absolute; bottom: -22px; right: 18px; font-size: 22px; transform: rotate(4deg)">לכלה</span>
 </div></div>
 <div class="slotwrap" style="position: absolute; bottom: 4%; left: 0; width: 58%; transform: rotate(2deg)"><div id="slotB" class="slot">
-<img class="photo" src="img/p_groom_party.jpg" alt="החברים של החתן, כולם בחולצות GAME OVER עם האיור שלהם">
+<img class="photo" src="/eventplanners/img/p_groom_party.jpg" alt="החברים של החתן, כולם בחולצות GAME OVER עם האיור שלהם">
 <span class="tag tagB" style="position: absolute; bottom: -22px; left: 18px; font-size: 22px; transform: rotate(-3deg)">לחתן</span>
 </div></div>
-<img id="heroTee" src="img/tee_bride.webp" alt="חולצת BRIDE SQUAD עם איור של הכלה" style="position: absolute; bottom: -6%; right: 2%; width: 31%; transform: rotate(6deg); transition: opacity .3s">
+<img id="heroTee" src="/eventplanners/img/tee_bride.webp" alt="חולצת BRIDE SQUAD עם איור של הכלה" style="position: absolute; bottom: -6%; right: 2%; width: 31%; transform: rotate(6deg); transition: opacity .3s">
 </div>
 </div>
 </div>
@@ -657,9 +656,9 @@ body{background:var(--ink)}
 </div>
 <div id="evp" class="evp" role="tabpanel" aria-labelledby="tab-wed">
 <div class="evp-vis">
-<div class="m"><img id="evM" class="photo" src="img/p_bride_studio.jpg" alt="החברות של הכלה, כולן בחולצת BRIDE SQUAD עם האיור שלה"><span id="evMT" class="tag" style="position: absolute; top: -40px; right: 18px; font-size: 21px; transform: rotate(3deg)">החברות של הכלה</span></div>
-<div class="s"><img id="evS" class="photo" src="img/p_groom_party.jpg" alt="החברים של החתן, כולם בחולצות GAME OVER עם האיור שלהם"><span id="evST" class="tag" style="position: absolute; bottom: -20px; left: 14px; font-size: 18px; transform: rotate(-3deg)">החברים של החתן</span></div>
-<img id="evT" class="t" src="img/tee_bride.webp" alt="חולצת BRIDE SQUAD">
+<div class="m"><img id="evM" class="photo" src="/eventplanners/img/p_bride_studio.jpg" alt="החברות של הכלה, כולן בחולצת BRIDE SQUAD עם האיור שלה"><span id="evMT" class="tag" style="position: absolute; top: -40px; right: 18px; font-size: 21px; transform: rotate(3deg)">החברות של הכלה</span></div>
+<div class="s"><img id="evS" class="photo" src="/eventplanners/img/p_groom_party.jpg" alt="החברים של החתן, כולם בחולצות GAME OVER עם האיור שלהם"><span id="evST" class="tag" style="position: absolute; bottom: -20px; left: 14px; font-size: 18px; transform: rotate(-3deg)">החברים של החתן</span></div>
+<img id="evT" class="t" src="/eventplanners/img/tee_bride.webp" alt="חולצת BRIDE SQUAD">
 </div>
 <div class="evp-txt">
 <div class="panel">
@@ -687,15 +686,15 @@ body{background:var(--ink)}
 </div>
 <div class="magic">
 <div class="cmp" id="cmp">
-<img id="cmpArt" src="img/w_bride_art.jpg" alt="האיור שעשינו מהתמונה: הכלה בסגנון פופ-ארט עם כדור דיסקו וקונפטי">
-<div class="ph"><img id="cmpPh" src="img/w_bride_photo.jpg" alt="התמונה המקורית: הכלה עם הינומה קצרה"></div>
+<img id="cmpArt" src="/eventplanners/img/w_bride_art.jpg" alt="האיור שעשינו מהתמונה: הכלה בסגנון פופ-ארט עם כדור דיסקו וקונפטי">
+<div class="ph"><img id="cmpPh" src="/eventplanners/img/w_bride_photo.jpg" alt="התמונה המקורית: הכלה עם הינומה קצרה"></div>
 <span class="lab r">התמונה שלכם</span><span class="lab l">האיור שלנו</span>
 <div class="line"><span class="knob"><svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true"><path d="M10 3 L3 10 L10 17 M24 3 L31 10 L24 17 M3 10 H31" stroke="#121212" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
 <input id="cmpR" type="range" min="0" max="100" value="50" aria-label="הזזת הפס בין התמונה לאיור">
 </div>
 <svg class="arrowto" viewBox="0 0 90 60" aria-hidden="true"><path d="M84 30 C 60 6, 34 6, 12 28" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M8 12 L10 32 L28 30" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <div class="teebox">
-<img id="cmpTee" src="img/tee_bride.webp" alt="האיור מודפס על חולצה לבנה: BRIDE SQUAD">
+<img id="cmpTee" src="/eventplanners/img/tee_bride.webp" alt="האיור מודפס על חולצה לבנה: BRIDE SQUAD">
 <span class="tag">ומדפיסים!</span>
 </div>
 </div>
@@ -715,7 +714,7 @@ body{background:var(--ink)}
 </div>
 <div class="ways">
 <div class="way" style="transform: rotate(-1.5deg)">
-<img src="img/p_barmitzvah_mvp.jpg" alt="משפחה בבר מצווה, כולם בחולצה עם אותו איור MAZAL TOV MVP" loading="lazy">
+<img src="/eventplanners/img/p_barmitzvah_mvp.jpg" alt="משפחה בבר מצווה, כולם בחולצה עם אותו איור MAZAL TOV MVP" loading="lazy">
 <div class="body">
 <h3>עיצוב אחד לכולם</h3>
 <p>איור אחד של מי שחוגג, או של כל החבורה, וכולם לובשים אותו. הכי חגיגי בתמונה הקבוצתית.</p>
@@ -723,7 +722,7 @@ body{background:var(--ink)}
 </div>
 </div>
 <div class="way" style="transform: rotate(1.5deg); margin-top: 30px">
-<img src="img/p_saba80.jpg" alt="משפחה ביום הולדת 80 לסבא, כל אחד בחולצה עם הפורטרט שלו" loading="lazy">
+<img src="/eventplanners/img/p_saba80.jpg" alt="משפחה ביום הולדת 80 לסבא, כל אחד בחולצה עם הפורטרט שלו" loading="lazy">
 <div class="body">
 <h3>פורטרט אישי לכל אחד</h3>
 <p>כל אורח מקבל איור של עצמו, וכולם באותו סגנון. מזכרת שלוקחים הביתה ושומרים.</p>
@@ -819,12 +818,12 @@ body{background:var(--ink)}
 
 <!-- END CARD -->
 <section id="endcard" style="position: relative; background: #121212; padding: 130px 24px 100px; color: #fff; text-align: center">
-<img class="corner" src="img/tee_bride.webp" alt="" loading="lazy" style="top: 50px; right: 3%; transform: rotate(-10deg)">
-<img class="corner" src="img/tee_lvl13.webp" alt="" loading="lazy" style="top: 60px; left: 3%; transform: rotate(9deg)">
-<img class="corner" src="img/tee_shipit.webp" alt="" loading="lazy" style="bottom: 40px; right: 4%; transform: rotate(8deg)">
-<img class="corner" src="img/tee_groom.webp" alt="" loading="lazy" style="bottom: 50px; left: 4%; transform: rotate(-8deg)">
+<img class="corner" src="/eventplanners/img/tee_bride.webp" alt="" loading="lazy" style="top: 50px; right: 3%; transform: rotate(-10deg)">
+<img class="corner" src="/eventplanners/img/tee_lvl13.webp" alt="" loading="lazy" style="top: 60px; left: 3%; transform: rotate(9deg)">
+<img class="corner" src="/eventplanners/img/tee_shipit.webp" alt="" loading="lazy" style="bottom: 40px; right: 4%; transform: rotate(8deg)">
+<img class="corner" src="/eventplanners/img/tee_groom.webp" alt="" loading="lazy" style="bottom: 50px; left: 4%; transform: rotate(-8deg)">
 <div style="position: relative; max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 32px">
-<img src="img/logo_dark.png" alt="PARTYPRINT" style="width: min(640px, 92%); height: auto; display: block">
+<img src="/eventplanners/img/logo_dark.png" alt="PARTYPRINT" style="width: min(640px, 92%); height: auto; display: block">
 <p style="margin: 0; font-weight: 900; font-size: clamp(34px, 3.8vw, 52px); line-height: 1.1">באירוע הבא שלכם,<br>כולם בחולצות.</p>
 <p style="margin: -12px 0 0; font-weight: 700; font-size: 22px; color: #CEF341">ואתם מרוויחים מכל אחת.</p>
 <a class="cta js-wa" href="https://wa.me/972552636124" target="_blank" rel="noopener">דברו איתנו בוואטסאפ<svg width="42" height="42" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#121212"></circle><path d="M 25 8 L 13 20 L 25 32" stroke="#FD5D0C" stroke-width="7" fill="none" stroke-linecap="round"></path></svg></a>
@@ -856,16 +855,16 @@ body{background:var(--ink)}
       l:['ימי הולדת 50, 60, 70','ימי נישואין, כסף וזהב','הילדים והנכדים בתמונה אחת'],c:'אני רוצה להציע את זה'}
   };
   var evp=$('evp'), tabs=document.querySelectorAll('.tab'), evBusy=false;
-  for(var k in EV){(function(d){[d.m[0],d.s[0]].forEach(function(n){var im=new Image();im.src='img/'+n+'.jpg'});var t=new Image();t.src='img/'+d.t[0]+'.webp'})(EV[k])}
+  for(var k in EV){(function(d){[d.m[0],d.s[0]].forEach(function(n){var im=new Image();im.src='/eventplanners/img/'+n+'.jpg'});var t=new Image();t.src='/eventplanners/img/'+d.t[0]+'.webp'})(EV[k])}
   function showEv(key,btn){
     var d=EV[key]; if(!d||evBusy)return;
     for(var i=0;i<tabs.length;i++){var on=tabs[i]===btn;tabs[i].setAttribute('aria-selected',on?'true':'false');tabs[i].tabIndex=on?0:-1}
     evp.setAttribute('aria-labelledby',btn.id);
     evBusy=true; evp.classList.add('swap');
     setTimeout(function(){
-      $('evM').src='img/'+d.m[0]+'.jpg';$('evM').alt=d.m[1];$('evMT').textContent=d.m[2];
-      $('evS').src='img/'+d.s[0]+'.jpg';$('evS').alt=d.s[1];$('evST').textContent=d.s[2];
-      $('evT').src='img/'+d.t[0]+'.webp';$('evT').alt=d.t[1];
+      $('evM').src='/eventplanners/img/'+d.m[0]+'.jpg';$('evM').alt=d.m[1];$('evMT').textContent=d.m[2];
+      $('evS').src='/eventplanners/img/'+d.s[0]+'.jpg';$('evS').alt=d.s[1];$('evST').textContent=d.s[2];
+      $('evT').src='/eventplanners/img/'+d.t[0]+'.webp';$('evT').alt=d.t[1];
       $('evH').textContent=d.h;$('evP').textContent=d.p;
       $('evL').innerHTML='';d.l.forEach(function(x){var li=document.createElement('li');li.textContent=x;$('evL').appendChild(li)});
       $('evCT').textContent=d.c;
@@ -887,8 +886,8 @@ body{background:var(--ink)}
   var EX={bride:['w_bride_photo','w_bride_art','tee_bride','התמונה המקורית: הכלה עם הינומה קצרה','האיור שעשינו מהתמונה: הכלה בסגנון פופ-ארט עם כדור דיסקו וקונפטי','BRIDE SQUAD'],
           groom:['w_groom_photo','w_groom_art','tee_groom','התמונה המקורית: החתן מרים כוסית בחתונת צהריים בגן','האיור שעשינו מהתמונה: החתן בסגנון פופ-ארט רטרו עם קרני שמש וענפי זית','TEAM GROOM'],
           w60:['w_w60_photo','w_w60_art','tee_w60','התמונה המקורית: אישה בת 60 מרימה כוס שמפניה במסיבה','האיור שעשינו מהתמונה: אותה אישה בסגנון פופ-ארט עם בלונים וכדור דיסקו','SIXTY & SPARKLING'],};
-  ['w_groom_photo','w_groom_art','w_w60_photo','w_w60_art'].forEach(function(n){var im=new Image();im.src='img/'+n+'.jpg'});
-  ['tee_groom','tee_w60'].forEach(function(n){var im=new Image();im.src='img/'+n+'.webp'});
+  ['w_groom_photo','w_groom_art','w_w60_photo','w_w60_art'].forEach(function(n){var im=new Image();im.src='/eventplanners/img/'+n+'.jpg'});
+  ['tee_groom','tee_w60'].forEach(function(n){var im=new Image();im.src='/eventplanners/img/'+n+'.webp'});
   function setX(v){v=Math.max(0,Math.min(100,v));cmp.style.setProperty('--x',v+'%');cmpR.value=Math.round(v)}
   var drag=false;
   function fromEvent(e){var r=cmp.getBoundingClientRect();setX((e.clientX-r.left)/r.width*100)}
@@ -911,8 +910,8 @@ body{background:var(--ink)}
   for(var xb=0;xb<exb.length;xb++){exb[xb].addEventListener('click',function(){
     var d=EX[this.getAttribute('data-x')];
     for(var j=0;j<exb.length;j++){exb[j].setAttribute('aria-pressed',exb[j]===this?'true':'false')}
-    $('cmpPh').src='img/'+d[0]+'.jpg';$('cmpPh').alt=d[3];$('cmpArt').src='img/'+d[1]+'.jpg';$('cmpArt').alt=d[4];
-    $('cmpTee').src='img/'+d[2]+'.webp';$('cmpTee').alt='האיור מודפס על חולצה לבנה: '+d[5];
+    $('cmpPh').src='/eventplanners/img/'+d[0]+'.jpg';$('cmpPh').alt=d[3];$('cmpArt').src='/eventplanners/img/'+d[1]+'.jpg';$('cmpArt').alt=d[4];
+    $('cmpTee').src='/eventplanners/img/'+d[2]+'.webp';$('cmpTee').alt='האיור מודפס על חולצה לבנה: '+d[5];
     setX(50);hinted=false;hint();
   })}
 
@@ -964,9 +963,9 @@ body{background:var(--ink)}
   var A=document.getElementById('slotA'), B=document.getElementById('slotB'); if(!A||!B)return;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var sets=[
-    [['img/p_bride_studio.jpg','החברות של הכלה, כולן בחולצת BRIDE SQUAD עם האיור שלה','לכלה'],['img/p_groom_party.jpg','החברים של החתן, כולם בחולצות GAME OVER עם האיור שלהם','לחתן'],['img/tee_bride.webp','חולצת BRIDE SQUAD עם איור של הכלה']],
-    [['img/p_corp_rooftop.jpg','חגיגה של חברה על גג בשקיעה, כולם בחולצות שחורות SERIES A SURVIVORS','לאירוע חברה'],['img/p_corp_gala.jpg','ערב חברה עם כדור דיסקו, כולם בחולצות שחורות CTRL + ALT + PARTY','לערב גאלה'],['img/tee_shipit.webp','חולצת SHIP IT! עם איור של הצוות']],
-    [['img/p_batmitzvah_friends.jpg','חברות בבת מצווה, כולן בחולצה עם האיור של בת המצווה','לבת מצווה'],['img/p_barmitzvah_mvp.jpg','משפחה בבר מצווה בחולצות MAZAL TOV MVP','לבר מצווה'],['img/tee_12fab.webp','חולצת 12 AND FABULOUS']]
+    [['/eventplanners/img/p_bride_studio.jpg','החברות של הכלה, כולן בחולצת BRIDE SQUAD עם האיור שלה','לכלה'],['/eventplanners/img/p_groom_party.jpg','החברים של החתן, כולם בחולצות GAME OVER עם האיור שלהם','לחתן'],['/eventplanners/img/tee_bride.webp','חולצת BRIDE SQUAD עם איור של הכלה']],
+    [['/eventplanners/img/p_corp_rooftop.jpg','חגיגה של חברה על גג בשקיעה, כולם בחולצות שחורות SERIES A SURVIVORS','לאירוע חברה'],['/eventplanners/img/p_corp_gala.jpg','ערב חברה עם כדור דיסקו, כולם בחולצות שחורות CTRL + ALT + PARTY','לערב גאלה'],['/eventplanners/img/tee_shipit.webp','חולצת SHIP IT! עם איור של הצוות']],
+    [['/eventplanners/img/p_batmitzvah_friends.jpg','חברות בבת מצווה, כולן בחולצה עם האיור של בת המצווה','לבת מצווה'],['/eventplanners/img/p_barmitzvah_mvp.jpg','משפחה בבר מצווה בחולצות MAZAL TOV MVP','לבר מצווה'],['/eventplanners/img/tee_12fab.webp','חולצת 12 AND FABULOUS']]
   ];
   sets.forEach(function(p){p.forEach(function(x){var im=new Image();im.src=x[0]})});
   var T=document.getElementById('heroTee');

@@ -6,7 +6,8 @@ import {NextResponse} from 'next/server';
  * /eventplanners: standalone static landing page for event producers.
  * Served as raw HTML (not a React page) because it was designed as a
  * self-contained document with its own styles and scripts.
- * Images are served from public/eventplanners/img/.
+ * Images are the draft's own, served from public/eventplanners/img/ by absolute path.
+ * Not cached, so an edit shows on the next visit.
  */
 export async function GET() {
   const html = await readFile(
@@ -16,7 +17,7 @@ export async function GET() {
   return new NextResponse(html, {
     headers: {
       'content-type': 'text/html; charset=utf-8',
-      'cache-control': 'public, max-age=3600, s-maxage=3600',
+      'cache-control': 'no-cache, must-revalidate',
       'x-robots-tag': 'noindex, nofollow',
     },
   });
