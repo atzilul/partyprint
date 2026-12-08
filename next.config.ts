@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   output: "standalone",
   headers: async () => [
     ...['/thanks','/admin/:path*','/api/:path*','/design/:path*','/track/:path*','/signin-with-chatgpt','/signout-with-chatgpt','/chatgpt-auth/:path*'].map(source=>({source,headers:[{key:'X-Robots-Tag',value:'noindex, nofollow, noarchive'}]})),
+    // /eventplanners serves the owner's draft images as they are: no-transform keeps the CDN from re-compressing them.
+    {source:'/eventplanners/img/:path*',headers:[{key:'Cache-Control',value:'public, max-age=604800, no-transform'}]},
     {
     source: "/(.*)",
     headers: [
