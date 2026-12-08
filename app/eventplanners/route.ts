@@ -6,7 +6,7 @@ import {NextResponse} from 'next/server';
  * /eventplanners: standalone static landing page for event producers.
  * Served as raw HTML (not a React page) because it was designed as a
  * self-contained document with its own styles and scripts.
- * Images are the draft's own, served from public/eventplanners/img/ by absolute path.
+ * Images are the draft's own, served unchanged by app/eventplanners/img/[name]/route.ts.
  * Not cached, so an edit shows on the next visit.
  */
 export async function GET() {
