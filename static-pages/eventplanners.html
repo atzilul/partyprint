@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<base href="/eventplanners/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PARTYPRINT למפיקי אירועים - מחיר מפיקים, הרווח שלכם</title>
+<meta name="description" content="למפיקי אירועים: חולצות בעיצוב אישי לחתונות, לאירועי חברה ויוקרה ולבר ובת מצווה. מחיר מפיקים בהזמנה של 10 חולצות ומעלה - ואתם קובעים בכמה למכור.">
+<style>:root{color-scheme:light}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&amp;family=Rubik:wght@500;700;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#121212}
+a{color:#121212}a:hover{color:#121212}
+html{scroll-behavior:smooth}
+[hidden]{display:none!important}
+.wrap{font-family:Rubik,'Arial Hebrew',sans-serif;color:#121212;direction:rtl;width:100%;overflow:hidden}
+.in{position:relative;max-width:1240px;margin:0 auto}
+.tag{display:inline-block;background:#fff;color:#121212;border:4px solid #121212;border-radius:16px;box-shadow:6px 6px 0 #121212;padding:6px 18px 8px;font-weight:900;line-height:1.05;white-space:nowrap}
+.hl{display:inline-block;padding:0 .14em .04em;border-radius:.12em;color:#121212}
+.h2{margin:0;font-weight:900;font-size:clamp(42px,5.4vw,80px);line-height:1.04}
+.lead{font-weight:700;font-size:22px;line-height:1.5}
+.cta{position:relative;z-index:3;display:inline-flex;align-items:center;gap:14px;min-height:60px;background:#FD5D0C;color:#121212;font-weight:900;font-size:26px;border-radius:999px;box-shadow:0 9px 0 #8F2F00;padding:10px 12px 10px 30px;text-decoration:none;border:3px solid #121212;box-sizing:border-box}
+.cta:hover{color:#121212;filter:brightness(1.05)}
+.cta:active{transform:translateY(4px);box-shadow:0 5px 0 #8F2F00}
+.btn2{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 24px;border:4px solid #121212;border-radius:999px;background:#fff;color:#121212;box-shadow:4px 4px 0 #121212;font-weight:900;font-size:20px;text-decoration:none;box-sizing:border-box}
+.dots{background-image:radial-gradient(rgba(18,18,18,.17) 26%,transparent 28%);background-size:34px 34px;-webkit-mask-image:radial-gradient(circle at 0 0,#000,transparent 420px),radial-gradient(circle at 100% 100%,#000,transparent 420px);mask-image:radial-gradient(circle at 0 0,#000,transparent 420px),radial-gradient(circle at 100% 100%,#000,transparent 420px)}
+.burst{pointer-events:none;background:repeating-conic-gradient(rgba(255,255,255,.6) 0deg 7deg,transparent 7deg 20deg);-webkit-mask-image:radial-gradient(circle,#000 30%,transparent 68%);mask-image:radial-gradient(circle,#000 30%,transparent 68%);border-radius:50%}
+.photo{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:7px solid #121212;border-radius:26px;box-shadow:12px 12px 0 #121212;box-sizing:border-box;background:#fff}
+.card{border:7px solid #121212;border-radius:28px;box-shadow:10px 10px 0 #121212;padding:30px 28px;box-sizing:border-box}
+.num{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#121212;color:#CEF341;font-weight:900;font-size:32px;flex:none;border:4px solid #121212;box-sizing:border-box}
+.stamp{display:inline-flex;align-items:center;gap:10px;background:#121212;color:#fff;font-weight:900;border:4px solid #fff;outline:4px solid #121212;border-radius:16px;padding:10px 20px;transform:rotate(-4deg)}
+.mq{display:flex;width:max-content;animation:mq 44s linear infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.corner{position:absolute;width:15%;max-width:230px}
+.sticker{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;width:150px;height:150px;border-radius:50%;background:#CEF341;border:5px solid #121212;box-shadow:6px 6px 0 #121212;font-weight:900;line-height:1;transform:rotate(-10deg);box-sizing:border-box}
+.panel{background:#fff;border:7px solid #121212;border-radius:28px;box-shadow:12px 12px 0 #121212;padding:34px 32px;box-sizing:border-box}
+.ticks{list-style:none;margin:30px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.ticks li{display:flex;align-items:center;gap:12px;font-weight:900;font-size:21px;line-height:1.3}
+.incl li::before,.ticks li::before{content:"";width:20px;height:20px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5 L10 18 L20 6' stroke='%23121212' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.ticks li::before{width:34px;height:34px;border-radius:50%;background-color:#CEF341;background-size:20px;border:3px solid #121212}
+
+/* hero */
+.ln{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.hh .w{display:inline-block;transform:translateY(115%);animation:wup .75s cubic-bezier(.2,.9,.3,1.15) forwards;animation-delay:calc(.12s + var(--d) * .11s)}
+@keyframes wup{to{transform:none}}
+.hlA{transform:rotate(-2deg) scale(0);animation:pop .6s cubic-bezier(.3,1.6,.5,1) .7s forwards,chat 5s ease-in-out 2.6s infinite}
+@keyframes pop{0%{transform:rotate(-16deg) scale(0)}100%{transform:rotate(-2deg) scale(1)}}
+@keyframes chat{0%,80%,100%{transform:rotate(-2deg)}84%{transform:rotate(-5deg) scale(1.05)}88%{transform:rotate(1deg) scale(1.05)}92%{transform:rotate(-4deg)}96%{transform:rotate(-.5deg)}}
+.hlB{opacity:0;transform:rotate(1.5deg);animation:stamp .5s cubic-bezier(.2,.8,.3,1) 1.15s forwards}
+@keyframes stamp{0%{opacity:0;transform:rotate(9deg) scale(1.7)}65%{opacity:1;transform:rotate(.5deg) scale(.95)}100%{opacity:1;transform:rotate(1.5deg) scale(1)}}
+.bang{display:inline-block;transform-origin:50% 90%;animation:bang 3.4s ease-in-out 2.2s infinite}
+@keyframes bang{0%,78%,100%{transform:none}84%{transform:translateY(-.2em) rotate(14deg)}91%{transform:rotate(-8deg)}96%{transform:rotate(3deg)}}
+.slotwrap{perspective:1400px}
+.slot{position:relative;transition:transform .3s cubic-bezier(.5,0,.75,0),opacity .3s;transform-style:preserve-3d}
+.slot.flip{transform:rotateY(88deg) scale(.94);opacity:.2}
+.slot.back{transition:transform .45s cubic-bezier(.25,1.5,.5,1),opacity .3s}
+.prodlink{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-weight:900;font-size:18px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:3px}
+.mprice{display:none}
+.confetti{position:absolute;pointer-events:none;border:3px solid #121212;box-sizing:border-box}
+
+/* event tabs */
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:46px}
+.tab{min-height:60px;padding:8px 24px;border:4px solid #121212;border-radius:999px;background:#fff;color:#121212;font:900 21px/1.1 Rubik,'Arial Hebrew',sans-serif;box-shadow:5px 5px 0 #121212;cursor:pointer;transition:transform .2s,background .2s}
+.tab:hover{transform:translateY(-2px)}
+.tab[aria-selected=true]{background:#FEEB25;transform:translateY(-3px) rotate(-2deg)}
+.tab:focus-visible,.seg button:focus-visible,.exs button:focus-visible{outline:4px solid #fff;outline-offset:4px}
+.evp{display:flex;flex-wrap:wrap;align-items:center;gap:60px 56px;margin-top:70px}
+.evp-vis{flex:1 1 470px;min-width:0;position:relative;aspect-ratio:1 / 1.02;max-width:600px}
+.evp-vis .m{position:absolute;top:0;right:0;width:74%;transform:rotate(-4deg)}
+.evp-vis .s{position:absolute;bottom:2%;left:0;width:48%;transform:rotate(5deg)}
+.evp-vis .t{position:absolute;bottom:-5%;right:6%;width:30%;transform:rotate(9deg);z-index:2;filter:drop-shadow(6px 8px 0 rgba(18,18,18,.35))}
+.evp-txt{flex:1 1 420px;min-width:0}
+.evp-vis,.evp-txt{transition:opacity .25s,transform .25s}
+.evp.swap .evp-vis,.evp.swap .evp-txt{opacity:0;transform:translateY(18px)}
+.evp .panel h3{margin:0;font-weight:900;font-size:clamp(32px,3.4vw,46px);line-height:1.08}
+.evp .panel p{margin:18px 0 0;font-weight:500;font-size:20px;line-height:1.55}
+.evp .ticks{margin-top:24px}
+.evp .ticks li{font-size:19px}
+
+/* photo to shirt */
+.exs{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:34px;padding:6px;background:#121212;border-radius:30px}
+.exs button{min-height:50px;padding:6px 22px;border:0;border-radius:999px;background:transparent;color:#fff;font:900 19px Rubik,'Arial Hebrew',sans-serif;cursor:pointer}
+.exs button[aria-pressed=true]{background:#FEEB25;color:#121212}
+.magic{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:40px 30px;margin-top:60px}
+.cmp{position:relative;flex:0 1 560px;min-width:0;width:100%;aspect-ratio:1;border:7px solid #121212;border-radius:26px;box-shadow:12px 12px 0 #121212;overflow:hidden;background:#fff;touch-action:pan-y;cursor:ew-resize;box-sizing:border-box;--x:50%;-webkit-user-select:none;user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.cmp .ph{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
+.cmp .line{position:absolute;top:0;bottom:0;left:var(--x);width:6px;margin-left:-3px;background:#121212;pointer-events:none}
+.cmp .knob{position:absolute;top:50%;left:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:#FEEB25;border:5px solid #121212;box-shadow:0 5px 0 #121212;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.cmp .lab{position:absolute;top:16px;z-index:2;background:#121212;color:#fff;font-weight:900;font-size:17px;padding:6px 14px;border-radius:999px;pointer-events:none;white-space:nowrap}
+.cmp .lab.r{right:16px}.cmp .lab.l{left:16px;background:#fff;color:#121212;border:3px solid #121212}
+.cmp input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.cmp:focus-within{outline:4px solid #FEEB25;outline-offset:6px}
+.arrowto{flex:none;width:90px}
+.teebox{position:relative;flex:0 1 330px;min-width:0;text-align:center}
+.teebox img{display:block;width:100%;filter:drop-shadow(10px 12px 0 rgba(18,18,18,.4))}
+.teebox .tag{position:absolute;top:-6px;right:50%;transform:translateX(50%) rotate(-3deg);font-size:22px}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:56px 0 0;padding:0;list-style:none}
+.pills li{background:#fff;color:#121212;border:4px solid #121212;border-radius:999px;padding:8px 18px;font-weight:900;font-size:18px;box-shadow:4px 4px 0 #121212}
+
+/* two ways */
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:48px 40px;margin-top:70px}
+.way{background:#fff;border:7px solid #121212;border-radius:28px;box-shadow:12px 12px 0 #121212;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column}
+.way img{display:block;width:100%;aspect-ratio:1 / .8;object-fit:cover;object-position:50% 12%;border-bottom:7px solid #121212}
+.way .body{padding:28px 28px 32px;display:flex;flex-direction:column;gap:14px;flex:1}
+.way h3{margin:0;font-weight:900;font-size:clamp(28px,2.8vw,38px);line-height:1.08}
+.way p{margin:0;font-weight:500;font-size:19px;line-height:1.55}
+.way .pnote{font-weight:700;font-size:17px;margin-top:-4px}
+.way .price{align-self:flex-start;margin-top:auto;background:#121212;color:#CEF341;font-weight:900;font-size:19px;padding:8px 16px;border-radius:12px;transform:rotate(-2deg)}
+
+/* road */
+.road{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;margin-top:70px;padding:0;list-style:none}
+.road::before{content:"";position:absolute;top:30px;right:10%;left:10%;border-top:6px dashed #121212}
+.stop{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.stop .bub{background:#fff;border:5px solid #121212;border-radius:22px;box-shadow:6px 6px 0 #121212;padding:20px 16px 22px;box-sizing:border-box;width:100%;flex:1}
+.stop h3{margin:0;font-weight:900;font-size:23px;line-height:1.15}
+.stop p{margin:10px 0 0;font-weight:500;font-size:17px;line-height:1.5}
+.stop.home .num{background:#FF2E88;color:#fff}
+.promises{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:32px;margin-top:70px}
+.promises h3{margin:0;font-weight:900;font-size:30px;line-height:1.08}
+.promises p{margin:14px 0 0;font-weight:500;font-size:18px;line-height:1.5}
+
+/* producers */
+.wa{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:8px 26px 8px 12px;background:#1DA851;color:#fff;border:4px solid #121212;border-radius:999px;box-shadow:5px 5px 0 #121212;font-weight:900;font-size:21px;text-decoration:none;box-sizing:border-box}
+.wa:hover{color:#fff;background:#178F44}
+.ticks.light li{color:#fff}
+.ticks.light li::before{border-color:#fff}
+
+/* prices */
+.rng{-webkit-appearance:none;appearance:none;width:100%;height:16px;margin:22px 0 10px;border:4px solid #121212;border-radius:999px;background:linear-gradient(to left,#CEF341 var(--p,6%),#fff var(--p,6%));direction:rtl;cursor:pointer;box-sizing:content-box}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:44px;height:44px;border-radius:50%;background:#121212;border:6px solid #FD5D0C;box-shadow:0 4px 0 #8F2F00}
+.rng::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:#121212;border:6px solid #FD5D0C;box-shadow:0 4px 0 #8F2F00}
+.rng:focus-visible{outline:4px solid #2F5BFF;outline-offset:6px}
+.seg{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.seg button{flex:1 1 180px;min-height:54px;padding:8px 16px;border:4px solid #121212;border-radius:16px;background:#fff;color:#121212;font:900 18px/1.15 Rubik,'Arial Hebrew',sans-serif;cursor:pointer;box-shadow:4px 4px 0 #121212}
+.seg button[aria-pressed=true]{background:#CEF341}
+.seg small{display:block;font-weight:700;font-size:14px;margin-top:2px}
+.res{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 30px;margin-top:28px;padding-top:26px;border-top:4px dashed #121212}
+.was{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:8px}
+.save{display:inline-block;background:#FF2E88;color:#fff;font-weight:900;font-size:17px;padding:4px 12px;border-radius:10px;transform:rotate(-2deg)}
+.nudge{margin:22px 0 0;font-weight:700;font-size:18px;line-height:1.4;background:#F3EFE5;border-radius:14px;padding:12px 16px}
+.wide{display:flex;width:100%;justify-content:space-between;font-size:22px}
+.stairs{display:flex;align-items:flex-end;gap:8px;height:300px;margin-top:26px;direction:rtl}
+.stair{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+.stair .pp{font-weight:900;font-size:17px;padding:2px 6px;border-radius:8px}
+.stair .bar{width:100%;height:calc(var(--h) * .78);background:#fff;border:4px solid #121212;border-radius:12px 12px 4px 4px;box-shadow:3px 3px 0 #121212;box-sizing:border-box;transition:background .2s}
+.stair .qq{font-weight:700;font-size:15px;white-space:nowrap}
+.stair.on .bar{background:#FF2E88}
+.stair.on .pp{background:#121212;color:#CEF341}
+.incl{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.incl li{display:inline-flex;align-items:center;gap:8px;background:#fff;border:4px solid #121212;border-radius:999px;padding:7px 16px;font-weight:900;font-size:17px}
+.fine{margin:20px 0 0;font-weight:500;font-size:16px;line-height:1.6}
+
+/* form */
+.frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px 18px}
+.fld{display:flex;flex-direction:column;gap:8px;min-width:0}
+.fld>span{font-weight:900;font-size:18px}
+.fld small{font-weight:500;font-size:14px}
+.fld input{font:700 20px Rubik,'Arial Hebrew',sans-serif;color:#121212;background:#fff;border:4px solid #121212;border-radius:14px;padding:12px 16px;min-height:58px;box-sizing:border-box;width:100%}
+.fld input::placeholder{color:#8a8a8a;font-weight:500}
+.fld input:focus{outline:none;box-shadow:0 0 0 4px #CEF341,0 0 0 8px #121212}
+.fld.bad input{border-color:#E8262C;background:#FFF1F1}
+.err{font-style:normal;display:none;color:#E8262C;font-weight:700;font-size:15px}
+.fld.bad .err{display:block}
+.legend{font-weight:900;font-size:18px;padding:0;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-block;padding:8px 16px;border:4px solid #121212;border-radius:999px;background:#fff;font-weight:900;font-size:17px;box-shadow:3px 3px 0 #121212}
+.chip input:checked+span{background:#CEF341}
+.chip input:focus-visible+span{outline:4px solid #2F5BFF;outline-offset:3px}
+.hint{font-style:normal;font-weight:700;font-size:15px;color:#121212;background:#F3EFE5;border-radius:10px;padding:6px 10px;align-self:flex-start}
+.note{display:none;margin:0;font-weight:700;font-size:16px;background:#FEEB25;border:3px solid #121212;border-radius:12px;padding:10px 14px}
+.note.show{display:block}
+.submit{width:100%;justify-content:space-between;margin-top:30px;cursor:pointer;font-family:inherit}
+.micro{margin:22px 0 0;font-weight:700;font-size:15px;text-align:center;line-height:1.6}
+.sticky{display:none}
+
+/* model (producers) */
+.exrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;margin-top:64px}
+.excard{background:#fff;color:#121212;border:6px solid #121212;border-radius:24px;box-shadow:8px 8px 0 #0B1550;padding:24px 24px 26px;display:flex;flex-direction:column;gap:8px}
+.exq{font-weight:700;font-size:20px;line-height:1.3}
+.exa{font-weight:900;font-size:clamp(34px,3.4vw,44px);line-height:1.05}
+.exa b{font-weight:900;color:#E0006E}
+.earn{display:flex;flex-wrap:wrap;gap:40px;margin-top:64px;align-items:stretch}
+.earnin{flex:1 1 480px;min-width:0;color:#121212}
+.earnout{flex:1 1 400px;min-width:0;background:#FEEB25;color:#121212;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.elab{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:30px;font-weight:900;font-size:20px;line-height:1.25}
+.elab output{flex:none;font-size:44px;line-height:1;background:#121212;color:#CEF341;border-radius:14px;padding:4px 14px 6px;min-width:56px;text-align:center}
+.ebig{font-weight:900;font-size:clamp(60px,7vw,104px);line-height:1;margin-top:10px;white-space:nowrap}
+.eform{font-weight:700;font-size:18px;margin-top:12px}
+.eyear{display:inline-block;margin-top:20px;background:#121212;color:#fff;font-weight:700;font-size:20px;padding:8px 16px;border-radius:12px;transform:rotate(-1.5deg)}
+.eyear b{color:#CEF341;font-weight:900}
+.msteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px;margin-top:64px}
+.mstep{display:flex;flex-direction:column;gap:12px;border:4px solid rgba(255,255,255,.4);border-radius:24px;padding:26px 24px}
+.mstep h3{margin:0;font-weight:900;font-size:26px;line-height:1.1}
+.mstep p{margin:0;font-weight:500;font-size:18px;line-height:1.5}
+.mstep .num{background:#fff;color:#121212;border-color:#fff}
+.share{margin:16px 0 0;background:#1C2C8C;color:#fff;border-radius:14px;padding:12px 16px;font-weight:700;font-size:19px;line-height:1.4}
+.share b{color:#CEF341;font-weight:900}
+.private{margin:22px 0 0;font-weight:700;font-size:17px;text-align:center}
+.private a{color:#121212;text-decoration-thickness:2px;text-underline-offset:4px}
+@media (max-width:520px){.elab{font-size:18px}.elab output{font-size:34px}.excard{padding:20px}h1.hh{font-size:38px!important}.hh .hl{white-space:nowrap}}
+/* producer price */
+.ptrio{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;margin-top:64px;align-items:center}
+.pcard{position:relative;background:#fff;color:#121212;border:6px solid #121212;border-radius:26px;box-shadow:8px 8px 0 #0B1550;padding:30px 26px;display:flex;flex-direction:column;gap:8px;text-align:center}
+.pcard.hero{padding:44px 26px 40px;box-shadow:10px 10px 0 #FF2E88;transform:scale(1.06) rotate(-1deg)}
+.pl{font-weight:900;font-size:21px}
+.pb{font-weight:900;font-size:clamp(56px,6vw,84px);line-height:1;white-space:nowrap}
+.pbt{font-size:clamp(40px,4vw,54px);padding:8px 0}
+.ps{font-weight:700;font-size:17px;line-height:1.4}
+.ribbon{position:absolute;top:-22px;left:50%;transform:translateX(-50%) rotate(-3deg);background:#FF2E88;color:#fff;font-weight:900;font-size:19px;padding:6px 18px;border:4px solid #121212;border-radius:14px;white-space:nowrap}
+.mgap{display:flex;align-items:stretch;gap:0;margin:70px auto 0;max-width:980px;border:5px solid #fff;border-radius:999px;overflow:hidden;background:#fff}
+.mg-end{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 26px;background:#fff;color:#121212;line-height:1.1}
+.mg-end b{font-weight:900;font-size:24px;white-space:nowrap}
+.mg-end span{font-weight:700;font-size:15px}
+.mg-zone{flex:1;display:flex;align-items:center;justify-content:center;padding:18px 12px;text-align:center;color:#121212;font-weight:900;font-size:clamp(20px,2.4vw,30px);background:repeating-linear-gradient(-45deg,#CEF341 0 22px,#B8DE2C 22px 44px);background-size:200% 100%;animation:slide 6s linear infinite}
+.mg-zone span{background:#fff;border:4px solid #121212;border-radius:14px;padding:4px 14px;box-shadow:4px 4px 0 #121212}
+@keyframes slide{to{background-position:-124px 0}}
+.wabig{min-height:70px;font-size:24px;padding:10px 32px 10px 14px;gap:14px;box-shadow:0 7px 0 #6F8A0C,0 20px 46px -12px rgba(206,243,65,.55)}
+.waysnote{margin:50px auto 0;max-width:640px;text-align:center;font-weight:700;font-size:18px;line-height:1.5}
+.ftitle{margin:0 0 22px;font-weight:900;font-size:22px}
+.min10{align-self:center;margin-top:6px;background:#121212;color:#fff;font-weight:700;font-size:16px;padding:5px 14px;border-radius:999px}
+.sticker .smin{font-size:13px;margin-top:3px;background:#121212;color:#fff;border-radius:999px;padding:2px 8px}
+@media (max-width:820px){.pcard.hero{transform:none}.mgap{flex-direction:column;border-radius:28px}.mg-end{padding:14px}.mg-zone{padding:22px 12px}}
+@media (prefers-reduced-motion:reduce){.mg-zone{animation:none}}
+
+@media (prefers-reduced-motion:reduce){.hh .w,.hlA,.hlB,.bang,.mq{animation:none!important;opacity:1!important}.hh .w{transform:none}.hlA{transform:rotate(-2deg)}.hlB{transform:rotate(1.5deg)}.slot,.evp-vis,.evp-txt{transition:none}}
+
+@media (max-width:980px){
+.road{grid-template-columns:1fr;gap:18px}
+.road::before{top:20px;bottom:20px;right:29px;left:auto;border-top:0;border-right:6px dashed #121212}
+.stop{flex-direction:row;align-items:flex-start;text-align:right;gap:16px}
+.arrowto{transform:rotate(-90deg);width:70px}
+}
+@media (max-width:820px){
+.corner{display:none}
+.stack{margin-top:30px;aspect-ratio:1 / 1.4!important}
+.stack .tag{font-size:18px!important}
+.stack .tagB{top:auto!important;bottom:-20px;right:auto!important;left:18px}
+.stack .sticker{display:none}
+.mprice{display:inline-block;margin-top:22px;background:#CEF341;border:4px solid #121212;border-radius:14px;box-shadow:5px 5px 0 #121212;padding:8px 16px;font-weight:900;font-size:22px;transform:rotate(-2deg)}
+.panel{padding:26px 20px}
+.tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:40px -24px 0;padding:6px 24px 14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;font-size:18px;min-height:54px;padding:6px 18px}
+.evp{margin-top:44px}
+.evp-vis{aspect-ratio:1 / 1.18}
+.evp-vis .m{width:84%}
+.evp-vis .s{width:52%}
+.evp-vis .t{width:34%;right:2%;bottom:-6%}
+.stairs{height:240px;gap:5px}
+.stair .pp{font-size:13px;padding:2px 3px}
+.stair .qq{font-size:12px}
+.stair .bar{border-width:3px;border-radius:8px 8px 3px 3px}
+.sticky{display:flex;align-items:center;justify-content:space-between;gap:18px;position:fixed;z-index:60;left:10px;right:10px;bottom:10px;background:#121212;color:#fff;border-radius:20px;padding:10px;box-shadow:0 6px 24px rgba(0,0,0,.35);transform:translateY(170%);transition:transform .3s}
+.sticky.show{transform:none}
+.sticky .cta{font-size:17px;min-height:50px;padding:6px 8px 6px 14px;gap:10px;box-shadow:0 5px 0 #8F2F00;white-space:nowrap}
+.sticky .cta svg{width:34px;height:34px}
+.magic{gap:26px}
+.exs button{font-size:16px;padding:6px 14px;min-height:46px}
+.teebox{flex-basis:260px}
+}
+@media (max-width:520px){.pnum{display:none}.hnav .navlink{display:none}.cta{font-size:22px;padding-right:22px}.cta.wide,.cta.submit{font-size:19px;padding-right:20px}.stamp{font-size:20px!important}.confetti{display:none}.h2{font-size:40px}}
+
+/* ===== phone layout (readable, compact) ===== */
+@media (max-width:820px){
+.wrap>section:not(#hero){padding-top:76px!important;padding-bottom:76px!important;padding-left:18px!important;padding-right:18px!important}
+.wrap>section#model{padding-top:96px!important}
+#hero{padding:22px 18px 70px!important}
+.h2{font-size:38px;line-height:1.08}
+.h2 .hl{white-space:nowrap}
+.lead{font-size:18px}
+.tag{font-size:20px!important}
+#hero h1+p{font-size:18px!important;margin-top:26px!important}
+#hero .cta,#hero .btn2{width:100%;justify-content:center}
+#hero .cta{justify-content:space-between}
+#hero .stack{max-width:380px;margin:34px auto 0;aspect-ratio:1 / 1.12!important}
+.hero-note{display:none}
+.mprice{display:block;width:fit-content;font-size:19px;margin-top:22px}
+.mq{font-size:26px!important}
+/* model */
+.ptrio{grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+.ptrio .pcard:last-child{grid-column:1 / -1}
+.pcard{padding:22px 12px 20px;border-width:5px;border-radius:20px;box-shadow:6px 6px 0 #0B1550;transform:none!important}
+.pcard.hero{padding:30px 12px 22px;box-shadow:6px 6px 0 #FF2E88}
+.pl{font-size:16px}
+.pb{font-size:44px}
+.pbt{font-size:32px;padding:4px 0}
+.ps{font-size:15px}
+.min10{font-size:14px;padding:4px 10px}
+.ribbon{font-size:14px;padding:4px 12px;top:-18px}
+.mgap{flex-direction:row;border-radius:999px;margin-top:40px;border-width:4px}
+.mg-end{padding:8px 12px}
+.mg-end b{font-size:19px}
+.mg-end span{font-size:13px;max-width:72px;text-align:center;line-height:1.15}
+.mg-zone{font-size:15px;padding:12px 6px}
+.mg-zone span{padding:3px 8px;border-width:3px;box-shadow:3px 3px 0 #121212}
+.msteps{gap:14px;margin-top:40px}
+.mstep{padding:18px;flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:14px;row-gap:6px;border-radius:20px}
+.mstep .num{width:46px;height:46px;font-size:24px}
+.mstep h3{font-size:21px;flex:1;min-width:0}
+.mstep p{font-size:16px;flex-basis:100%}
+.wabig{width:100%;justify-content:center;font-size:21px;min-height:62px}
+/* tabs */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;overflow:visible;margin:34px 0 0;padding:0}
+.tab{width:100%;font-size:17px;min-height:52px;padding:6px 10px;box-shadow:4px 4px 0 #121212}
+.tab[aria-selected=true]{transform:none}
+.evp{margin-top:58px;gap:44px}
+.evp .panel h3{font-size:30px}
+.evp .panel p{font-size:17px}
+.evp .ticks li{font-size:17px}
+.cta.wide{font-size:18px}
+/* photo to shirt */
+.exs{display:grid;grid-template-columns:repeat(3,1fr);width:100%;box-sizing:border-box;border-radius:22px;gap:4px;margin-top:26px}
+.exs button{font-size:14px;line-height:1.15;padding:6px 4px;min-height:52px;border-radius:16px}
+.magic{margin-top:36px;gap:18px}
+.cmp{border-width:5px;box-shadow:8px 8px 0 #121212}
+.cmp .lab{font-size:14px;top:10px;padding:4px 10px}.cmp .lab.r{right:10px}.cmp .lab.l{left:10px}
+.cmp .knob{width:52px;height:52px;margin:-26px 0 0 -26px}
+.arrowto{width:46px}
+.teebox{flex-basis:auto;width:62%;max-width:240px}
+.teebox .tag{font-size:17px!important}
+.pills{margin-top:30px;gap:8px}
+.pills li{font-size:15px;padding:6px 12px}
+/* two ways */
+.ways{gap:30px;margin-top:40px}
+.way{transform:none!important;margin-top:0!important;border-width:5px;box-shadow:8px 8px 0 #121212}
+.way .body{padding:20px 18px 22px}
+.way p{font-size:17px}
+.waysnote{font-size:16px;margin-top:30px}
+/* personal */
+.road{margin-top:44px;gap:14px}
+.stop .bub{padding:14px 14px 16px;box-shadow:4px 4px 0 #121212}
+.stop h3{font-size:20px}
+.stop p{font-size:16px}
+.promises{gap:18px;margin-top:44px}
+.promises .card{transform:none!important;padding:20px 18px;border-width:5px;box-shadow:6px 6px 0 #121212}
+.promises h3{font-size:24px}
+.promises p{font-size:16px}
+.stamp{font-size:19px!important}
+/* offer */
+#offer .in{gap:40px}
+#offer .ticks li{font-size:18px}
+#offer .wa{width:100%;justify-content:center}
+.ftitle{font-size:19px}
+.fld>span{font-size:17px}
+/* about + end */
+#about p{font-size:18px!important}
+#endcard{padding-top:80px!important}
+#endcard p:first-of-type{font-size:32px!important}
+#endcard .cta{width:100%;justify-content:space-between}
+}
+@media (max-width:380px){
+.h2{font-size:33px}
+.pb{font-size:38px}
+.pbt{font-size:27px}
+.mg-end span{display:none}
+.exs button{font-size:13px}
+}
+.mg-end .sh{display:none}
+@media (max-width:820px){
+.mg-end .lg{display:none}
+.mg-end .sh{display:block;max-width:none;white-space:nowrap}
+.mg-end b{font-size:18px;white-space:nowrap}
+.mg-zone span{white-space:nowrap;font-size:14px}
+.mprice{font-size:16px;padding:7px 12px}
+#about h2{font-size:30px!important}
+}
+@media (max-width:380px){.mg-end .sh{display:block}.mg-end{padding:8px 9px}.mg-zone span{font-size:13px}}
+@media (max-width:820px){
+.pbt{white-space:normal;font-size:30px;line-height:1.05}
+.mg-end{padding:8px 10px}
+.mg-end b{white-space:normal;font-size:17px;text-align:center;max-width:76px;line-height:1.05}
+.mg-end span.keep{display:block!important;font-size:14px;max-width:none;white-space:nowrap;margin-top:3px}
+.mg-zone span{white-space:normal}
+}
+@media (max-width:820px){.mg-end .sh{font-size:14px}}
+@media (max-width:380px){.exs button{font-size:14px}.mg-zone span{font-size:14px;white-space:normal}.mg-end .sh{font-size:14px}}
+@media (max-width:820px){#slotA .tag{font-size:16px!important;right:4px!important;padding:5px 12px 7px}}
+/* quick form in the hero */
+.quick{margin-top:34px;background:#fff;border:5px solid #121212;border-radius:24px;box-shadow:8px 8px 0 #121212;padding:20px 20px 16px;max-width:620px;box-sizing:border-box}
+.quick .qt{margin:0 0 12px;font-weight:900;font-size:20px;line-height:1.35}
+.quick .qrow{display:flex;flex-wrap:wrap;gap:10px}
+.quick .qf{flex:1 1 160px;min-width:0;display:flex}
+.quick input{width:100%;font:700 19px Rubik,'Arial Hebrew',sans-serif;color:#121212;background:#fff;border:4px solid #121212;border-radius:14px;padding:10px 14px;min-height:56px;box-sizing:border-box;text-align:right}
+.quick input::placeholder{color:#7a7a7a;font-weight:500}
+.quick input:focus{outline:none;box-shadow:0 0 0 4px #CEF341,0 0 0 8px #121212}
+.quick .qf.bad input{border-color:#E8262C;background:#FFF1F1}
+.quick .qb{flex:1 1 170px;min-height:56px;border:4px solid #121212;border-radius:14px;background:#FD5D0C;color:#121212;font:900 20px Rubik,'Arial Hebrew',sans-serif;box-shadow:4px 4px 0 #121212;cursor:pointer}
+.quick .qb:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #121212}
+.quick .qerr{margin:10px 0 0;color:#C4161C;font-weight:900;font-size:16px}
+.quick .qlinks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px}
+.quick .qlinks a{font-weight:900;font-size:17px;color:#121212;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* how it works */
+.how3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin:70px 0 0;padding:0;list-style:none;text-align:right}
+.how3 li{position:relative;border:6px solid #121212;border-radius:26px;box-shadow:10px 10px 0 #121212;padding:40px 28px 30px}
+.how3 .hn{position:absolute;top:-28px;right:24px;width:54px;height:54px;border-radius:50%;background:#121212;color:#fff;display:grid;place-items:center;font-weight:900;font-size:27px;border:4px solid #fff;box-sizing:border-box}
+.how3 svg{display:block}
+.how3 h3{margin:16px 0 0;font-weight:900;font-size:clamp(24px,2.3vw,30px);line-height:1.12}
+.how3 p{margin:10px 0 0;font-weight:500;font-size:19px;line-height:1.5}
+.sticky .sdet{display:inline-flex;align-items:center;min-height:50px;padding:0 16px;border-radius:999px;background:#fff;color:#121212;font-weight:900;font-size:17px;text-decoration:none;white-space:nowrap}
+@media (max-width:820px){
+.quick{margin-top:26px;padding:16px 14px 14px;border-width:4px;box-shadow:6px 6px 0 #121212}
+.quick .qt{font-size:18px}
+.quick .qf,.quick .qb{flex-basis:100%}
+.quick .qlinks a{font-size:16px}
+.how3{grid-template-columns:1fr;gap:40px;margin-top:56px}
+.how3 li{transform:none!important;padding:34px 20px 22px;border-width:5px;box-shadow:7px 7px 0 #121212}
+.how3 h3{font-size:24px}
+.how3 p{font-size:17px}
+#how .cta,#how .btn2{width:100%;justify-content:center}
+.wrap>section#how{padding-top:84px!important}
+}
+@media (min-width:821px){#hero h1.hh{margin-top:28px!important}#hero h1+p{margin-top:24px!important}#hero .quick{margin-top:26px}}
+/* ===================== v7 - after-dark edition: the same brand, dressed for a gala ===================== */
+:root{--ink:#0F0F12;--ink2:#18181D;--ink3:#202027;--cream:#F6F2E9;--line:rgba(246,242,233,.16);--lime:#CEF341;--pink:#FF2E88;--yel:#FEEB25;--lilac:#D2B3FC}
+body{background:var(--ink)}
+.h2{letter-spacing:-.015em}
+.dots,.burst,.confetti{display:none!important}
+/* grounds: ink / cream rhythm */
+#hero{background:radial-gradient(52% 58% at 10% 26%,rgba(206,243,65,.12),transparent 64%),radial-gradient(48% 52% at 92% 92%,rgba(255,46,136,.14),transparent 64%),var(--ink)!important;color:var(--cream)}
+#how,#events,#ways,#offer{background:var(--cream)!important;color:#121212!important}
+#model,#magic,#personal{background:var(--ink)!important;color:var(--cream)!important}
+#about{background:var(--ink2)!important;color:var(--cream)!important}
+#endcard{background:var(--ink)!important}
+#model,#magic,#personal,#about,#endcard{border-top:1px solid rgba(246,242,233,.06)}
+/* kickers */
+.tag.kick{transform:none!important;background:transparent!important;box-shadow:none!important;border:1.5px solid currentColor;border-radius:999px;padding:9px 18px 10px 20px;font-size:16px!important;font-weight:700;letter-spacing:.09em;display:inline-flex;align-items:center;gap:10px;color:#121212}
+.tag.kick::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink);flex:none}
+#hero .kick,#model .kick,#magic .kick,#personal .kick,#about .kick{color:var(--lime)}
+#hero .kick::before,#model .kick::before,#magic .kick::before,#personal .kick::before,#about .kick::before{background:var(--lime);box-shadow:0 0 14px var(--lime)}
+#hero .kick{font-size:17px!important}
+/* type on dark */
+#hero h1{color:#fff}
+#hero h1+p{color:rgba(246,242,233,.82)!important;font-weight:400!important}
+#hero h1+p b{color:#fff}
+#hero .hero-note{color:rgba(246,242,233,.6)}
+.lead{font-weight:500}
+#how .lead,#events .lead,#ways .lead,#offer .lead{color:#3B3B42}
+#model .lead,#magic .lead,#personal .lead{color:rgba(246,242,233,.78)}
+#events .h2{color:#121212!important}
+#events p[style*="color: #fff"]{color:#6A6A72!important}
+#about p{color:rgba(246,242,233,.8)!important;font-weight:500!important}
+#about p bdi{color:#fff}
+.hl{box-shadow:none}
+/* hero chrome */
+#hero .navlink{color:var(--cream)!important;text-decoration-color:var(--lime)!important}
+#hero header a[href*="wa.me"]{background:transparent!important;color:var(--cream)!important;border:1.5px solid var(--line)!important;box-shadow:none!important}
+#hero header a[href*="wa.me"]:hover{border-color:var(--lime)!important;color:var(--lime)!important}
+#hero .sticker{box-shadow:0 0 0 7px rgba(206,243,65,.14),0 18px 40px -12px rgba(206,243,65,.5);border-color:var(--ink)}
+#hero .stack .photo{border:4px solid var(--cream);box-shadow:0 34px 70px -26px rgba(0,0,0,.9)}
+#hero .stack .tag{border-width:3px;box-shadow:4px 4px 0 var(--lime)}
+#hero .stack img[id="heroTee"]{filter:drop-shadow(0 26px 30px rgba(0,0,0,.65))}
+.hcta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;margin-top:38px}
+.hsub{margin:18px 0 0;font-weight:500;font-size:17px;color:rgba(246,242,233,.66)}
+.hsub a{color:var(--cream);font-weight:700;text-decoration-color:var(--lime);text-underline-offset:4px;text-decoration-thickness:2px}
+/* buttons: one accent */
+.cta{background:var(--lime);border:3px solid #121212;box-shadow:0 7px 0 #6F8A0C}
+.cta:active{box-shadow:0 4px 0 #6F8A0C}
+.cta>svg path{stroke:var(--lime)}
+.wacta{min-height:68px;font-size:24px;padding:10px 30px 10px 12px;gap:14px;box-shadow:0 7px 0 #6F8A0C,0 20px 46px -12px rgba(206,243,65,.55)}
+.wai{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#121212;color:var(--lime);flex:none}
+.wa{background:var(--lime)!important;color:#121212!important;border:3px solid #121212!important;box-shadow:0 7px 0 #6F8A0C!important}
+.wa:hover{filter:brightness(1.05)}
+.btn2{border-width:2.5px;box-shadow:3px 3px 0 #121212}
+#hero .btn2,#model .btn2,#magic .btn2,#personal .btn2,#about .btn2{background:transparent;color:var(--cream);border:1.5px solid var(--line);box-shadow:none}
+#hero .btn2:hover,#about .btn2:hover{border-color:var(--lime);color:var(--lime)}
+#about .btn2 bdi{color:inherit}
+/* marquee: a clean lime band */
+#mq{background:var(--lime)!important;transform:none!important;margin:0!important;border:0!important;padding:15px 0!important}
+#mq .mq{color:#121212!important;font-size:22px!important;letter-spacing:.02em}
+/* cards & frames on cream */
+.photo{border-width:4px;box-shadow:8px 8px 0 #121212}
+.tag{border-width:3px;box-shadow:4px 4px 0 #121212}
+.panel{border-width:3px;box-shadow:10px 10px 0 #121212;border-radius:24px}
+.how3 li{background:#fff!important;border-width:2.5px;box-shadow:8px 8px 0 #121212;transform:none!important}
+.how3 .hn{background:var(--lime);color:#121212;border:2.5px solid #121212}
+.how3 li:nth-child(2) .hn{background:var(--pink)}
+.how3 li:nth-child(3) .hn{background:var(--yel)}
+.tab{border-width:2.5px;box-shadow:none;background:#fff}
+.tab:hover{border-color:#121212;transform:none}
+.tab[aria-selected=true]{background:#121212;color:var(--lime);transform:none}
+.evp-vis .m{transform:rotate(-2deg)}
+.evp-vis .s{transform:rotate(2.5deg)}
+.evp-vis .t{transform:rotate(6deg);filter:drop-shadow(0 18px 20px rgba(18,18,18,.3))}
+.way{transform:none!important;margin-top:0!important;border-width:3px;box-shadow:10px 10px 0 #121212}
+.way img{border-bottom-width:3px}
+.chip span{border-width:2.5px;box-shadow:none}
+.fld input{border-width:2.5px}
+.ticks li::before{border-width:2px}
+/* model on ink */
+.pcard{border:0;box-shadow:0 34px 70px -30px rgba(0,0,0,.95);transform:none!important}
+.ptrio .pcard{transform:none!important}
+.pcard.hero{box-shadow:0 0 0 3px var(--lime),0 30px 90px -30px rgba(206,243,65,.55)}
+.ribbon{border-width:3px}
+.mstep{border:1.5px solid var(--line);background:rgba(246,242,233,.03)}
+.mgap{border-width:3px}
+/* magic on ink */
+.exs{background:var(--ink3);border:1px solid var(--line)}
+.exs button[aria-pressed=true]{background:var(--lime)}
+.cmp{border:4px solid var(--cream);box-shadow:0 40px 90px -30px rgba(0,0,0,.95)}
+.cmp .knob{background:var(--lime);border-width:4px}
+.teebox img{filter:drop-shadow(0 26px 30px rgba(0,0,0,.6))}
+#magic .pills li{background:transparent;color:var(--cream);border:1.5px solid var(--line);box-shadow:none;font-weight:700}
+/* personal on ink */
+#personal .card{background:var(--ink2)!important;color:var(--cream);border:1px solid var(--line);box-shadow:none;transform:none!important}
+#personal .card p{color:rgba(246,242,233,.74)}
+#personal .card:nth-child(1) h3{color:var(--lime)}
+#personal .card:nth-child(2) h3{color:var(--pink)}
+#personal .card:nth-child(3) h3{color:var(--yel)}
+#personal .card:nth-child(4) h3{color:var(--lilac)}
+#personal .stamp{background:transparent;color:var(--cream);border:1.5px solid var(--lime);outline:0;transform:none}
+/* offer & about */
+#offer .private a{color:#121212}
+#about .hl{border-width:3px!important}
+#endcard p{color:rgba(246,242,233,.85)}
+/* sticky */
+.sticky{background:rgba(15,15,18,.94)!important;border:1px solid var(--line);backdrop-filter:blur(8px)}
+@media (min-width:821px){
+.pcard.hero{transform:scale(1.05)!important}
+}
+@media (max-width:820px){
+.hcta{margin-top:30px}
+.hcta .cta,.hcta .btn2{width:100%;justify-content:center}
+.wacta{font-size:21px;min-height:62px}
+.hsub{font-size:16px;text-align:center}
+#hero .mprice{background:var(--lime);border:0;box-shadow:none;transform:none;color:#121212}
+#mq .mq{font-size:20px!important}
+.way,.panel{box-shadow:7px 7px 0 #121212}
+}
+.sticky .cta{box-shadow:0 5px 0 #6F8A0C}
+.hh .hl{white-space:nowrap}
+#offer h2{font-size:clamp(36px,4.2vw,60px)!important}
+@media (max-width:400px){#offer h2{font-size:34px!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HERO -->
+<section id="hero" style="position: relative; background: #FEEB25; padding: 28px 24px 120px">
+<div class="dots" aria-hidden="true" style="position: absolute; inset: 0"></div>
+<span class="confetti" aria-hidden="true" style="top: 22%; left: 47%; width: 22px; height: 22px; background: #FF2E88; transform: rotate(20deg)"></span>
+<span class="confetti" aria-hidden="true" style="top: 12%; right: 44%; width: 30px; height: 12px; border-radius: 6px; background: #CEF341; transform: rotate(-30deg)"></span>
+<div class="in">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<img src="img/logo_dark.png" alt="PARTYPRINT" style="height: 60px; width: auto; display: block">
+<nav class="hnav" style="display: flex; align-items: center; gap: 22px">
+<a class="navlink" href="#how" style="font-weight: 900; font-size: 19px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 3px">איך זה עובד</a>
+<a class="navlink" href="#model" style="font-weight: 900; font-size: 19px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 3px">מחיר מפיקים</a>
+<a class="navlink" href="#events" style="font-weight: 900; font-size: 19px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 3px">דוגמאות</a>
+<a href="https://wa.me/972552896236" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 4px solid #121212; border-radius: 999px; background: #fff; box-shadow: 4px 4px 0 #121212; font-weight: 900; font-size: 18px; text-decoration: none">וואטסאפ<span class="pnum">&nbsp;<span dir="ltr">055-289-6236</span></span></a>
+</nav>
+</header>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px; margin-top: 40px">
+<div style="flex: 1 1 540px; min-width: 0">
+<span class="tag kick">למפיקי אירועים</span>
+<h1 class="hh" aria-label="באירוע הבא שלכם, כולם ילבשו חולצות מגניבות!" style="margin: 36px 0 0; font-weight: 900; font-size: clamp(44px, 5.6vw, 78px); line-height: 1.04"><span class="ln" aria-hidden="true"><span class="w" style="--d: 0">באירוע</span> <span class="w" style="--d: 1">הבא</span> <span class="w" style="--d: 2">שלכם,</span></span><br><span class="hl hlA" aria-hidden="true" style="background: #FF2E88; margin-top: 10px">כולם ילבשו</span><br><span class="hl hlB" aria-hidden="true" style="background: #CEF341; margin-top: 14px">חולצות מגניבות<span class="bang">!</span></span></h1>
+<p style="margin: 34px 0 0; font-weight: 500; font-size: 22px; line-height: 1.5; max-width: 580px">חולצות בעיצוב אישי לחתונות, לאירועי חברה ויוקרה ולבר ובת מצווה: התוספת שהאורחים יספרו עליה לכל החברים. אתם מקבלים מחיר מפיקים, מוכרים בכמה שתרצו <b style="font-weight: 900">- והרווח שלכם.</b> אפיק הכנסה נוסף מכל אירוע.</p>
+<div class="hcta">
+<a class="cta wacta js-wa" href="https://wa.me/972552896236" target="_blank" rel="noopener"><span class="wai" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26"><path d="M16 3.6A12.4 12.4 0 0 0 5.3 22.3L3.7 28.3l6.2-1.6A12.4 12.4 0 1 0 16 3.6z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M11.7 9.9c.4-.4 1-.4 1.3.1l1.4 2.3c.2.4.2.9-.1 1.2l-.9 1c.8 1.6 2.1 2.9 3.7 3.7l1-.9c.3-.3.8-.4 1.2-.1l2.3 1.4c.5.3.5.9.1 1.3l-1 1c-.7.7-1.8.9-2.7.5-3.6-1.5-6.3-4.2-7.8-7.8-.4-.9-.2-2 .5-2.7z" fill="currentColor"/></svg></span><span>דברו איתנו בוואטסאפ</span></a>
+<a class="btn2" href="#how">איך זה עובד?</a>
+</div>
+<p class="hsub">עונים לכם אישית, בלי בוטים · <a href="#offer">או השאירו פרטים</a></p>
+<p class="hero-note" style="margin: 24px 0 0; font-weight: 700; font-size: 16px">מחיר מפיקים מיוחד בהזמנה של 10 חולצות ומעלה · את המחירון נשלח לכם בוואטסאפ</p>
+<span class="mprice">מחיר מפיקים, מ-10 חולצות</span>
+</div>
+<div class="stack" style="flex: 1 1 460px; min-width: 0; position: relative; aspect-ratio: 1 / 1.08; max-width: 620px">
+<div class="burst" aria-hidden="true" style="position: absolute; inset: -14%"></div>
+<div class="sticker" style="top: 1%; left: 3%"><span style="font-size: 17px">הנחת כמות</span><span style="font-size: 30px">למפיקים</span><span class="smin">מ-10 חולצות</span></div>
+<div class="slotwrap" style="position: absolute; top: 0; right: 0; width: 64%; transform: rotate(-2.5deg)"><div id="slotA" class="slot">
+<img class="photo" src="img/p_bride_studio.jpg" alt="החברות של הכלה, כולן בחולצת BRIDE SQUAD עם האיור שלה">
+<span class="tag" style="position: absolute; bottom: -22px; right: 18px; font-size: 22px; transform: rotate(4deg)">לכלה</span>
+</div></div>
+<div class="slotwrap" style="position: absolute; bottom: 4%; left: 0; width: 58%; transform: rotate(2deg)"><div id="slotB" class="slot">
+<img class="photo" src="img/p_groom_party.jpg" alt="החברים של החתן, כולם בחולצות GAME OVER עם האיור שלהם">
+<span class="tag tagB" style="position: absolute; bottom: -22px; left: 18px; font-size: 22px; transform: rotate(-3deg)">לחתן</span>
+</div></div>
+<img id="heroTee" src="img/tee_bride.webp" alt="חולצת BRIDE SQUAD עם איור של הכלה" style="position: absolute; bottom: -6%; right: 2%; width: 31%; transform: rotate(6deg); transition: opacity .3s">
+</div>
+</div>
+</div>
+</section>
+
+<!-- MARQUEE -->
+<div id="mq" aria-hidden="true" style="position: relative; z-index: 2; background: #121212; transform: rotate(-2deg); margin: -34px -40px -10px; padding: 18px 0; overflow: hidden; border-top: 5px solid #FF2E88; border-bottom: 5px solid #FF2E88">
+<div class="mq" style="color: #FEEB25; font-weight: 900; font-size: 38px; white-space: nowrap">
+<span style="padding: 0 20px">חתונה ✦ ערב גאלה ✦ השקה ✦ אירוע חברה ✦ חינה ✦ שבת חתן ✦ בר מצווה ✦ בת מצווה ✦ אפטר פארטי ✦ יום הולדת 50 ✦ 60 ✦ 70 ✦</span>
+<span style="padding: 0 20px">חתונה ✦ ערב גאלה ✦ השקה ✦ אירוע חברה ✦ חינה ✦ שבת חתן ✦ בר מצווה ✦ בת מצווה ✦ אפטר פארטי ✦ יום הולדת 50 ✦ 60 ✦ 70 ✦</span>
+</div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how" style="background: #fff; padding: 120px 24px 110px">
+<div class="in" style="text-align: center">
+<span class="tag kick">איך זה עובד</span>
+<h2 class="h2" style="margin-top: 30px">שלושה צעדים.<br><span class="hl" style="background: #CEF341; transform: rotate(-2deg); margin-top: 10px">וזהו.</span></h2>
+<ol class="how3">
+<li style="background: #FEEB25; transform: rotate(-1.2deg)"><span class="hn">1</span><svg width="54" height="54" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="13" width="38" height="27" rx="6" fill="#fff" stroke="#121212" stroke-width="4"/><path d="M17 13 L20 7 H28 L31 13" fill="#fff" stroke="#121212" stroke-width="4" stroke-linejoin="round"/><circle cx="24" cy="26" r="7" fill="#FF2E88" stroke="#121212" stroke-width="4"/></svg><h3>שולחים תמונה וכמה מילים</h3><p>תמונה של החתן, הכלה או החוגגים - גם סלפי עובד - ומשפט או שניים על הרעיון.</p></li>
+<li style="background: #FF2E88; transform: rotate(1deg)"><span class="hn">2</span><svg width="54" height="54" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 39 L12 29 L31 10 L38 17 L19 36 Z" fill="#FEEB25" stroke="#121212" stroke-width="4" stroke-linejoin="round"/><path d="M27 14 L34 21" stroke="#121212" stroke-width="4"/><path d="M8 40 L18 37" stroke="#121212" stroke-width="4" stroke-linecap="round"/></svg><h3>אנחנו מעצבים</h3><p>עיצוב ראשון תוך 2 ימי עסקים, וסבב תיקונים כלול. מדפיסים רק אחרי שמאשרים.</p></li>
+<li style="background: #CEF341; transform: rotate(-1deg)"><span class="hn">3</span><svg width="54" height="54" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22 L24 7 L42 22" fill="none" stroke="#121212" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 19 V41 H37 V19" fill="#fff" stroke="#121212" stroke-width="4" stroke-linejoin="round"/><rect x="20" y="28" width="8" height="13" fill="#FF6A0D" stroke="#121212" stroke-width="3"/></svg><h3>שולחים עד הבית. בחינם.</h3><p>המשלוח כלול במחיר, ומגיע תוך עד 5 ימי עסקים מהאישור.</p></li>
+</ol>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px 24px; margin-top: 60px">
+<a class="cta js-wa" href="https://wa.me/972552896236" target="_blank" rel="noopener">מתחילים בוואטסאפ<svg width="42" height="42" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#121212"></circle><path d="M 25 8 L 13 20 L 25 32" stroke="#FD5D0C" stroke-width="7" fill="none" stroke-linecap="round"></path></svg></a>
+<a class="btn2" href="#offer">או השאירו פרטים</a>
+</div>
+</div>
+</section>
+
+<!-- MODEL: PRODUCER PRICE -->
+<section id="model" style="position: relative; background: #1C2C8C; padding: 130px 24px 120px; color: #fff">
+<div class="in">
+<div style="text-align: center">
+<span class="tag kick">מחיר מפיקים</span>
+<h2 class="h2" style="margin-top: 30px">אתם קונים במחיר מפיקים.<br><span class="hl" style="background: #CEF341; transform: rotate(-2deg); margin-top: 10px">הרווח? שלכם.</span></h2>
+<p class="lead" style="margin: 26px auto 0; max-width: 760px">אנחנו נותנים לכם הנחת כמות, ואתם מחליטים בכמה למכור ללקוחות. ההפרש נשאר אצלכם - אפיק הכנסה נוסף מכל אירוע שאתם מפיקים.</p>
+</div>
+<div class="ptrio">
+<div class="pcard" style="transform: rotate(-1.5deg)"><span class="pl">המחיר באתר</span><span class="pb pbt">מחיר מלא</span><span class="ps">המחיר הרגיל ללקוח פרטי</span></div>
+<div class="pcard hero" style="background: #CEF341"><span class="ribbon">רק למפיקים</span><span class="pl">המחיר שלכם</span><span class="pb pbt">מחיר מפיקים</span><span class="ps">הנחת כמות משמעותית</span><span class="min10">בהזמנה של 10 חולצות ומעלה</span></div>
+<div class="pcard" style="background: #FEEB25; transform: rotate(1.5deg)"><span class="pl">המחיר ללקוחות שלכם</span><span class="pb pbt">אתם קובעים</span><span class="ps">בכמה שמתאים לכם</span></div>
+</div>
+<div class="mgap" aria-label="בין מחיר המפיקים למחיר באתר - ההפרש הוא הרווח שלכם">
+<div class="mg-end"><b>מחיר מפיקים</b><span class="keep">מ-10 חולצות</span></div>
+<div class="mg-zone"><span>ההפרש? הרווח שלכם</span></div>
+<div class="mg-end"><b>מחיר מלא</b><span class="keep">באתר</span></div>
+</div>
+<div class="msteps">
+<div class="mstep"><span class="num">1</span><h3>מציעים ללקוחות</h3><p>מראים את הדוגמאות ומציעים חולצות לאירוע, במחיר שאתם קובעים.</p></div>
+<div class="mstep"><span class="num">2</span><h3>מזמינים מאיתנו</h3><p>במחיר מפיקים, בהזמנה של 10 חולצות ומעלה. אנחנו מעצבים, מדפיסים ושולחים.</p></div>
+<div class="mstep"><span class="num" style="background: #CEF341; color: #121212">₪</span><h3>ההפרש נשאר אצלכם</h3><p>על כל חולצה, בכל אירוע. אפיק הכנסה שגדל עם כל הפקה.</p></div>
+</div>
+<div style="margin-top: 60px; text-align: center">
+<a class="wa wabig js-wa" href="https://wa.me/972552896236" target="_blank" rel="noopener"><span class="wai" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26"><path d="M16 3.6A12.4 12.4 0 0 0 5.3 22.3L3.7 28.3l6.2-1.6A12.4 12.4 0 1 0 16 3.6z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M11.7 9.9c.4-.4 1-.4 1.3.1l1.4 2.3c.2.4.2.9-.1 1.2l-.9 1c.8 1.6 2.1 2.9 3.7 3.7l1-.9c.3-.3.8-.4 1.2-.1l2.3 1.4c.5.3.5.9.1 1.3l-1 1c-.7.7-1.8.9-2.7.5-3.6-1.5-6.3-4.2-7.8-7.8-.4-.9-.2-2 .5-2.7z" fill="currentColor"/></svg></span><span>דברו איתנו בוואטסאפ</span></a>
+<p style="margin: 18px 0 0; font-weight: 700; font-size: 17px">נשלח לכם את מחירון המפיקים ודוגמאות להראות ללקוחות.</p>
+</div>
+</div>
+</section>
+
+<!-- EVENTS (tabs) -->
+<section id="events" style="background: #A669E9; padding: 120px 24px 120px">
+<div class="in">
+<div style="text-align: center">
+<span class="tag kick">לכל חגיגה</span>
+<h2 class="h2" style="margin-top: 30px; color: #fff">כל חגיגה.<br><span class="hl" style="background: #CEF341; transform: rotate(-2deg)">עיצוב משלה.</span></h2>
+<p class="lead" style="margin: 26px auto 0; max-width: 680px">ככה זה ייראה באירועים שלכם. בחרו חגיגה:</p>
+</div>
+<div class="tabs" role="tablist" aria-label="סוג החגיגה">
+<button class="tab" role="tab" type="button" id="tab-wed" data-k="wed" aria-selected="true" aria-controls="evp">חתונה</button>
+<button class="tab" role="tab" type="button" id="tab-corp" data-k="corp" aria-selected="false" aria-controls="evp" tabindex="-1">אירועי חברה</button>
+<button class="tab" role="tab" type="button" id="tab-mitz" data-k="mitz" aria-selected="false" aria-controls="evp" tabindex="-1">בר ובת מצווה</button>
+<button class="tab" role="tab" type="button" id="tab-adult" data-k="adult" aria-selected="false" aria-controls="evp" tabindex="-1">חגיגה עגולה</button>
+</div>
+<div id="evp" class="evp" role="tabpanel" aria-labelledby="tab-wed">
+<div class="evp-vis">
+<div class="m"><img id="evM" class="photo" src="img/p_bride_studio.jpg" alt="החברות של הכלה, כולן בחולצת BRIDE SQUAD עם האיור שלה"><span id="evMT" class="tag" style="position: absolute; top: -40px; right: 18px; font-size: 21px; transform: rotate(3deg)">החברות של הכלה</span></div>
+<div class="s"><img id="evS" class="photo" src="img/p_groom_party.jpg" alt="החברים של החתן, כולם בחולצות GAME OVER עם האיור שלהם"><span id="evST" class="tag" style="position: absolute; bottom: -20px; left: 14px; font-size: 18px; transform: rotate(-3deg)">החברים של החתן</span></div>
+<img id="evT" class="t" src="img/tee_bride.webp" alt="חולצת BRIDE SQUAD">
+</div>
+<div class="evp-txt">
+<div class="panel">
+<h3 id="evH">חתונה שכולם ידברו עליה.</h3>
+<p id="evP">מאיירים את הכלה, את החתן או את שניהם מהתמונות שלהם, וכל החבר׳ה לובשים את זה: ברחבה, באפטר, בחינה ובשבת החתן. התמונות מהחתונה נראות אחרת - והזוג זוכר מי הביא את זה.</p>
+<ul id="evL" class="ticks"><li>החברים של החתן והחברות של הכלה</li><li>חינה, שבת חתן ואפטר</li><li>הכלה והחתן מאוירים, ביחד או לחוד</li></ul>
+<a id="evC" class="cta wide js-wa" href="https://wa.me/972552896236" target="_blank" rel="noopener" style="margin-top: 30px"><span id="evCT">אני רוצה להציע את זה</span><svg width="42" height="42" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#121212"></circle><path d="M 25 8 L 13 20 L 25 32" stroke="#FD5D0C" stroke-width="7" fill="none" stroke-linecap="round"></path></svg></a>
+</div>
+</div>
+</div>
+<p style="margin: 50px 0 0; text-align: center; font-weight: 700; font-size: 15px; color: #fff">הדמיות להשראה. העיצוב שלכם ייווצר במיוחד מהתמונות ומהבריף שלכם.</p>
+</div>
+</section>
+
+<!-- PHOTO TO SHIRT -->
+<section id="magic" style="background: #2F5BFF; padding: 110px 24px; color: #fff">
+<div class="in" style="text-align: center">
+<span class="tag kick">ככה נולד עיצוב</span>
+<h2 class="h2" style="margin-top: 30px">שולחים תמונה.<br><span class="hl" style="background: #FEEB25; transform: rotate(-2deg)">מקבלים כוכב.</span></h2>
+<p class="lead" style="margin: 26px auto 0; max-width: 680px">הלקוחות שולחים תמונה, ואנחנו מאיירים את מי שחוגג עם מה שהוא הכי אוהב. גררו את הפס ותראו:</p>
+<div class="exs" role="group" aria-label="דוגמה">
+<button type="button" data-x="bride" aria-pressed="true">הכלה</button>
+<button type="button" data-x="groom" aria-pressed="false">החתן</button>
+<button type="button" data-x="w60" aria-pressed="false">ה-60 של אמא</button>
+</div>
+<div class="magic">
+<div class="cmp" id="cmp">
+<img id="cmpArt" src="img/w_bride_art.jpg" alt="האיור שעשינו מהתמונה: הכלה בסגנון פופ-ארט עם כדור דיסקו וקונפטי">
+<div class="ph"><img id="cmpPh" src="img/w_bride_photo.jpg" alt="התמונה המקורית: הכלה עם הינומה קצרה"></div>
+<span class="lab r">התמונה שלכם</span><span class="lab l">האיור שלנו</span>
+<div class="line"><span class="knob"><svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true"><path d="M10 3 L3 10 L10 17 M24 3 L31 10 L24 17 M3 10 H31" stroke="#121212" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+<input id="cmpR" type="range" min="0" max="100" value="50" aria-label="הזזת הפס בין התמונה לאיור">
+</div>
+<svg class="arrowto" viewBox="0 0 90 60" aria-hidden="true"><path d="M84 30 C 60 6, 34 6, 12 28" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M8 12 L10 32 L28 30" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="teebox">
+<img id="cmpTee" src="img/tee_bride.webp" alt="האיור מודפס על חולצה לבנה: BRIDE SQUAD">
+<span class="tag">ומדפיסים!</span>
+</div>
+</div>
+<ul class="pills">
+<li>מהתמונות שלכם</li>
+<li>לא מקטלוג, לא תבנית</li>
+<li>הדפסה עמידה על 100% כותנה</li>
+</ul>
+</div>
+</section>
+
+<!-- TWO WAYS -->
+<section id="ways" style="background: #FF2E88; padding: 110px 24px">
+<div class="in">
+<div style="text-align: center">
+<h2 class="h2">שתי דרכים<br><span class="hl" style="background: #fff; border: 5px solid #121212; transform: rotate(-2deg); margin-top: 12px">להלביש את החגיגה.</span></h2>
+</div>
+<div class="ways">
+<div class="way" style="transform: rotate(-1.5deg)">
+<img src="img/p_barmitzvah_mvp.jpg" alt="משפחה בבר מצווה, כולם בחולצה עם אותו איור MAZAL TOV MVP" loading="lazy">
+<div class="body">
+<h3>עיצוב אחד לכולם</h3>
+<p>איור אחד של מי שחוגג, או של כל החבורה, וכולם לובשים אותו. הכי חגיגי בתמונה הקבוצתית.</p>
+<span class="price">הכי חגיגי בתמונה</span>
+</div>
+</div>
+<div class="way" style="transform: rotate(1.5deg); margin-top: 30px">
+<img src="img/p_saba80.jpg" alt="משפחה ביום הולדת 80 לסבא, כל אחד בחולצה עם הפורטרט שלו" loading="lazy">
+<div class="body">
+<h3>פורטרט אישי לכל אחד</h3>
+<p>כל אורח מקבל איור של עצמו, וכולם באותו סגנון. מזכרת שלוקחים הביתה ושומרים.</p>
+<span class="price">מזכרת אישית לכל אורח</span>
+</div>
+</div>
+</div>
+<p class="waysnote">פורטרט אישי לכל אחד - בתוספת תשלום לחולצה. את כל הפרטים נשלח לכם בוואטסאפ.</p>
+</div>
+</section>
+
+<!-- PERSONAL: ORDER TO HOME -->
+<section id="personal" style="background: #CEF341; padding: 110px 24px">
+<div class="in">
+<div style="text-align: center">
+<span class="tag kick">יחס אישי</span>
+<h2 class="h2" style="margin-top: 30px">הלקוחות שלכם<br><span class="hl" style="background: #FF2E88; transform: rotate(-2deg); margin-top: 10px">בידיים טובות.</span><br>מההזמנה ועד הבית.</h2>
+<p class="lead" style="margin: 26px auto 0; max-width: 760px">אצלנו אין מוקד ואין בוט. הלקוחות שלכם מדברים בוואטסאפ ישירות עם מי שמעצב להם את החולצה, ואנחנו איתם עד שהחבילה אצלם ביד - כדי שיזכרו את האירוע שלכם לטובה.</p>
+</div>
+<div class="promises">
+<div class="card" style="background: #fff; transform: rotate(-1.5deg)"><h3>אתם מקבלים<br>את הקרדיט.</h3><p>החולצות הן חלק מהאירוע שלכם. כולם מצטלמים איתן, והלקוחות זוכרים מי הביא את זה.</p></div>
+<div class="card" style="background: #FEEB25; transform: rotate(1.5deg)"><h3>בלי מלאי.<br>בלי סיכון.</h3><p>מזמינים רק כשיש אירוע, ומשלמים רק אחרי שמאשרים את העיצוב.</p></div>
+<div class="card" style="background: #D2B3FC; transform: rotate(-1.5deg)"><h3>בן אדם.<br>לא מוקד.</h3><p>הלקוחות שלכם מדברים עם אנשים אמיתיים, מהשאלה הראשונה ועד שהחולצות על הרחבה.</p></div>
+<div class="card" style="background: #fff; transform: rotate(1.5deg)"><h3>אפיק הכנסה<br>נוסף.</h3><p>אתם קובעים את המחיר ללקוח, וההפרש נשאר אצלכם. בכל אירוע מחדש.</p></div>
+</div>
+<div style="margin-top: 64px; text-align: center"><span class="stamp" style="font-size: 26px"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 L10 18 L20 6" stroke="#CEF341" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>מדפיסים רק אחרי אישור</span></div>
+</div>
+</section>
+
+<!-- OFFER -->
+<section id="offer" style="position: relative; background: #FF6A0D; padding: 120px 24px">
+<div class="in" style="display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
+<div style="flex: 1 1 440px; min-width: 0">
+<span class="tag kick">יאללה, מתחילים</span>
+<h2 style="margin: 34px 0 0; font-weight: 900; font-size: clamp(40px, 4.9vw, 74px); line-height: 1.04">ספרו לנו<br>על ההפקה.<br><span class="hl" style="background: #fff; border: 5px solid #121212; transform: rotate(-2deg); margin-top: 14px; white-space: nowrap">את השאר? עלינו.</span></h2>
+<p style="margin: 30px 0 0; font-weight: 700; font-size: 22px; line-height: 1.5; max-width: 520px">דברו איתנו בוואטסאפ, ונשלח לכם את כל הפרטים: מחיר מפיקים, דוגמאות להראות ללקוחות ואיך מתחילים.</p>
+<ul class="ticks">
+<li>מחיר מפיקים בהזמנה של 10 חולצות ומעלה</li>
+<li>אתם קובעים בכמה למכור ללקוחות</li>
+<li>אנחנו מעצבים, מדפיסים ושולחים</li>
+</ul>
+<div style="margin-top: 38px"><a id="offerWa" class="wa wabig js-wa" href="https://wa.me/972552896236" target="_blank" rel="noopener"><span class="wai" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26"><path d="M16 3.6A12.4 12.4 0 0 0 5.3 22.3L3.7 28.3l6.2-1.6A12.4 12.4 0 1 0 16 3.6z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M11.7 9.9c.4-.4 1-.4 1.3.1l1.4 2.3c.2.4.2.9-.1 1.2l-.9 1c.8 1.6 2.1 2.9 3.7 3.7l1-.9c.3-.3.8-.4 1.2-.1l2.3 1.4c.5.3.5.9.1 1.3l-1 1c-.7.7-1.8.9-2.7.5-3.6-1.5-6.3-4.2-7.8-7.8-.4-.9-.2-2 .5-2.7z" fill="currentColor"/></svg></span><span>דברו איתנו בוואטסאפ</span></a></div>
+</div>
+<div style="flex: 1 1 540px; min-width: 0">
+<form id="leadForm" class="panel" novalidate>
+<p class="ftitle">או השאירו פרטים, ונחזור אליכם בוואטסאפ:</p>
+<div class="frow">
+<label class="fld" id="f-name"><span>איך קוראים לך?</span><input name="name" autocomplete="name" required><em class="err">רגע, חסר שם</em></label>
+<label class="fld" id="f-phone"><span>לאיזה מספר לחזור?</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align: right" required><em class="err">המספר נראה חסר - בדקו שוב?</em></label>
+</div>
+<div class="frow" style="margin-top: 20px">
+<label class="fld"><span>שם ההפקה <small>לא חובה</small></span><input name="company" autocomplete="organization"></label>
+<label class="fld"><span>אירועים בחודש, בערך <small>לא חובה</small></span><input name="events" inputmode="numeric" maxlength="6" dir="ltr" style="text-align: right" placeholder="למשל 6"></label>
+</div>
+<fieldset style="border: 0; padding: 0; margin: 24px 0 0">
+<legend class="legend">איזה אירועים אתם מפיקים? <small style="font-weight: 500; font-size: 14px">אפשר כמה</small></legend>
+<div class="chips">
+<label class="chip"><input type="checkbox" name="kinds" value="חתונות"><span>חתונות</span></label>
+<label class="chip"><input type="checkbox" name="kinds" value="אירועי חברה ויוקרה"><span>אירועי חברה ויוקרה</span></label>
+<label class="chip"><input type="checkbox" name="kinds" value="בר ובת מצווה"><span>בר ובת מצווה</span></label>
+<label class="chip"><input type="checkbox" name="kinds" value="חגיגות עגולות"><span>חגיגות עגולות</span></label>
+<label class="chip"><input type="checkbox" name="kinds" value="משהו אחר"><span>משהו אחר</span></label>
+</div>
+</fieldset>
+<button type="submit" class="cta submit">שליחה בוואטסאפ<svg width="42" height="42" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#121212"></circle><path d="M 25 8 L 13 20 L 25 32" stroke="#FD5D0C" stroke-width="7" fill="none" stroke-linecap="round"></path></svg></button>
+<p class="micro">הפרטים נשלחים אלינו בוואטסאפ, בלחיצה אחת · בלי התחייבות</p>
+</form>
+<div id="sent" class="panel" hidden style="text-align: center">
+<span class="tag" style="font-size: 22px; transform: rotate(-3deg)">כמעט שם!</span>
+<h3 style="margin: 26px 0 0; font-weight: 900; font-size: 40px; line-height: 1.1">ההודעה מחכה לכם בוואטסאפ.</h3>
+<p style="margin: 14px 0 0; font-weight: 700; font-size: 20px; line-height: 1.5">לוחצים "שלח" - ואנחנו כבר על זה.</p>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 28px">
+<a id="sentWa" class="cta" href="https://wa.me/972552896236" target="_blank" rel="noopener">פתיחת וואטסאפ<svg width="42" height="42" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#121212"></circle><path d="M 25 8 L 13 20 L 25 32" stroke="#FD5D0C" stroke-width="7" fill="none" stroke-linecap="round"></path></svg></a>
+<a id="sentMail" href="mailto:hello@partyprint.co.il" style="font-weight: 700; font-size: 17px">מעדיפים מייל? שולחים את אותם פרטים מכאן</a>
+<button id="sentBack" type="button" style="background: none; border: 0; font: 700 16px Rubik, 'Arial Hebrew', sans-serif; text-decoration: underline; cursor: pointer; color: #121212">לתקן פרטים</button>
+</div>
+</div>
+<p class="private">חוגגים בעצמכם? גם לכם אנחנו מעצבים - <a id="privWa" href="https://wa.me/972552896236" target="_blank" rel="noopener">כתבו לנו בוואטסאפ</a></p>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="position: relative; background: #D2B3FC; padding: 110px 24px">
+<div class="dots" aria-hidden="true" style="position: absolute; inset: 0"></div>
+<div class="in" style="max-width: 900px; text-align: center">
+<span class="tag kick">מי אנחנו</span>
+<h2 style="margin: 30px 0 0; font-weight: 900; font-size: clamp(38px, 4.8vw, 70px); line-height: 1.08">לא מוכרים עוד חולצה.<br><span class="hl" style="background: #fff; border: 5px solid #121212; transform: rotate(-1.5deg); margin-top: 12px">בונים רגע שאפשר ללבוש.</span></h2>
+<p style="margin: 32px auto 0; font-weight: 700; font-size: 21px; line-height: 1.6; max-width: 720px"><bdi>PARTYPRINT</bdi> הוא סטודיו ישראלי לעיצוב והדפסה של חולצות אישיות. לוקחים תמונות, בדיחות פנימיות ורגעים שרק אתם מבינים - והופכים אותם לעיצוב שאפשר ללבוש. לחתונות, לאירועי חברה, לבר ובת מצווה ולחגיגות עגולות - ועכשיו גם לאירועים שלכם.</p>
+<div style="margin-top: 36px"><a class="btn2" href="https://partyprint.co.il" target="_blank" rel="noopener">לאתר של <bdi>PARTYPRINT</bdi> ↖</a></div>
+</div>
+</section>
+
+<!-- END CARD -->
+<section id="endcard" style="position: relative; background: #121212; padding: 130px 24px 100px; color: #fff; text-align: center">
+<img class="corner" src="img/tee_bride.webp" alt="" loading="lazy" style="top: 50px; right: 3%; transform: rotate(-10deg)">
+<img class="corner" src="img/tee_lvl13.webp" alt="" loading="lazy" style="top: 60px; left: 3%; transform: rotate(9deg)">
+<img class="corner" src="img/tee_shipit.webp" alt="" loading="lazy" style="bottom: 40px; right: 4%; transform: rotate(8deg)">
+<img class="corner" src="img/tee_groom.webp" alt="" loading="lazy" style="bottom: 50px; left: 4%; transform: rotate(-8deg)">
+<div style="position: relative; max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 32px">
+<img src="img/logo_dark.png" alt="PARTYPRINT" style="width: min(640px, 92%); height: auto; display: block">
+<p style="margin: 0; font-weight: 900; font-size: clamp(34px, 3.8vw, 52px); line-height: 1.1">באירוע הבא שלכם,<br>כולם בחולצות.</p>
+<p style="margin: -12px 0 0; font-weight: 700; font-size: 22px; color: #CEF341">ואתם מרוויחים מכל אחת.</p>
+<a class="cta js-wa" href="https://wa.me/972552896236" target="_blank" rel="noopener">דברו איתנו בוואטסאפ<svg width="42" height="42" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#121212"></circle><path d="M 25 8 L 13 20 L 25 32" stroke="#FD5D0C" stroke-width="7" fill="none" stroke-linecap="round"></path></svg></a>
+<span dir="ltr" style="display: inline-block; background: #FEEB25; color: #121212; font-family: Fredoka, Rubik, sans-serif; font-weight: 700; font-size: 28px; padding: 8px 28px; border-radius: 999px">partyprint.co.il</span>
+<p style="margin: 0; font-weight: 500; font-size: 17px; line-height: 1.7">hello@partyprint.co.il · 055-289-6236<br>מחיר מפיקים בהזמנה של 10 חולצות ומעלה · מדפיסים רק אחרי אישור</p>
+</div>
+</section>
+<div id="sticky" class="sticky"><a class="sdet" href="#offer">השאירו פרטים</a><a class="cta js-wa" href="https://wa.me/972552896236" target="_blank" rel="noopener">וואטסאפ<svg width="42" height="42" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#121212"></circle><path d="M 25 8 L 13 20 L 25 32" stroke="#FD5D0C" stroke-width="7" fill="none" stroke-linecap="round"></path></svg></a></div>
+</div>
+<script>
+(function(){
+  var WA='972552896236', MAIL='hello@partyprint.co.il';
+  var $=function(id){return document.getElementById(id)};
+  var form=$('leadForm');
+
+  /* ---------- event tabs ---------- */
+  var EV={
+    wed:{m:['p_bride_studio','החברות של הכלה, כולן בחולצת BRIDE SQUAD עם האיור שלה','החברות של הכלה'],s:['p_groom_party','החברים של החתן, כולם בחולצות GAME OVER עם האיור שלהם','החברים של החתן'],t:['tee_bride','חולצת BRIDE SQUAD'],
+      h:'חתונה שכולם ידברו עליה.',p:'מאיירים את הכלה, את החתן או את שניהם מהתמונות שלהם, וכל החבר׳ה לובשים את זה: ברחבה, באפטר, בחינה ובשבת החתן. התמונות מהחתונה נראות אחרת - והזוג זוכר מי הביא את זה.',
+      l:['החברים של החתן והחברות של הכלה','חינה, שבת חתן ואפטר','הכלה והחתן מאוירים, ביחד או לחוד'],c:'אני רוצה להציע את זה'},
+    corp:{m:['p_corp_gala','מסיבת חברה עם כדור דיסקו, כולם בחולצות שחורות CTRL + ALT + PARTY עם האיור של הצוות','ערב החברה'],s:['p_corp_launch','השקה על גג בשקיעה, כולם בחולצות SHIP IT! עם האיור של הצוות','השקה על הגג'],t:['tee_shipit','חולצת SHIP IT!'],
+      h:'אירועי חברה ויוקרה.',p:'ערב סוף שנה, השקה, כנס או חגיגת גיוס: מאיירים את כל הצוות על חולצה אחת, או כל אחד עם הפורטרט שלו. במקום עוד מתנה שנשכחת במגירה - משהו שכולם לובשים באירוע ומצטלמים איתו.',
+      l:['ערבי סוף שנה וגאלה','השקות, כנסים וימי גיבוש','כל הצוות בעיצוב אחד, או פורטרט לכל אחד'],c:'אני רוצה להציע את זה'},
+    mitz:{m:['p_barmitzvah_mvp','משפחה בבר מצווה בחולצות MAZAL TOV MVP','בר מצווה'],s:['p_batmitzvah_friends','חברות בבת מצווה, כולן בחולצה עם האיור של בת המצווה','בת מצווה'],t:['tee_12fab','חולצת 12 AND FABULOUS'],
+      h:'בר ובת מצווה ברמה אחרת.',p:'כדורסל, גיימינג, כוכבת פופ או מלכת הכיתה - מאיירים את חתן או כלת המצווה עם מה שהם הכי אוהבים. כל המשפחה והחברים לובשים את זה, וכל תמונה מהערב יוצאת מושלמת.',
+      l:['כל המשפחה בעיצוב אחד','החברים מהכיתה או מהקבוצה','פורטרט אישי לכל אורח'],c:'אני רוצה להציע את זה'},
+    adult:{m:['p_w60_studio','משפחה וחברים ביום הולדת 60, כולם בחולצת SIXTY & SPARKLING עם האיור של החוגגת','יום הולדת 60'],s:['p_saba80','משפחה ביום הולדת 80 לסבא, כל אחד בחולצה עם הפורטרט שלו','פורטרט לכל אחד'],t:['tee_w60','חולצת SIXTY & SPARKLING'],
+      h:'50, 60, 70. חוגגים בגדול.',p:'יום הולדת עגול או יום נישואין: המשפחה והחברים לובשים את האיור של מי שחוגג, או כל אחד עם הפורטרט שלו. זה הרגע שכולם עומדים בו לתמונה - והוא נשאר בבית הרבה אחרי האירוע.',
+      l:['ימי הולדת 50, 60, 70','ימי נישואין, כסף וזהב','הילדים והנכדים בתמונה אחת'],c:'אני רוצה להציע את זה'}
+  };
+  var evp=$('evp'), tabs=document.querySelectorAll('.tab'), evBusy=false;
+  for(var k in EV){(function(d){[d.m[0],d.s[0]].forEach(function(n){var im=new Image();im.src='img/'+n+'.jpg'});var t=new Image();t.src='img/'+d.t[0]+'.webp'})(EV[k])}
+  function showEv(key,btn){
+    var d=EV[key]; if(!d||evBusy)return;
+    for(var i=0;i<tabs.length;i++){var on=tabs[i]===btn;tabs[i].setAttribute('aria-selected',on?'true':'false');tabs[i].tabIndex=on?0:-1}
+    evp.setAttribute('aria-labelledby',btn.id);
+    evBusy=true; evp.classList.add('swap');
+    setTimeout(function(){
+      $('evM').src='img/'+d.m[0]+'.jpg';$('evM').alt=d.m[1];$('evMT').textContent=d.m[2];
+      $('evS').src='img/'+d.s[0]+'.jpg';$('evS').alt=d.s[1];$('evST').textContent=d.s[2];
+      $('evT').src='img/'+d.t[0]+'.webp';$('evT').alt=d.t[1];
+      $('evH').textContent=d.h;$('evP').textContent=d.p;
+      $('evL').innerHTML='';d.l.forEach(function(x){var li=document.createElement('li');li.textContent=x;$('evL').appendChild(li)});
+      $('evCT').textContent=d.c;
+      evp.classList.remove('swap');evBusy=false;
+    },230);
+  }
+  for(var ti=0;ti<tabs.length;ti++){
+    tabs[ti].addEventListener('click',function(){showEv(this.getAttribute('data-k'),this)});
+    tabs[ti].addEventListener('keydown',function(e){
+      var arr=Array.prototype.slice.call(tabs), i=arr.indexOf(this), n=-1;
+      if(e.key==='ArrowLeft')n=(i+1)%arr.length; else if(e.key==='ArrowRight')n=(i-1+arr.length)%arr.length;
+      if(n>-1){e.preventDefault();arr[n].focus();showEv(arr[n].getAttribute('data-k'),arr[n])}
+    });
+  }
+
+
+  /* ---------- photo to shirt ---------- */
+  var cmp=$('cmp'), cmpR=$('cmpR');
+  var EX={bride:['w_bride_photo','w_bride_art','tee_bride','התמונה המקורית: הכלה עם הינומה קצרה','האיור שעשינו מהתמונה: הכלה בסגנון פופ-ארט עם כדור דיסקו וקונפטי','BRIDE SQUAD'],
+          groom:['w_groom_photo','w_groom_art','tee_groom','התמונה המקורית: החתן מרים כוסית בחתונת צהריים בגן','האיור שעשינו מהתמונה: החתן בסגנון פופ-ארט רטרו עם קרני שמש וענפי זית','TEAM GROOM'],
+          w60:['w_w60_photo','w_w60_art','tee_w60','התמונה המקורית: אישה בת 60 מרימה כוס שמפניה במסיבה','האיור שעשינו מהתמונה: אותה אישה בסגנון פופ-ארט עם בלונים וכדור דיסקו','SIXTY & SPARKLING'],};
+  ['w_groom_photo','w_groom_art','w_w60_photo','w_w60_art'].forEach(function(n){var im=new Image();im.src='img/'+n+'.jpg'});
+  ['tee_groom','tee_w60'].forEach(function(n){var im=new Image();im.src='img/'+n+'.webp'});
+  function setX(v){v=Math.max(0,Math.min(100,v));cmp.style.setProperty('--x',v+'%');cmpR.value=Math.round(v)}
+  var drag=false;
+  function fromEvent(e){var r=cmp.getBoundingClientRect();setX((e.clientX-r.left)/r.width*100)}
+  cmp.addEventListener('pointerdown',function(e){drag=true;stopHint();try{cmp.setPointerCapture(e.pointerId)}catch(x){}fromEvent(e)});
+  cmp.addEventListener('pointermove',function(e){if(drag)fromEvent(e)});
+  cmp.addEventListener('pointerup',function(){drag=false});
+  cmp.addEventListener('pointercancel',function(){drag=false});
+  cmpR.addEventListener('input',function(){stopHint();setX(+cmpR.value)});
+  var hintT=null, hinted=false;
+  function stopHint(){if(hintT){cancelAnimationFrame(hintT);hintT=null}}
+  function hint(){
+    if(hinted)return;hinted=true;
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var t0=null;
+    function step(ts){if(!t0)t0=ts;var t=(ts-t0)/1600;if(t>=1){setX(50);hintT=null;return}setX(50+Math.sin(t*Math.PI*2)*28);hintT=requestAnimationFrame(step)}
+    hintT=requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window){var hio=new IntersectionObserver(function(es){if(es[0].isIntersecting){setTimeout(hint,350);hio.disconnect()}},{threshold:.6});hio.observe(cmp)}
+  var exb=document.querySelectorAll('.exs button');
+  for(var xb=0;xb<exb.length;xb++){exb[xb].addEventListener('click',function(){
+    var d=EX[this.getAttribute('data-x')];
+    for(var j=0;j<exb.length;j++){exb[j].setAttribute('aria-pressed',exb[j]===this?'true':'false')}
+    $('cmpPh').src='img/'+d[0]+'.jpg';$('cmpPh').alt=d[3];$('cmpArt').src='img/'+d[1]+'.jpg';$('cmpArt').alt=d[4];
+    $('cmpTee').src='img/'+d[2]+'.webp';$('cmpTee').alt='האיור מודפס על חולצה לבנה: '+d[5];
+    setX(50);hinted=false;hint();
+  })}
+
+  /* ---------- whatsapp links ---------- */
+  var pMsg='היי PARTYPRINT! אני מפיק/ת אירועים ורוצה לשמוע על מחיר המפיקים.';
+  var waHref='https://wa.me/'+WA+'?text='+encodeURIComponent(pMsg);
+  [].forEach.call(document.querySelectorAll('.js-wa'),function(a){a.href=waHref});
+  $('privWa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('היי PARTYPRINT! רוצים חולצות לחגיגה שלנו.');
+
+  /* ---------- form ---------- */
+  if(!form)return;
+  function bad(id,on){var el=$(id);if(el)el.classList.toggle('bad',on);return on}
+  function message(){
+    var f=form.elements, kinds=[].map.call(form.querySelectorAll('input[name=kinds]:checked'),function(x){return x.value});
+    var lines=['היי PARTYPRINT! אני מפיק/ת אירועים ורוצה לשמוע על מחיר המפיקים.','','שם: '+f.name.value.trim(),'טלפון: '+f.phone.value.trim()];
+    if(f.company.value.trim())lines.push('הפקה: '+f.company.value.trim());
+    if(f.events.value.trim())lines.push('אירועים בחודש: '+f.events.value.trim());
+    if(kinds.length)lines.push('מפיקים: '+kinds.join(', '));
+    lines.push('','(נשלח מהדף למפיקי אירועים)');
+    return lines.join('\n');
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=form.elements, phone=f.phone.value.replace(/[^\d]/g,'');
+    var b1=bad('f-name',!f.name.value.trim()), b3=bad('f-phone',phone.length<9||phone.length>12);
+    if(b1||b3){var first=form.querySelector('.bad input');if(first)first.focus();return}
+    var msg=message(), wa='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+    $('sentWa').href=wa;
+    $('sentMail').href='mailto:'+MAIL+'?subject='+encodeURIComponent('שיתוף פעולה - מפיקי אירועים - '+f.name.value.trim())+'&body='+encodeURIComponent(msg);
+    try{window.open(wa,'_blank','noopener')}catch(err){}
+    form.hidden=true;$('sent').hidden=false;$('sent').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  var inputs=form.querySelectorAll('.fld input');
+  for(var j=0;j<inputs.length;j++){inputs[j].addEventListener('input',function(){var p=this.closest('.fld');if(p)p.classList.remove('bad')})}
+  $('sentBack').addEventListener('click',function(){$('sent').hidden=true;form.hidden=false});
+
+  /* ---------- sticky bar (mobile) ---------- */
+  var sticky=$('sticky');
+  if(sticky&&'IntersectionObserver' in window){
+    var seen={};
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(x){seen[x.target.id]=x.isIntersecting});
+      sticky.classList.toggle('show',!seen.hero&&!seen.offer&&!seen.endcard);
+    });
+    ['hero','offer','endcard'].forEach(function(id){var el=$(id);if(el)io.observe(el)});
+  }
+})();
+(function(){
+  var A=document.getElementById('slotA'), B=document.getElementById('slotB'); if(!A||!B)return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var sets=[
+    [['img/p_bride_studio.jpg','החברות של הכלה, כולן בחולצת BRIDE SQUAD עם האיור שלה','לכלה'],['img/p_groom_party.jpg','החברים של החתן, כולם בחולצות GAME OVER עם האיור שלהם','לחתן'],['img/tee_bride.webp','חולצת BRIDE SQUAD עם איור של הכלה']],
+    [['img/p_corp_rooftop.jpg','חגיגה של חברה על גג בשקיעה, כולם בחולצות שחורות SERIES A SURVIVORS','לאירוע חברה'],['img/p_corp_gala.jpg','ערב חברה עם כדור דיסקו, כולם בחולצות שחורות CTRL + ALT + PARTY','לערב גאלה'],['img/tee_shipit.webp','חולצת SHIP IT! עם איור של הצוות']],
+    [['img/p_batmitzvah_friends.jpg','חברות בבת מצווה, כולן בחולצה עם האיור של בת המצווה','לבת מצווה'],['img/p_barmitzvah_mvp.jpg','משפחה בבר מצווה בחולצות MAZAL TOV MVP','לבר מצווה'],['img/tee_12fab.webp','חולצת 12 AND FABULOUS']]
+  ];
+  sets.forEach(function(p){p.forEach(function(x){var im=new Image();im.src=x[0]})});
+  var T=document.getElementById('heroTee');
+  function swapTee(d){if(!T)return;T.style.opacity=0;setTimeout(function(){T.src=d[0];T.alt=d[1];T.style.opacity=1},300)}
+  var i=0, visible=true;
+  function swap(el,d){
+    el.classList.remove('back');el.classList.add('flip');
+    setTimeout(function(){var im=el.querySelector('img'),tg=el.querySelector('.tag');im.src=d[0];im.alt=d[1];tg.textContent=d[2];el.classList.add('back');el.classList.remove('flip')},300);
+  }
+  function tick(){if(document.hidden||!visible)return;i=(i+1)%sets.length;swap(A,sets[i][0]);setTimeout(function(){swap(B,sets[i][1])},220);setTimeout(function(){swapTee(sets[i][2])},440)}
+  setInterval(tick,3600);
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(document.getElementById('hero'))}
+})();
+</script>
+</body>
+</html>
